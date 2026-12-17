@@ -5613,6 +5613,8 @@ html[data-theme] body section.board #rows li.row:not(.ghost):active{transform:sc
 .pv-none{margin:0; padding:10px 12px; border-top:2px dashed var(--b-line); font-size:12.5px; color:var(--b-soft)}
 .pv-me{width:calc(100% - 24px)!important; margin:0 12px 12px!important}
 @media (max-height:380px){ .pv-ph{width:64px!important; height:64px!important} .pv-card .pf-info b{font-size:22px} .pv-top span{padding:2px 0} }
+/* settings row photo: same size as the letter circle (was showing at full size in the title settings) */
+html body .st-row .st-av>.pf-img{width:46px!important; height:46px!important; max-width:46px!important; border-radius:50%!important; object-fit:cover; flex:none}
 /* FRIENDS window (17 ธ.ค.) — look B: black tab rail on the left */
 .frp .frm{width:min(580px,100%); display:flex; flex-direction:column; overflow:hidden; max-height:calc(100% - 8px)}
 .frm .pf-band{position:relative; flex:none}
