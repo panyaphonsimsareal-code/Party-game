@@ -5378,6 +5378,35 @@ html #modal .ac-or[hidden]{display:none}
 .acw-body p{margin:6px 0 4px; font-size:12.5px; color:#62626E}
 .acw-go{margin-top:6px; width:100%; padding:10px; border-radius:10px; border:2px solid var(--b-acc,#E3192B); background:var(--b-acc,#E3192B); color:#fff; font:700 15px Kanit,sans-serif; cursor:pointer}
 .pfp-pg.acw-body>button.acw-go{display:block; justify-content:center; text-align:center; background:var(--b-acc,#E3192B); border-color:var(--b-acc,#E3192B); color:#fff; box-shadow:0 3px 0 #8E0F1C}
+/* the Google bar, look A, one version per theme (17 ธ.ค.) */
+html #modal{--gx-bg:linear-gradient(180deg,#1E1E24,#141418); --gx-bd:rgba(255,255,255,.1); --gx-glow:0 0 0 1px rgba(227,25,43,.3),0 8px 22px -12px rgba(227,25,43,.7); --gx-t:#fff; --gx-s:rgba(255,255,255,.6)}
+html[data-pnth=sky] #modal{--gx-bg:linear-gradient(180deg,#F0F6FF,#E2EEFF); --gx-bd:rgba(47,123,240,.35); --gx-glow:0 8px 22px -12px rgba(47,123,240,.55); --gx-t:#1E2757; --gx-s:#56618F}
+html[data-pnth=white] #modal{--gx-bg:#fff; --gx-bd:#141418; --gx-glow:4px 4px 0 #E3192B; --gx-t:#141418; --gx-s:#62626E}
+html #modal .ac-gx{margin:0 0 2px; padding:9px 12px 10px; border-radius:14px; background:var(--gx-bg); border:1.5px solid var(--gx-bd); box-shadow:var(--gx-glow)}
+html #modal .ac-gx[hidden]{display:none}
+html #modal .ac-gx-t{display:flex; flex-direction:column; margin-bottom:7px}
+html #modal .ac-gx-t b{font:700 15px/1.2 "Chakra Petch",Kanit,var(--display); color:var(--gx-t)}
+html #modal .ac-gx-t small{font:400 11.5px/1.35 Kanit,var(--display); color:var(--gx-s)} html #modal .ac-gx-t small.bad{color:var(--nbad)}
+html #modal .ac-gx .ac-gb{margin:0; min-height:40px; display:flex; justify-content:center}
+html #modal .ac-gx.ac-gx-off{display:none}
+html #modal .ac-or{display:flex; align-items:center; gap:8px; margin:8px 0 0; font:400 11px/1.3 Kanit,var(--display); color:var(--nsoft)}
+html #modal .ac-or::before,html #modal .ac-or::after{content:""; flex:1; height:1px; background:var(--nline)}
+html #modal .ac-self{margin-top:8px; width:100%; padding:10px; border-radius:6px; transform:skewX(-10deg); border:1.5px solid var(--nline); background:transparent; color:var(--nink); font:700 16px "Chakra Petch",Kanit,var(--display); cursor:pointer}
+html #modal .ac-self[hidden]{display:none}
+html #modal .ac-step{display:flex; align-items:center; gap:8px; margin:0 0 6px; font:700 11px/1.3 Kanit,var(--display); letter-spacing:.08em; color:var(--nsoft)}
+html #modal .ac-step[hidden]{display:none} html #modal .ac-step span{flex:1}
+html #modal #acBack{border:0; background:none; padding:2px 0; color:var(--na); font:700 11.5px Kanit,var(--display); cursor:pointer}
+html #modal #acBack[hidden]{display:none}
+/* step 1 of signing up shows only the choice */
+html #modal[data-acm=signup][data-acs="1"] .dialog>.field,html #modal[data-acm=signup][data-acs="1"] #acHf,html #modal[data-acm=signup][data-acs="1"] #acHh,
+html #modal[data-acm=signup][data-acs="1"] .ac-pwf,html #modal[data-acm=signup][data-acs="1"] #acMeter,html #modal[data-acm=signup][data-acs="1"] #acPh,html #modal[data-acm=signup][data-acs="1"] #acGo{display:none!important}
+@media (max-height:380px){ html #modal .ac-gx{padding:7px 10px 8px} html #modal .ac-gx-t{margin-bottom:5px} html #modal .ac-or{margin-top:5px} html #modal .ac-self{margin-top:6px; padding:8px} }
+@media (max-height:380px){
+  html #modal[data-acm=login] .ac-gx{padding:6px 10px}
+  html #modal[data-acm=login] .ac-gx-t{display:none} html #modal[data-acm=login] .ac-gx-t:has(small.bad){display:flex; margin-bottom:5px} html #modal[data-acm=login] .ac-gx-t:has(small.bad) b{display:none}
+  html #modal[data-acm=login] .ac-or{margin-top:4px} html #modal[data-acm=login] .ac-f{margin-top:2px} }
+html #modal .dialog>.ac-step{grid-column:2; grid-row:3; align-self:end}
+html #modal .dialog>.ac-step{padding-left:16px}
 
 /* ---------- look B for the menu (17 ธ.ค.): white brand header, mini PLAYER card, PLAYER CARD profile, photo picker ---------- */
 html{--b-ink:#141418; --b-acc:#E3192B; --b-acc2:#FF4757; --b-soft:#62626E; --b-line:#DDDDE2}
@@ -5468,6 +5497,57 @@ html[data-theme] body #meChip.ub::before,html[data-theme] body #meChip.ub::after
 @media (prefers-reduced-motion: reduce){ .pfp-card{animation:none} }
 html[data-theme] body .wrap .head:not(#_) .kicker{overflow:hidden; text-overflow:ellipsis; max-width:100%}
 @media (max-width:700px){ html[data-theme] body .wrap .head:not(#_) .kicker{letter-spacing:.1em!important; font-size:10px!important} }
+/* menu page background, look B (17 ธ.ค.): fine slanted lines, a red band with a black line in the bottom-right corner */
+html[data-theme] body:not(#_){background:linear-gradient(118deg,transparent 0 70%,var(--b-ink) 70% 71%,transparent 71% 73%,var(--b-acc) 73% 100%) right bottom/100% 100% no-repeat,repeating-linear-gradient(118deg,rgba(20,20,24,.035) 0 2px,transparent 2px 16px),#F7F7F9!important; background-attachment:fixed!important}
+
+/* middle of the menu page, look A (17 ธ.ค.): white cards with black borders and red offset shadows */
+/* A: white cards with black borders and red offset shadows */
+html[data-theme] body #daily{background:#fff!important; border:2px solid var(--b-ink)!important; border-radius:16px!important; box-shadow:4px 4px 0 var(--b-acc)!important}
+html[data-theme] body #daily .dm-h h2{color:var(--b-ink)!important} html[data-theme] body #daily .dm-st{background:var(--b-ink)!important; color:#fff!important; box-shadow:none!important} html[data-theme] body #daily .dm-st *{color:#fff!important}
+html[data-theme] body #daily .dm-l li{background:#fff!important; border:2px solid var(--b-ink)!important; border-radius:12px!important; box-shadow:none!important}
+html[data-theme] body #daily .dm-ck{border-color:var(--b-ink)!important} html[data-theme] body #daily .dm-t{color:var(--b-ink)!important} html[data-theme] body #daily .dm-n{color:var(--b-acc)!important; font-family:"Chakra Petch",Kanit!important}
+html[data-theme] body #daily .dm-bar{background:#EDEDF0!important} html[data-theme] body #daily .dm-bar i{background:var(--b-acc)!important} html[data-theme] body #daily .dm-f{color:#62626E!important}
+html[data-theme] body .section-title h2{color:var(--b-ink)!important} html[data-theme] body .section-title h2::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23fff'%3E%3Crect x='3' y='3' width='8' height='8' rx='2'/%3E%3Crect x='13' y='3' width='8' height='8' rx='2'/%3E%3Crect x='3' y='13' width='8' height='8' rx='2'/%3E%3Crect x='13' y='13' width='8' height='8' rx='2'/%3E%3C/g%3E%3C/svg%3E") center/18px no-repeat,var(--b-acc)!important; box-shadow:none!important}
+html[data-theme] body .section-title .rl-btn{background:#fff!important; color:var(--b-ink)!important; border:2px solid var(--b-ink)!important; box-shadow:0 3px 0 var(--b-ink)!important} html[data-theme] body .section-title .rl-btn svg{color:var(--b-acc)!important}
+html[data-theme] body .section-title .sr-btn{background:var(--b-ink)!important; color:#fff!important; box-shadow:0 3px 0 var(--b-acc)!important} html[data-theme] body .section-title .sr-btn svg{color:#fff!important}
+html[data-theme] body .section-title #gameCount{background:#fff!important; border:2px solid var(--b-ink)!important; color:var(--b-ink)!important; font-family:"Chakra Petch",Kanit!important}
+html[data-theme] body #grid .gcard{border:2px solid var(--b-ink)!important; border-radius:14px!important; box-shadow:4px 4px 0 var(--b-acc)!important}
+#grid .gcard.gx:not(#_):not(#__) .gx-play{background:var(--b-ink)!important; color:#fff!important; box-shadow:0 0 0 2px #fff!important} #grid .gcard.gx:not(#_):not(#__) .gx-play svg{color:#fff!important; fill:#fff!important}
+html[data-theme] body #grid .new-tag{background:var(--b-acc)!important; color:#fff!important; border:0!important; box-shadow:none!important}
+/* the side menu, look A (17 ธ.ค.) */
+html body .pl-dw-panel .st-tabs::before,html body .pl-dw-panel .st-tabs::after,html body .pl-dw-panel .st-tab::before,html body .pl-dw-panel .st-tab::after{display:none!important}
+html body .pl-dw-panel .pl-tile::before,html body .pl-dw-panel .pl-tile::after{display:none!important}
+/* A: white cards with black borders and red shadows, same as the menu header */
+html body .pl-dw-panel{background:#F4F4F6!important}
+html body .pl-dw-panel .pl-dw-top h3{color:var(--b-ink)!important; font:800 22px Kanit!important}
+html body .pl-dw-panel .pl-dw-top button,html body .pl-dw-panel .pl-dw-top .pl-dw-x{background:var(--b-ink)!important; color:#fff!important; border-radius:10px!important; box-shadow:0 3px 0 var(--b-acc)!important; border:0!important}
+html body .pl-dw-panel .pl-tile{background:#fff!important; color:var(--b-ink)!important; border:2px solid var(--b-ink)!important; border-radius:14px!important; box-shadow:4px 4px 0 var(--b-acc)!important}
+html body .pl-dw-panel .pl-tile>svg{width:34px!important; height:34px!important; padding:7px; border-radius:9px; background:var(--b-acc); color:#fff!important; fill:currentColor}
+html body .pl-dw-panel .pl-tile b{color:var(--b-ink)!important} html body .pl-dw-panel .pl-tile small{color:#62626E!important}
+html body .pl-dw-panel .pl-k{color:var(--b-ink)!important; letter-spacing:.14em}
+html body .pl-dw-panel .pl-card{background:#fff!important; border:2px solid var(--b-ink)!important; border-radius:14px!important; box-shadow:3px 3px 0 var(--b-ink)!important}
+html body .pl-dw-panel .pl-ric{background:var(--b-acc)!important; color:#fff!important; border-radius:9px!important} html body .pl-dw-panel .pl-go{color:var(--b-acc)!important}
+html body .pl-dw-panel .st-tabs{background:#fff!important; border:2px solid var(--b-ink)!important; border-radius:14px!important; box-shadow:none!important; padding:3px!important}
+html body .pl-dw-panel .st-tab{color:var(--b-ink)!important; background:transparent!important; border-radius:10px!important; box-shadow:none!important}
+html body .pl-dw-panel .st-tab.on{background:var(--b-ink)!important; color:#fff!important}
+html body .pl-dw-panel .st-row{background:#fff!important; border:2px solid var(--b-ink)!important; border-radius:12px!important; box-shadow:3px 3px 0 var(--b-ink)!important}
+html body .pl-dw-panel .st-ic{background:var(--b-acc)!important; color:#fff!important; border-radius:9px!important}
+html body .pl-dw-panel .st-rt b{color:var(--b-ink)!important} html body .pl-dw-panel .st-rt small,html body .pl-dw-panel .st-szm small{color:#62626E!important} html body .pl-dw-panel .musv-v{color:var(--b-ink)!important}
+html body .pl-dw-panel .pl-sw{background:#D5D5DB!important; box-shadow:none!important} html body .pl-dw-panel .pl-sw[aria-checked=true]{background:var(--b-acc)!important} html body .pl-dw-panel .pl-sw::after,html body .pl-dw-panel .pl-sw::before{display:none!important} html body .pl-dw-panel .pl-sw i{background:#fff!important}
+html body .pl-dw-panel input[type=range]{accent-color:var(--b-acc)}
+html body .pl-dw-panel .pl-sw i{box-shadow:0 1px 3px rgba(0,0,0,.3)!important}
+html body .pl-dw-panel .st-qa:not(.pn-sw){background:#fff!important; border:2px solid var(--b-ink)!important; border-radius:12px!important; box-shadow:3px 3px 0 var(--b-ink)!important; color:var(--b-ink)!important}
+html body .pl-dw-panel .st-qa:not(.pn-sw):is(.on,[aria-checked=true],[aria-pressed=true]){border-color:var(--b-acc)!important; box-shadow:3px 3px 0 var(--b-acc)!important}
+html body .pl-dw-panel .st-qa.pn-sw{border:2px solid var(--b-ink)!important; border-radius:12px!important}
+html body .pl-dw-panel .st-sz button{background:#fff!important; border:2px solid var(--b-ink)!important; color:var(--b-ink)!important; border-radius:10px!important; box-shadow:0 2px 0 var(--b-ink)!important}
+html body .pl-dw-panel .st-h{color:var(--b-ink)!important; letter-spacing:.1em}
+html body .pl-dw-panel .st-acin,html body .pl-dw-panel .st-pill{background:var(--b-acc)!important; color:#fff!important; border:0!important}
+html body .pl-dw-panel .st-out{background:#fff!important; border:2px solid var(--b-ink)!important; color:var(--b-ink)!important; border-radius:10px!important; box-shadow:0 2px 0 var(--b-ink)!important}
+/* the title-screen settings window on short phones (iPhone SE): a little more room so ภาพ and บัญชี fit without scrolling */
+@media (max-height:340px){
+  html #tm.pn #tmSheet{padding-top:2px!important; padding-bottom:2px!important}
+  html #tm.pn #tmSheet .tm-panel{max-height:100%!important}
+  html #tm.pn #tmSheet .tm-panel .tm-body{padding-bottom:3px!important} }
 
 @media (prefers-reduced-motion: reduce){ #tm.pn .tm-sheet .tm-panel,#tm.pn .tm-sheet .tm-scrim,#tm.pn .tm-sheet *{animation:none!important} }
 @media (prefers-reduced-motion: reduce){ #tm.pn .pn-bg b{animation:none} #tm.pn .pn-card{transition:none} }
@@ -5698,7 +5778,10 @@ window.__xSnow=function(host,fixed){ var cv=document.createElement("canvas"); cv
          <button type="button" role="tab" data-acm="guest" aria-selected="true">เล่นเลย</button><button type="button" role="tab" data-acm="signup" aria-selected="false">สมัครบัญชี</button><button type="button" role="tab" data-acm="login" aria-selected="false">เข้าสู่ระบบ</button>
        </div>
        <div class="ac-box" id="acBox" hidden>
-         <div class="ac-gb" id="acGBtn" hidden></div><p class="ac-or" id="acOr" hidden>หรือใช้ชื่อบัญชีและรหัสผ่าน</p>
+         <p class="ac-step" id="acStep" hidden><span id="acStepT">ขั้นที่ 1 / 2 · เลือกวิธีสมัคร</span><button type="button" id="acBack" hidden>‹ เปลี่ยนวิธีสมัคร</button></p>
+         <div class="ac-gx" id="acGx" hidden><div class="ac-gx-t"><b id="acGxT">สมัครเร็วด้วย Google</b><small id="acGxS">เติม @ชื่อบัญชีให้ · ไม่ต้องจำรหัส · เกมไม่เก็บอีเมล</small></div><div class="ac-gb" id="acGBtn"></div></div>
+         <p class="ac-or" id="acOr" hidden><span id="acOrT">หรือ</span></p>
+         <button type="button" class="ac-self" id="acSelf" hidden>ตั้งชื่อบัญชีและรหัสผ่านเอง</button>
          <label class="ac-f" id="acHf"><span class="ac-at">@</span><input id="acHandle" type="text" inputmode="email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="24" placeholder="ชื่อบัญชี"></label>
          <p class="ac-hint" id="acHh" aria-live="polite"></p>
          <div class="ac-f ac-pwf"><input id="acPw" type="password" autocomplete="new-password" maxlength="64" placeholder="รหัสผ่าน"><button type="button" class="ac-ib" id="acEye" aria-label="แสดงรหัสผ่าน" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></button><button type="button" class="ac-ib ac-dice" id="acRnd" aria-label="สุ่มรหัสผ่านให้"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="8.5" r="1.6" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.6" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.6" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.6" fill="currentColor"/></svg><span>สุ่ม</span></button></div>
@@ -7137,7 +7220,7 @@ from the Ispell distribution they are under the Ispell copyright:
     const out=[]; for(const c of [base,base+"_party",base+"_play",base+".pg"]) if(c.length<=20&&acHandleCheck(c,true).ok&&!out.includes(c)) out.push(c);
     return out.slice(0,3); }
   function acMode(m){
-    const md=$("modal"); if(!md) return; acErr=null; m=["signup","login"].includes(m)?m:"guest"; md.dataset.acm=m;
+    const md=$("modal"); if(!md) return; acErr=null; delete md.dataset.acs; try{ $("acGxS").classList.remove("bad"); }catch(e){} m=["signup","login"].includes(m)?m:"guest"; md.dataset.acm=m;
     $("acTabs").querySelectorAll("[data-acm]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.acm===m)));
     $("acBox").hidden=m==="guest";
     $("acPw").setAttribute("autocomplete",m==="login"?"current-password":"new-password");
@@ -7208,7 +7291,8 @@ from the Ispell distribution they are under the Ispell copyright:
     if(md!=="signup"||!p){ acLinkCur(gid); return; }
     acGid=gid;
     const owner=Object.entries(acLoad().list).find(([k,x])=>x.gid&&x.gid===gid);
-    if(owner){ acSay($("acHh"),`Google นี้ผูกกับ @${owner[0]} ในเครื่องนี้แล้ว · ไปที่แท็บเข้าสู่ระบบ แล้วกดปุ่ม Google ได้เลย`,"bad"); acGid=""; return; }
+    if(owner){ acGxMsg(`Google นี้ผูกกับ @${owner[0]} ในเครื่องนี้แล้ว · ไปที่แท็บเข้าสู่ระบบ แล้วกดปุ่ม Google ได้เลย`); acShake($("acGx")); acGid=""; return; }
+    $("modal").dataset.acs="2"; acGxReset();
     // the founder's rule (17 ธ.ค.): the email's own digits are never shown; if the email name had digits, 4 random ones take their place
     // e.g. panyaphon555 -> panyaphon4821 (a new random number each time)
     const local=String(p.email||"").split("@")[0], base=acBase(local)||acBase(p.given_name);
@@ -7220,11 +7304,13 @@ from the Ispell distribution they are under the Ispell copyright:
   }
   // on the real site, a Google button inside the sign-up box (the email is read once to suggest a handle, then dropped)
   async function acGRender(){
-    const el=$("acGBtn"); if(!el) return; const m=$("modal").dataset.acm, on=G_NEED&&(m==="signup"||m==="login");
-    el.hidden=!on; $("acOr").hidden=!(on&&m==="login"); if(!on||el.dataset.done===m) return; el.innerHTML="";
+    const el=$("acGBtn"); if(!el) return; const md=$("modal"), m=md.dataset.acm, on=G_NEED&&(m==="signup"||m==="login");
+    $("acGx").hidden=!on; acStepUI(); if(!on) return;
+    const th=document.documentElement.dataset.pnth||"night", key=m+"|"+th; if(el.dataset.done===key) return; el.innerHTML="";
     try{ await gLoad(); google.accounts.id.initialize({client_id:G_CLIENT,callback:gGot,auto_select:false,cancel_on_tap_outside:true,itp_support:true,use_fedcm_for_prompt:true});
-      google.accounts.id.renderButton(el,{type:"standard",theme:"outline",size:"medium",shape:"pill",text:m==="login"?"signin_with":"signup_with",logo_alignment:"left",locale:"th",width:240}); el.dataset.done=m;
-    }catch(e){ el.hidden=true; }
+      const w=Math.max(200,Math.min(400,Math.round(el.getBoundingClientRect().width||$("acGx").getBoundingClientRect().width-24||260)));
+      google.accounts.id.renderButton(el,{type:"standard",theme:th==="sky"?"filled_blue":"filled_black",size:"large",shape:"pill",text:m==="login"?"signin_with":"signup_with",logo_alignment:"left",locale:"th",width:w}); el.dataset.done=key;
+    }catch(e){ $("acGx").hidden=true; acStepUI(); }
   }
   // Google linked from Settings while logged in: tie it to that account (if no other account here uses it)
   function acLinkCur(gid){ const o=acLoad(); if(!gid||!o.cur||!o.list[o.cur]||o.list[o.cur].gid) return;
@@ -7232,7 +7318,7 @@ from the Ispell distribution they are under the Ispell copyright:
   // log in with Google: the account on this device linked to this Google account opens straight away, with a pop-up
   function acGoogleLogin(gid){
     const o=acLoad(), hit=gid&&Object.entries(o.list).find(([k,x])=>x.gid===gid);
-    if(!hit){ acSay($("acHh"),"ยังไม่มีบัญชีที่ผูกกับ Google นี้ในเครื่องนี้ · สมัครบัญชีด้วย Google ได้ในแท็บสมัครบัญชี","bad"); acShake($("acGBtn")); return; }
+    if(!hit){ acGxMsg("ยังไม่มีบัญชีที่ผูกกับ Google นี้ในเครื่องนี้ · สมัครด้วย Google ได้ในแท็บสมัครบัญชี"); acShake($("acGx")); return; }
     const [h,a]=hit; a.fail=0; delete a.lock; o.cur=h; acSave(o);
     acWelcome(h,a.n,()=>{ acEnter(a.n); toast(`เข้าสู่ระบบ @${h} แล้ว`); }); }
   function acWelcome(h,n,done){
@@ -7241,6 +7327,20 @@ from the Ispell distribution they are under the Ispell copyright:
     el.hidden=false; beep(988,.08,"triangle",.05); setTimeout(()=>beep(1319,.1,"triangle",.05),90);
     let fired=false; const fin=()=>{ if(fired) return; fired=true; clearTimeout(t); el.hidden=true; done&&done(); };
     const t=setTimeout(fin,2600); el.querySelector(".acw-go").addEventListener("click",fin); el.querySelector(".acw-go").focus?.(); }
+  // step 1 (pick how) / step 2 (the fields) of signing up, and the words on the Google bar
+  function acStepUI(){ const md=$("modal"), m=md.dataset.acm, g=!$("acGx").hidden;
+    const dl=md.querySelector(".dialog"), st=$("acStep"); if(st.parentElement!==dl) dl.insertBefore(st,dl.querySelector(".dialog>.field"));   // the step line sits above the nickname
+    if(m==="signup"&&g&&md.dataset.acs===undefined) md.dataset.acs="1";
+    const one=m==="signup"&&g&&md.dataset.acs==="1";
+    $("acStep").hidden=!(m==="signup"&&g); $("acStepT").textContent=one?"ขั้นที่ 1 / 2 · เลือกวิธีสมัคร":"ขั้นที่ 2 / 2 · ตั้งค่าบัญชี"; $("acBack").hidden=one;
+    $("acGx").classList.toggle("ac-gx-off",m==="signup"&&!one);
+    $("acOr").hidden=!(g&&(one||m==="login")); $("acOrT").textContent=m==="login"?"หรือใช้ชื่อบัญชีและรหัสผ่าน":"หรือ";
+    $("acSelf").hidden=!one; if(!$("acGxS").classList.contains("bad")){ $("acGxT").textContent=m==="login"?"เข้าเร็วด้วย Google":"สมัครเร็วด้วย Google";
+      $("acGxS").textContent=m==="login"?"บัญชีที่ผูกกับ Google ในเครื่องนี้ เข้าได้ทันที":"เติม @ชื่อบัญชีให้ · ไม่ต้องจำรหัส · เกมไม่เก็บอีเมล"; } }
+  function acGxMsg(t){ const s=$("acGxS"); s.textContent=t; s.classList.add("bad"); }
+  function acGxReset(){ $("acGxS").classList.remove("bad"); acStepUI(); }
+  $("acSelf").addEventListener("click",()=>{ beep(660,.04,"triangle",.03); $("modal").dataset.acs="2"; acGxReset(); acCheck(); (nameInput.value.trim()?$("acHandle"):nameInput).focus(); });
+  $("acBack").addEventListener("click",()=>{ beep(560,.04,"triangle",.03); $("modal").dataset.acs="1"; acGxReset(); });
   function acLogout(){ const o=acLoad(); o.cur=null; acSave(o); }
   function acRemove(h){ const o=acLoad(); delete o.list[h]; if(o.cur===h) o.cur=null; acSave(o); }
   $("acTabs").addEventListener("click",e=>{ const b=e.target.closest("[data-acm]"); if(!b) return; beep(660,.04,"triangle",.03); acMode(b.dataset.acm);
@@ -14899,6 +14999,9 @@ from the Ispell distribution they are under the Ispell copyright:
   const I18N_MON={"ม.ค.":"Jan","ก.พ.":"Feb","มี.ค.":"Mar","เม.ย.":"Apr","พ.ค.":"May","มิ.ย.":"Jun","ก.ค.":"Jul","ส.ค.":"Aug","ก.ย.":"Sep","ต.ค.":"Oct","พ.ย.":"Nov","ธ.ค.":"Dec"};
   const i18nG=g=>I18N_G[g]||g;
   const I18N_RX=[
+    [/^ขั้นที่ 1 \/ 2 · เลือกวิธีสมัคร$/,()=>"Step 1 / 2 · choose how"], [/^ขั้นที่ 2 \/ 2 · ตั้งค่าบัญชี$/,()=>"Step 2 / 2 · your account"], [/^‹ เปลี่ยนวิธีสมัคร$/,()=>"‹ Choose another way"],
+    [/^สมัครเร็วด้วย Google$/,()=>"Quick sign-up with Google"], [/^เข้าเร็วด้วย Google$/,()=>"Quick log-in with Google"], [/^เติม @ชื่อบัญชีให้ · ไม่ต้องจำรหัส · เกมไม่เก็บอีเมล$/,()=>"Fills in your @handle · nothing to remember · the game keeps no email"],
+    [/^บัญชีที่ผูกกับ Google ในเครื่องนี้ เข้าได้ทันที$/,()=>"Accounts linked to Google on this device open right away"], [/^หรือ$/,()=>"or"], [/^ตั้งชื่อบัญชีและรหัสผ่านเอง$/,()=>"Set my own handle and password"],
     [/^ยืนยันตัวตนสำเร็จ$/,()=>"Verified"], [/^Google ยืนยันแล้วว่าเป็นเจ้าของบัญชีนี้/,()=>"Google confirmed this account is yours · welcome back!"], [/^เข้าเล่นเลย$/,()=>"Let's play"], [/^หรือใช้ชื่อบัญชีและรหัสผ่าน$/,()=>"or use your handle and password"],
     [/^ยังไม่มีบัญชีที่ผูกกับ Google นี้ในเครื่องนี้/,()=>"No account on this device is linked to this Google account · sign up with Google on the Sign up tab"], [/^Google นี้ผูกกับ @(\S+) ในเครื่องนี้แล้ว/,(m,a)=>`This Google account is already linked to @${a} here · use Google on the Log in tab`],
     [/^รูปโปรไฟล์$/,()=>"Profile photo"], [/^ถ่ายรูป$/,()=>"Take a photo"], [/^เลือกจากคลังรูป$/,()=>"Choose from photos"], [/^ลบรูป ใช้ตัวอักษรแทน$/,()=>"Remove photo, use a letter"], [/^รูปเก็บในเครื่องนี้เท่านั้น/,()=>"The photo stays on this device only. It is never sent to friends or anyone"],
