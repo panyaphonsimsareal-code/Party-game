@@ -5368,6 +5368,96 @@ body.typing #modal .dialog,body.typing #modal .dialog>*,body.typing #modal .ac-t
 .st-acb{display:flex; gap:8px} .st-acb .st-out{flex:1 1 0} .st-acb .st-del:not(#_){color:#FF5A6A}
 .st-acin{border:0; cursor:pointer; white-space:nowrap}
 
+/* ---------- look B for the menu (17 ธ.ค.): white brand header, mini PLAYER card, PLAYER CARD profile, photo picker ---------- */
+html{--b-ink:#141418; --b-acc:#E3192B; --b-acc2:#FF4757; --b-soft:#62626E; --b-line:#DDDDE2}
+html[data-pnth=sky]{--b-acc:#2F7BF0; --b-acc2:#2F7BF0}
+/* top bar */
+html[data-theme] body #tbar:not(#_){background:#fff!important; border-bottom:1px solid #ECECEF!important; box-shadow:0 4px 14px -10px rgba(0,0,0,.25)!important; backdrop-filter:none!important}
+html[data-theme] body #tbar:not(#_) .tb-cd{background:var(--b-ink)!important; border-radius:10px!important; box-shadow:none!important; color:#fff!important}
+html[data-theme] body #tbar:not(#_) .tb-cd *{color:#fff!important}
+html[data-theme] body #tbar:not(#_) .tb-cd b{font-family:"Chakra Petch",Kanit,sans-serif!important}
+html[data-theme] body #tbar:not(#_) .tb-mid small{color:var(--b-acc)!important} html[data-theme] body #tbar:not(#_) .tb-mid p{color:var(--b-ink)!important}
+html[data-theme] body #tbar:not(#_) .tb-dots u{background:#DDD!important} html[data-theme] body #tbar:not(#_) .tb-dots u.on{background:var(--b-acc)!important}
+html[data-theme] body #tbar:not(#_) .tb-fb{background:#fff!important; border:2px solid var(--b-ink)!important; border-radius:12px!important; color:var(--b-ink)!important; box-shadow:0 3px 0 var(--b-ink)!important}
+html[data-theme] body #tbar:not(#_) .tb-fb svg{color:var(--b-acc)!important}
+html[data-theme] body #tbar:not(#_) .tb-menu{background:var(--b-ink)!important; border-radius:12px!important; box-shadow:0 3px 0 var(--b-acc)!important}
+html[data-theme] body #tbar:not(#_) .tb-menu i{background:#fff!important}
+/* header */
+html[data-theme] body .wrap .head:not(#_){margin:0 -16px!important; padding:14px 28px 16px!important; background:#fff!important; border-bottom:3px solid var(--b-ink); box-shadow:none}
+html[data-theme] body .wrap .head:not(#_) .kicker{color:var(--b-ink)!important; letter-spacing:.2em!important; font-family:Montserrat,Kanit,sans-serif!important; white-space:nowrap!important; font-size:11px!important}
+html[data-theme] body .wrap .head:not(#_) .kicker::before{content:""!important; background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHAAAABwCAMAAADxPgR5AAAAkFBMVEX///////7+/////v7+/v/+/v76///+/f39/f79/f39/P38/f38/P38/Pz8/Pv9+/v7/Pz7+/z7+/v7+/r8+vr6+vv6+vr6+fr5+fn19PTr6Oje2trOyMnGtrenp6ezi416eXpwXl/OHiNEQ0M0MzMjIyMSEhIJCgkHBwcGBwYGBgYFBQQDAwMBAQEBAAAAAACesfYwAAANg0lEQVR42rVbCXujOBLV2tHQ8i7raY2bgDgM4QzH8v//3b4qAcZnbs18aWILPdWpqlJFSIwn+eZQnhY0gjBO0iynkaVpEocBfSo9rW68tD09LhDi7ON7aJrQvCjJ8rIez0Zd5mkSSnytXecK5no8iXcQ9w+WM0lWDuOd0RVZTJR66u3V3gR0QZwfZ9W0dlMyK2kcwdqi6qcvyizWRKZ8g8w3AHdYJEzLac08nWR2GkGYpPm0myI1K8jPACqCs8QNRRpbLKW9ZfyW/JGJM7unKg3fYuwjQIZrmLY0ooVdT7vKOd+Tqz1XnLheZ4DUnwJ0XRGkrJN5EtzV/IkTB9arApwAlYHYq48DgryE+DTkRJz3hmTkL7IcleQEWSYPiBR3pRfmTB3g3Du0OZfvQKJE5ThmRtzjx23Dh1SSauzHInlb7c7YooSLFzsi0nHfT+FBBBlY00Aa7gfgGFIKkxGRqb7N1luAnggL7LKI7orikffyWPjtmBvhvQ9QEzuHMfWE58hPDMjf5EAso2vE7TUgph9JuRMhtfzkgMKmWKNObtAorvFS7K4I3+WJ77F554oYSjfcQBQ38JoxD27y/wMDekCCPF6tI54u8LKxHjNHaCm/imgKbP2KRnHB/BR4qVCu/PJg1blGFOe7In6mQqsPL+/cQgyKsb2Uozi3B+Bll3jbT5L45BJiV0dn8hFrvHhor/E+P4QrTDkOpZHuLUBXhIgX8j+u+rh3uS/HsOrGXK5oWADVb6+g3Qj3A/b2pm16ImatOFx7GlKYronetoftB62D/Eh8WlacBIgvkq/a+y2u5sS4xdAmwN0uQNiZfdJdPwwzpYFqQBUnyxHzPrKxxz52Un4/iQnOuoWpYvowGjowVEv5E4g4zUt/0n4L6CqEIvnP4GFxYmoq/jkBEtVDHUr3B+Ac0lScsNUkLwZUPjQm/SECKVherS/YVpLTDn5Gigwgd7B7wckmb8D7IThHOq5bMIn/4gOY8EfgKyl/lsSAIAR57fwnJchSdEiK7McEnRLd2PyMip6FEkPBFD7xcy7cT57r77RFYepxiIAifkkPSVIivUmDp7H/W+vfq6NR6yXHsN/zT6Xml/au1ntNs5RdY1WQoE8ht5HkthXwalCZQEyO53w8zSenw7mvvJojD+rqJTvmvU6/agnNLEmGdGCxM2eOBVEYRssI1fyiiOIomhz9egIgd3hpPQJDP419Uckg5oGIqmKeCkcWC0fJB9UdRj9wiaQukAMpq9VkOfSswJuGZwzQ9OLoKrzUDsNUU8FJFOEgH8uA2U2Om3Mp4VueItUJ27E2Yjf79bql0fDo4NEDCEXhsOw63pYj/HJs5hk8QaZD3SzjtQuxSG3t7EBxboPIWrjPxFPophD8r5oklff1aTStnUt63A0dq7IScP30BY+2pgn0UkObaF+bph5S07VNR54E+tE1r/VA5LL1gUmU58xuTZHursaAhds6FDheBmIypkPbQlq5m8pEbfPahpxlD6ePLYkIH6QpB0ygSAkZBVlDDECwNhF/LGCQrEZagpQaX4LRHYTEJzTFPk3TV0mMGcX/eEJEWpENddsMR3o0Yd3RTl2ZQyXqKVJicR5R7EBKHs5mf67ZMQEORxmxigAQPKWTpYZO2DIUtgQW8nPK0g/tmxOJ9JkldYrf8AwuQ6Nmq0HB5UB26nkHz/dN3b/S/nIicAQk2OuzGoyF63maFA8LH5WvfRcYINy4Pl6XCH+brk6bDu8XgfUfxJuxWOnM1noFuIz/squALUCIXW9iy1AiMRWB3X2uNNSAKGzYYZEjIcLt1rWld4Qut1UI9zJF9j1NOJn9JUcjZlguyqHvxgxyRBmFXRQrPQYqOZhQeGRxWySDIFxunSk0JPW0KjCds6TfI3iULUqKLeSZLfbSKHCG4IUoGdu+r02EDLqHlu0KkNKVNKECRs2xHtQN1lmP8xnA9te+tvW8tkM2p0ryNayknp2VnJVdySbGLKj6viVPUY5EKK8MdWSvUtev+MaVk3XWC692kq0VO/BctV1ODMYix2anQY3WZl83vOVsbDtY7t+UI0BtDFZqX7uBv+/HFngOM6clL7Ec4+yzYP3h6tjTC+AUFbN4FreGMcBvwTH2lHMEWJLU5hhCFfqqJKfQVahq7mYNhMxOgZGWi/GfBcQwRJi/TZnU7CUXnlapD8+OD4qD/2LIOmBCBqqEmg+UApI0wl9ilvp1pSGzbklvXVBjfWFA1+pM3cEPjSkdRfaIoRycCYxf4m1CDnWMqOxQEgCmko1t52OmrU/JwhY7ren3wzpzOwHqeZdQh1IvhuGRwFC12QYvLy+CPGo7ZAbqn0thvdbKixDgnLJYrbUmuow/FnCRobd4Il/bsICLGjgdI3EEIFlQ2w8tFQtxhJClYfZx8ZNQonHOZ3estXA8Ynclw0VL7WG44rsrIsBRWcMA7+VIaReqDmlkz1PmR9Pxbq2jaRenjFc7LFX64iI1ZUc5cx4ZFFSvj8TvleDbrg43RODLy56PYSRexQC6NGPU3VQVKHAIt4sVUEGkJi+lziI3xpo9jeVCDUubZumZIhEy3ktEeR7+ixPaIiVhcD6oi/pqRwFLP0xByPxuewqVpp8FeRr2pQDckynVFIJbtiP8KeuqqkpzsHgvOKcqGplfEh+prEqjpkDFlFWJ/4MTYFVW1Vm+omhX8KU20mDNHmoqk/7H4VPD00EYGmMC6Rs7Arm1D0/Gk567hT/jEXo7qU0Q4HG+PfK8wL5xxtGQT8IIZ8YzNsZmibIxq8DtMR8nCB639JtavtHLDFueFevfV3USOg8hiSYUO0eJouH7hg1oj22QET8jYFtCjgjJs0xiHD476SfRFtFcktJIoP1qp/QxIXE4uDHBh0fcHLnnFZsjn/iTIYI/uKKgCJ2LuTbKLN0dTk2OOXtSAU8E0LwDcQeyfiZFhaQqEgTCU8PKoHAEjHUFN1Oemb0zxzSzmm4Cj9N+Jf2yRPxNwyBMJgnGfcISQUrS01yYWU9uUxS5kEJHBQzwgK2lZC3JmIcBRlzZhPAkxClqm7VG2P24vNOTDARP4bsuAmL/TOKIQa9fZeI3RBrjU99+B2OrfJq8xVurihefYDYuRaQxBfGWdOUXY0mjSH26SnN9mY6hpCqjBdJwRclANBm4JR8qHQ0EaDfhVrlE0KGedTKsffdhjrylLsezrShl0oxGMTlKePnOTMFRMkTa1xQJQZ8hyQS/+UyLz3zQoDoXPod06bg4rdmTksnyoXF2UM78/HdnPyYuqRmQpQBNK8ny455ZHcLiHQCAagqyKhucmrL0TxmsQ2bPO2LzwFezeJUMJzPIJicLgymsB4HOdtWRQm4bhEM/wIl8rCJKQDJQjaJh1NW4JU6zul/zTUsLI4XaBsTT5RpmTrDowGcYxbrBHBA7XNeRxeDybO88O0leYOS4hz3s/X1W+vvD/iCirGQPGImDg7FalnyrOD3Ow1ibwPXyr2lyaOjNPQZuQg2Zi9hsNisfxM9//XV63vzFTxuatwSlHFoQIOXcZqsuZSj0DGPf5WEXdQJ2nbStKLIp7vF6xDHs2fhzCDoUFOCRS1TFWSGKiwL7w+GwlxPKZnMIsPq07MvjYaGARb4iOOwdq/oWg2veXGorfTWTSFRZqI1vQgJ5e30iJfCdc2e/4bE4bmvtgk++algCLsdiocnjDtCMgP0f5AWAtCKg4ZwUZjrsrZ6g1ra1ZaI/U73CMdHxHg3B/nz/T3cALu4BqOA8dLbYJaZMYCLRccL4uKIh2G/OaVgQHgDcqEPl45zoiKUSZgsdjn/YnBHxLhreKrTF49BFlkBbEZa2Kk2udiO+jnBRoHO9YlgsXSzFvv6Hit4Xi4tVVfpnyvquRM5ySuTEic1UFvmz/Y5i5Y27oGCuTIqVz0b++O1M3VLstL7tmgF3yhBT5f3bSueT9EVrhq7uD+312nfX9ncuHX4nhq5vSO0N/ocv9B5eJ3JsuL6VXLdGoNSTX10Rf5Gz/kSEvnnp7FLxD0m82H8XQ5+na3Pv7rU6MlDk7R9QVefxdWyMikSuzxRRyKuL/Nz/HuPwoKDIlMz5akJetyrk3jcgwgAjnEGIGf9+1G0yIfrf0fwRISeqrnRQ3PC039PeEhN9101D4tpyCJEaeL50RSmS9ibejZ4o2zKE5O7zPRncotTdxLsB6FDKgh6zRHxSkMqjLjUU5G5ySdzhPzaYBeLwCSL3uDcqSQ/MzQ0Lea+xDVuMxYdbsZDU6LSjLjX1/kY6bvahIhD1GG4/IkpqSI2oCQ9Zv3I/0gxpmxPpRV9s30slt9tmAy688vBRM+RNP7G0XxaJ966GSKWxSZNSC2UNdnr3DjMh32owBaShftYHTapTX3aYchMtyPvlfqZll1toK5uacmqtbzXRzj27QZJz8bqIH5nT9nFTsrZMsh3OEVdDJLUk69+41OUbI8+WyagL3E5L5MMO0ac32q4VQxZzJ3dCZfCL4Yfx3Hfd5DHt6PEhKd6h6N6pr7xCRn9MbBEeBbl01UtfUMu11M5XO9nJU614dnvgsjhyqZlYfr11ftFBH38bcOqUv/jrAGLu4V2ntnivQ/asdkRgY8bVkoL+AGL++wd1twv8Moz8P6Sht1bDemIEAAAAAElFTkSuQmCC) center/contain no-repeat,#fff!important; box-shadow:0 0 0 1.5px var(--b-ink)!important; border-radius:50%!important}
+html[data-theme] body .wrap .head:not(#_) h1{color:var(--b-ink)!important; -webkit-text-fill-color:currentColor!important; background:none!important; font-family:Kanit,var(--display)!important; font-weight:900!important; white-space:nowrap; box-shadow:inset 0 -.22em 0 color-mix(in srgb,var(--b-acc) 85%,transparent)}
+html[data-theme] body .wrap .head:not(#_) h1 .h1-heart,html[data-theme] body .wrap .head:not(#_) h1::after,html[data-theme] body .wrap .head:not(#_) .title-row::after{display:none!important}
+html[data-theme] body .wrap .head:not(#_) .sub{color:var(--b-soft)!important}
+html.lnd[data-theme] body .wrap .head:not(#_){grid-template-columns:minmax(0,1fr) minmax(230px,320px)}
+html.lnd[data-theme] body .wrap .head:not(#_) h1{font-size:clamp(22px,min(4vw,6.4vh),40px)!important}
+/* the player chip: a mini PLAYER card */
+html[data-theme] body #meChip.me.ub:not(#_){display:block!important; width:100%; max-width:340px; padding:0!important; border-radius:14px!important; overflow:hidden!important; background:#fff!important; border:2px solid var(--b-ink)!important; box-shadow:4px 4px 0 var(--b-acc)!important; color:var(--b-ink)!important; text-align:left!important; min-height:0!important; justify-self:end}
+html[data-theme] body #meChip.ub::before,html[data-theme] body #meChip.ub::after{display:none!important}
+#meChip.ub .ub-band{display:block; padding:3px 12px; background:var(--b-acc); color:#fff; font:800 10px/1.4 Montserrat,sans-serif; letter-spacing:.24em}
+#meChip.ub .ub-row{display:flex; align-items:center; gap:10px; padding:8px 12px 6px}
+#meChip.ub .ub-av{position:relative; flex:none; width:48px; height:48px; border-radius:10px; overflow:hidden; border:2px solid var(--b-ink); display:grid; place-items:center; background:#fff}
+#meChip.ub .ub-av .me-badge{width:100%!important; height:100%!important; border-radius:0!important; display:grid!important; place-items:center; font:800 22px Kanit,sans-serif!important; color:#fff; box-shadow:none!important}
+#meChip.ub .ub-id{flex:1; min-width:0; display:flex; flex-direction:column}
+#meChip.ub .ub-id b{font:700 20px/1.15 "Chakra Petch",Kanit,sans-serif; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+#meChip.ub .ub-id small{font:600 12px/1.3 "Chakra Petch",Kanit,sans-serif; color:var(--b-acc); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+#meChip.ub .ub-sw{flex:none; padding:4px 10px; border-radius:8px; border:1.5px solid var(--b-ink); font:700 12px Kanit,sans-serif}
+#meChip.ub .ub-st{display:grid; grid-template-columns:1fr 1fr; border-top:2px dashed var(--b-line)}
+#meChip.ub .ub-st>span{display:flex; align-items:baseline; justify-content:center; gap:6px; padding:3px 4px}
+#meChip.ub .ub-st>span+span{border-left:2px dashed var(--b-line)}
+#meChip.ub .ub-st b{font:700 15px "Chakra Petch",Kanit,sans-serif} #meChip.ub .ub-st small{font-size:11px; color:var(--b-soft)}
+.pf-img{width:100%; height:100%; object-fit:cover; display:block}
+.st-av .pf-img{border-radius:50%}
+/* profile page: PLAYER CARD */
+.pf-card{border-radius:16px; background:#fff; overflow:hidden; border:2px solid var(--b-ink); box-shadow:4px 4px 0 var(--b-acc); color:var(--b-ink); margin:2px 4px 0 0}
+.pf-band{display:flex; align-items:center; gap:8px; padding:6px 12px; background:var(--b-acc); color:#fff}
+.pf-band img{width:24px; height:24px; border-radius:50%; background:#fff}
+.pf-band span{flex:1; font:800 12px Montserrat,sans-serif; letter-spacing:.22em}
+.pf-band em{font:800 10px Montserrat,sans-serif; font-style:normal; padding:2px 6px; border:1.5px solid #fff; border-radius:4px}
+.pf-body{display:flex; align-items:center; gap:14px; padding:12px}
+.pf-ph{position:relative; flex:none; width:96px; height:96px; padding:0; border-radius:12px; border:2px solid var(--b-ink); overflow:visible; background:#fff; cursor:pointer; display:grid; place-items:center}
+.pf-ph>.pf-img,.pf-ph>.pl-badge{width:100%!important; height:100%!important; border-radius:10px!important; display:grid!important; place-items:center; font:800 40px Kanit,sans-serif!important; color:#fff; box-shadow:none!important}
+.pf-cam{position:absolute; right:-8px; bottom:-8px; width:32px; height:32px; border-radius:9px; background:var(--b-acc); color:#fff; border:2px solid #fff; display:grid; place-items:center; padding:5px; box-shadow:0 2px 0 var(--b-ink)}
+.pf-cam svg{width:100%; height:100%}
+.pf-info{min-width:0; display:flex; flex-direction:column}
+.pf-info b{font:700 28px/1.1 "Chakra Petch",Kanit,sans-serif; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.pf-info span{font:600 15px "Chakra Petch",Kanit,sans-serif; color:var(--b-acc)}
+.pf-info small{margin-top:4px; font-size:12px; color:#8A8A96}
+.pf-st{display:grid; grid-template-columns:repeat(3,1fr); border-top:2px dashed var(--b-line)}
+.pf-st>div{padding:8px 4px; text-align:center} .pf-st>div+div{border-left:2px dashed var(--b-line)}
+.pf-st b{display:block; font:700 22px/1.1 "Chakra Petch",Kanit,sans-serif} .pf-st small{font-size:11.5px; color:var(--b-soft)}
+.pf-chg{display:block; width:calc(100% - 4px); margin-top:12px; padding:10px; border-radius:12px; border:2px solid var(--b-ink); background:#fff; color:var(--b-ink); font:700 15px Kanit,sans-serif; box-shadow:0 3px 0 var(--b-ink); cursor:pointer}
+.pf-chg:active{transform:translateY(2px); box-shadow:0 1px 0 var(--b-ink)}
+.pf-note{margin-top:10px}
+/* photo picker + crop (B: white card, black border, red band) */
+.pfp{position:fixed; inset:0; z-index:9000; display:flex; align-items:center; justify-content:center; padding:12px; background:rgba(10,10,14,.55); backdrop-filter:blur(2px)}
+.pfp[hidden]{display:none}
+.pfp-card{width:min(340px,100%); max-height:calc(100% - 8px); overflow:auto; border-radius:16px; background:#fff; border:2px solid var(--b-ink); box-shadow:5px 5px 0 var(--b-acc); color:var(--b-ink); font-family:Kanit,sans-serif; animation:pfpIn .28s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes pfpIn{from{opacity:0; transform:scale(.92)}}
+.pfp-band{display:flex; align-items:center; padding:8px 8px 8px 14px; background:var(--b-acc); color:#fff; font:800 16px Kanit,sans-serif}
+.pfp-band span{flex:1}
+.pfp-x{width:30px; height:30px; border:0; border-radius:8px; background:rgba(255,255,255,.2); color:#fff; font:700 20px/1 Kanit,sans-serif; cursor:pointer}
+.pfp-pg{padding:12px 14px 14px} .pfp-pg[hidden]{display:none}
+.pfp-pg>button{display:flex; align-items:center; gap:10px; width:100%; margin-top:8px; padding:10px 12px; border-radius:12px; border:2px solid var(--b-ink); background:#fff; color:var(--b-ink); font:700 15px Kanit,sans-serif; text-align:left; box-shadow:0 3px 0 var(--b-ink); cursor:pointer}
+.pfp-pg>button:first-child{margin-top:0} .pfp-pg>button[hidden]{display:none}
+.pfp-i{flex:none; width:30px; height:30px; border-radius:8px; background:var(--b-acc); color:#fff; display:grid; place-items:center; padding:6px}
+.pfp-i svg{width:100%; height:100%}
+.pfp-del{color:#B0121F!important} .pfp-del .pfp-i{background:#F1F1F4; color:#B0121F}
+.pfp-note{margin-top:10px; font-size:11.5px; color:var(--b-soft)} .pfp-msg{margin-top:4px; font-size:12px; color:#C81024} .pfp-msg:empty{display:none}
+.pfp-cam{width:min(240px,62vh); aspect-ratio:1; margin:0 auto; border-radius:12px; overflow:hidden; border:2px solid var(--b-ink); background:#000}
+.pfp-cam video{width:100%; height:100%; object-fit:cover; transform:scaleX(-1)}
+.pfp-crop{display:block; width:min(220px,52vh); height:auto; aspect-ratio:1; margin:0 auto; border-radius:14px; border:2px solid var(--b-ink); touch-action:none; cursor:grab; background:#F1F1F4}
+.pfp-zoom{display:flex; align-items:center; gap:8px; justify-content:center; margin-top:8px}
+.pfp-zoom span{font:700 18px "Chakra Petch",sans-serif; color:var(--b-soft)} .pfp-zoom input{width:170px; accent-color:var(--b-acc)}
+.pfp-pg>small{display:block; margin-top:4px; text-align:center; font-size:11.5px; color:var(--b-soft)}
+.pfp-row{display:flex; gap:8px; margin-top:10px}
+.pfp-row button{flex:1; padding:10px; border-radius:10px; border:2px solid var(--b-ink); background:#fff; color:var(--b-ink); font:700 15px Kanit,sans-serif; cursor:pointer}
+.pfp-row .ok{background:var(--b-acc); border-color:var(--b-acc); color:#fff}
+@media (max-height:380px){ .pfp-pg{padding:8px 12px 10px} .pfp-crop{width:min(170px,44vh)} .pfp-cam{width:min(190px,50vh)} .pfp-row{margin-top:6px} }
+@media (prefers-reduced-motion: reduce){ .pfp-card{animation:none} }
+html[data-theme] body .wrap .head:not(#_) .kicker{overflow:hidden; text-overflow:ellipsis; max-width:100%}
+@media (max-width:700px){ html[data-theme] body .wrap .head:not(#_) .kicker{letter-spacing:.1em!important; font-size:10px!important} }
+
 @media (prefers-reduced-motion: reduce){ #tm.pn .tm-sheet .tm-panel,#tm.pn .tm-sheet .tm-scrim,#tm.pn .tm-sheet *{animation:none!important} }
 @media (prefers-reduced-motion: reduce){ #tm.pn .pn-bg b{animation:none} #tm.pn .pn-card{transition:none} }
 .tm-play[hidden]{display:none}
@@ -7102,8 +7192,11 @@ from the Ispell distribution they are under the Ispell copyright:
   }
   function acFromGoogle(p){
     if(($("modal").dataset.acm||"guest")!=="signup"||!p) return;
-    const local=String(p.email||"").split("@")[0], base=acBase(local)||acBase(p.given_name);   // e.g. panyaphon555 -> panyaphon
-    if(base.length>=3){ acGBase=base; acGUsed=true; const hf=$("acHandle"); if(!acHandleCheck(hf.value,true).ok){ const pick=acIdeas()[0]||base; hf.value=pick; } }
+    // the founder's rule (17 ธ.ค.): the email's own digits are never shown; if the email name had digits, 4 random ones take their place
+    // e.g. panyaphon555 -> panyaphon4821 (a new random number each time)
+    const local=String(p.email||"").split("@")[0], base=acBase(local)||acBase(p.given_name);
+    const rnd4=()=>String(1000+crypto.getRandomValues(new Uint32Array(1))[0]%9000);
+    if(base.length>=3){ acGBase=/[0-9]/.test(local)?base.slice(0,16)+rnd4():base; acGUsed=true; const hf=$("acHandle"); if(!acHandleCheck(hf.value,true).ok){ const pick=acIdeas()[0]||base; hf.value=pick; } }
     const gn=String(p.given_name||String(p.name||"").split(" ")[0]||"").trim();
     if(!nameInput.value.trim()&&gn&&nameCheck(gn)===""){ nameInput.value=gn; nameInput.dispatchEvent(new Event("input",{bubbles:true})); }
     acCheck(); $("acPw").focus();
@@ -7127,6 +7220,87 @@ from the Ispell distribution they are under the Ispell copyright:
   $("acGo").addEventListener("click",acGoNow);
   [$("acHandle"),$("acPw")].forEach(f=>f.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); if(f.id==="acHandle") $("acPw").focus(); else acGoNow(); } }));
   window.pgAcc={cur:acCur,logout:acLogout,remove:acRemove};
+
+  /* ---------- profile photos (17 ธ.ค.) ----------
+     A photo is cropped to a 256×256 JPEG and kept in this browser only ("party-avatars"), one per player:
+     per @handle when that account is logged in, otherwise per nickname. Redrawing it on a canvas also drops
+     the photo's hidden details (place, camera). It is never sent to other players or anywhere else. */
+  function pfAcct(){ try{ return acCur(); }catch(e){ return null; } }
+  function pfKey(name){ const a=pfAcct(); return a&&a.n===name?"@"+a.h:"n:"+name; }
+  function pfAll(){ try{ const o=JSON.parse(localStorage.getItem("party-avatars")); return o&&typeof o==="object"?o:{}; }catch(e){ return {}; } }
+  function pfGet(name){ if(!name) return ""; const e=pfAll()[pfKey(name)]; return e&&/^data:image\/jpeg;base64,/.test(e.d)?e.d:""; }
+  function pfSet(name,d){ const o=pfAll(); o[pfKey(name)]={d,t:Date.now()};
+    const ks=Object.keys(o).sort((a,b)=>o[b].t-o[a].t); ks.slice(8).forEach(k=>delete o[k]);
+    try{ localStorage.setItem("party-avatars",JSON.stringify(o)); return true; }catch(e){ return false; } }
+  function pfDel(name){ const o=pfAll(); delete o[pfKey(name)]; try{ localStorage.setItem("party-avatars",JSON.stringify(o)); }catch(e){} }
+  function avHTML(name,cls){ const d=pfGet(name); return d?`<img class="pf-img" src="${d}" alt="">`:badge(name,cls); }
+  function pfRefresh(){ try{ drawMe(); }catch(e){} try{ plRefresh(); }catch(e){} try{ const st=document.querySelector('#tmSheet .st'); if(st&&!$("tmSheet").hidden&&st.querySelector(".st-body")) st.querySelector(".st-body").innerHTML=stBody("tm"); }catch(e){} }
+  // does this device have a camera? (asks nothing: only counts cameras)
+  let pfCamOk=null;
+  function pfCamCheck(){ if(pfCamOk!==null) return Promise.resolve(pfCamOk);
+    const md=navigator.mediaDevices, mob=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform));
+    if(!md||!md.enumerateDevices) return Promise.resolve(pfCamOk=mob);
+    return md.enumerateDevices().then(l=>pfCamOk=l.some(d=>d.kind==="videoinput")||mob).catch(()=>pfCamOk=mob); }
+  let pfName="", pfSrc=null, pfStream=null, pfView={s:1,x:0,y:0,base:1}, pfPtrs=new Map(), pfPinch=null;
+  function pfBox(){ let el=$("pfPick"); if(el) return el;
+    el=document.createElement("div"); el.className="pfp"; el.id="pfPick"; el.hidden=true; el.setAttribute("role","dialog"); el.setAttribute("aria-modal","true"); el.setAttribute("aria-label","รูปโปรไฟล์");
+    el.innerHTML=`<div class="pfp-card"><div class="pfp-band"><span>รูปโปรไฟล์</span><button type="button" class="pfp-x" data-pf="close" aria-label="ปิด">×</button></div>
+      <div class="pfp-pg" data-pg="menu"><button type="button" data-pf="cam" hidden><span class="pfp-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>ถ่ายรูป</button><button type="button" data-pf="lib"><span class="pfp-i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="1.8" fill="currentColor"/><path d="M5 18l5-5 3 3 2-2 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>เลือกจากคลังรูป</button><button type="button" class="pfp-del" data-pf="del" hidden><span class="pfp-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>ลบรูป ใช้ตัวอักษรแทน</button><p class="pfp-note">รูปเก็บในเครื่องนี้เท่านั้น ไม่ส่งให้เพื่อนหรือใคร</p><p class="pfp-msg" aria-live="polite"></p></div>
+      <div class="pfp-pg" data-pg="cam" hidden><div class="pfp-cam"><video playsinline muted autoplay></video></div><div class="pfp-row"><button type="button" data-pf="back">ยกเลิก</button><button type="button" class="ok" data-pf="snap">ถ่าย</button></div></div>
+      <div class="pfp-pg" data-pg="crop" hidden><canvas class="pfp-crop" width="440" height="440" aria-label="ลากเพื่อเลื่อนรูป"></canvas><div class="pfp-zoom"><span aria-hidden="true">−</span><input type="range" min="100" max="400" value="100" aria-label="ซูม"><span aria-hidden="true">+</span></div><small>ลากเพื่อเลื่อน · ถ่างนิ้วหรือเลื่อนแถบเพื่อซูม</small><div class="pfp-row"><button type="button" data-pf="back">ยกเลิก</button><button type="button" class="ok" data-pf="use">ใช้รูปนี้</button></div></div>
+      <input type="file" accept="image/*" hidden class="pfp-lib"><input type="file" accept="image/*" capture="user" hidden class="pfp-capf"></div>`;
+    document.body.appendChild(el);
+    el.addEventListener("click",e=>{ if(e.target===el) return pfClose(); const b=e.target.closest("[data-pf]"); if(!b) return; const k=b.dataset.pf; beep(660,.04,"triangle",.03);
+      if(k==="close") pfClose(); else if(k==="lib") el.querySelector(".pfp-lib").click(); else if(k==="cam") pfCamStart(); else if(k==="back"){ pfCamStop(); pfPage("menu"); }
+      else if(k==="snap") pfSnap(); else if(k==="use") pfUse(); else if(k==="del"){ pfDel(pfName); pfRefresh(); pfClose(); toast("ลบรูปแล้ว ใช้ตัวอักษรแทน"); } });
+    el.querySelectorAll('input[type=file]').forEach(f=>f.addEventListener("change",()=>{ const file=f.files&&f.files[0]; f.value=""; if(file) pfLoadFile(file); }));
+    const cv=el.querySelector(".pfp-crop"), zr=el.querySelector(".pfp-zoom input");
+    zr.addEventListener("input",()=>{ pfZoomTo(+zr.value/100); });
+    cv.addEventListener("pointerdown",e=>{ cv.setPointerCapture?.(e.pointerId); pfPtrs.set(e.pointerId,{x:e.clientX,y:e.clientY}); if(pfPtrs.size===2){ const [a,b]=[...pfPtrs.values()]; pfPinch={d:Math.hypot(a.x-b.x,a.y-b.y),s:pfView.s}; } });
+    cv.addEventListener("pointermove",e=>{ const p=pfPtrs.get(e.pointerId); if(!p) return; const k=cv.width/cv.getBoundingClientRect().width;
+      if(pfPtrs.size===1){ pfView.x+=(e.clientX-p.x)*k; pfView.y+=(e.clientY-p.y)*k; p.x=e.clientX; p.y=e.clientY; pfDraw(); }
+      else { p.x=e.clientX; p.y=e.clientY; const [a,b]=[...pfPtrs.values()]; if(pfPinch){ pfZoomTo(pfPinch.s*Math.hypot(a.x-b.x,a.y-b.y)/Math.max(1,pfPinch.d)); zr.value=String(Math.round(pfView.s*100)); } } });
+    const up=e=>{ pfPtrs.delete(e.pointerId); if(pfPtrs.size<2) pfPinch=null; };
+    cv.addEventListener("pointerup",up); cv.addEventListener("pointercancel",up);
+    cv.addEventListener("wheel",e=>{ e.preventDefault(); pfZoomTo(pfView.s*(e.deltaY<0?1.08:1/1.08)); zr.value=String(Math.round(pfView.s*100)); },{passive:false});
+    el.addEventListener("keydown",e=>{ if(e.key==="Escape") pfClose(); });
+    return el; }
+  function pfPage(p){ const el=pfBox(); el.querySelectorAll(".pfp-pg").forEach(x=>x.hidden=x.dataset.pg!==p); }
+  function pfMsg(t){ const m=pfBox().querySelector(".pfp-msg"); if(m) m.textContent=t||""; }
+  function pfPickOpen(name){ if(!name){ toast("ใส่ชื่อก่อน แล้วค่อยใส่รูปนะ"); return; } pfName=name; const el=pfBox(); pfMsg(""); pfPage("menu");
+    el.querySelector('[data-pf="del"]').hidden=!pfGet(name);
+    pfCamCheck().then(ok=>{ el.querySelector('[data-pf="cam"]').hidden=!ok; });
+    el.hidden=false; el.querySelector('[data-pf="lib"]').focus?.(); }
+  function pfClose(){ pfCamStop(); const el=$("pfPick"); if(el) el.hidden=true; pfSrc=null; }
+  async function pfCamStart(){
+    const md=navigator.mediaDevices;
+    if(!md||!md.getUserMedia){ pfBox().querySelector(".pfp-capf").click(); return; }   // no in-page camera: let the phone's camera app take it
+    try{ pfStream=await md.getUserMedia({video:{facingMode:"user",width:{ideal:720},height:{ideal:720}},audio:false});
+      const v=pfBox().querySelector(".pfp-cam video"); v.srcObject=pfStream; pfPage("cam"); await v.play?.().catch(()=>{});
+    }catch(e){ pfCamStop(); if(e&&e.name==="NotAllowedError") pfMsg("ยังไม่ได้อนุญาตให้ใช้กล้อง เปิดสิทธิ์กล้องในเบราว์เซอร์ หรือเลือกจากคลังรูปแทนนะ"); else pfBox().querySelector(".pfp-capf").click(); } }
+  function pfCamStop(){ if(pfStream){ pfStream.getTracks().forEach(t=>t.stop()); pfStream=null; } const v=$("pfPick")?.querySelector(".pfp-cam video"); if(v) v.srcObject=null; }
+  function pfSnap(){ const v=pfBox().querySelector(".pfp-cam video"); const w=v.videoWidth, h=v.videoHeight; if(!w||!h) return;
+    const c=document.createElement("canvas"); c.width=w; c.height=h; const x=c.getContext("2d"); x.translate(w,0); x.scale(-1,1); x.drawImage(v,0,0,w,h);   // as seen in the mirror
+    pfCamStop(); pfStart(c,w,h); }
+  function pfLoadFile(file){ if(!/^image\//.test(file.type||"image/")){ pfMsg("ไฟล์นี้ไม่ใช่รูป"); return; }
+    const url=URL.createObjectURL(file), im=new Image();
+    im.onload=()=>{ URL.revokeObjectURL(url); pfStart(im,im.naturalWidth,im.naturalHeight); };
+    im.onerror=()=>{ URL.revokeObjectURL(url); pfMsg("เปิดรูปนี้ไม่ได้ ลองรูปอื่นนะ"); };
+    im.src=url; }
+  function pfStart(src,w,h){ pfSrc={src,w,h}; const cv=pfBox().querySelector(".pfp-crop"); pfView={base:Math.max(cv.width/w,cv.height/h),s:1,x:0,y:0};
+    pfBox().querySelector(".pfp-zoom input").value="100"; pfPage("crop"); pfDraw(); }
+  function pfZoomTo(s){ pfView.s=Math.min(4,Math.max(1,s)); pfDraw(); }
+  function pfClamp(W){ const k=pfView.base*pfView.s, iw=pfSrc.w*k, ih=pfSrc.h*k, mx=Math.max(0,(iw-W)/2), my=Math.max(0,(ih-W)/2);
+    pfView.x=Math.min(mx,Math.max(-mx,pfView.x)); pfView.y=Math.min(my,Math.max(-my,pfView.y)); return {k,iw,ih}; }
+  function pfPaint(cv){ const W=pfBox().querySelector(".pfp-crop").width, {iw,ih}=pfClamp(W), r=cv.width/W, x=cv.getContext("2d");
+    x.fillStyle="#fff"; x.fillRect(0,0,cv.width,cv.height); x.imageSmoothingQuality="high";
+    x.drawImage(pfSrc.src,((W-iw)/2+pfView.x)*r,((W-ih)/2+pfView.y)*r,iw*r,ih*r); }
+  function pfDraw(){ if(!pfSrc) return; pfPaint(pfBox().querySelector(".pfp-crop")); }
+  function pfUse(){ if(!pfSrc) return; const c=document.createElement("canvas"); c.width=c.height=256; pfPaint(c);
+    let d=""; try{ d=c.toDataURL("image/jpeg",.85); }catch(e){}
+    if(!d||!pfSet(pfName,d)){ pfMsg("บันทึกรูปไม่ได้ เครื่องนี้ไม่ยอมให้เก็บข้อมูล"); pfPage("menu"); return; }
+    pfRefresh(); pfClose(); toast("ใส่รูปโปรไฟล์แล้ว!"); }
+
 
   // the name is remembered on this phone: leaving, coming back or reloading the page goes straight in
   const NAME_KEY="party-name";
@@ -7158,9 +7332,10 @@ from the Ispell distribution they are under the Ispell copyright:
     const chip=$("meChip");
     if(current){
       chip.className="me"+gearCls(current.name);
-      chip.innerHTML=BDAY
-        ?`<span class="me-av">${badge(current.name,"me-badge")}${BDAY?gearOnAv(current.name):""}</span><span class="me-name"><small class="me-k">${ownMe(current.name)?"สวัสดี เจ้าของเกม!":"สวัสดี!"}</small>${esc(current.name)}<small>${ownMe(current.name)?"วันนี้จะเสกอะไรดี?":"วันนี้เล่นเกมไหนดี?"}</small><small class="me-ch">แตะเพื่อเปลี่ยนคนเล่น</small></span>`
-        :`<span class="me-av">${badge(current.name,"me-badge")}<i class="me-hrt"></i></span><span class="me-name"><small class="me-k">คนเล่นตอนนี้</small>${esc(current.name)}<small>แตะเพื่อเปลี่ยนคนเล่น</small></span><span class="me-sw">เปลี่ยน</span>`;
+      const a=pfAcct(), mine=!!(a&&a.n===current.name), own=ownMe(current.name);
+      chip.className="me ub"+gearCls(current.name);
+      chip.setAttribute("aria-label",`${current.name} · แตะเพื่อเปลี่ยนคนเล่น`);
+      chip.innerHTML=`<span class="ub-band">${own?"OWNER":"PLAYER"}${mine?"":" · GUEST"}</span><span class="ub-row"><span class="ub-av">${avHTML(current.name,"me-badge")}${pfGet(current.name)?"":gearOnAv(current.name)}</span><span class="ub-id"><b>${esc(current.name)}</b><small>${mine?"@"+esc(a.h):"ยังไม่มีบัญชี · สมัครได้"}</small></span><span class="ub-sw">เปลี่ยน</span></span><span class="ub-st"><span><b>${signOf(current.name,"all")}</b><small>ลายเซ็น</small></span><span><b>${plRank(current.name)}</b><small>อันดับ</small></span></span>`;
     }else if(owner){
       chip.className="me owner";
       chip.innerHTML=`<img src="${OWNER_IMG}" alt=""><span class="me-name">เจ้าของกิจกรรม<small>แตะเพื่อดูป๊อปอัปของน้อง ๆ</small></span>`;
@@ -14271,6 +14446,7 @@ from the Ispell distribution they are under the Ispell copyright:
       else if(b.id==="plGOut"){ const nm=myName(); gUnlink(); plMenuClose(true); wipe(()=>{ if(!gEl.hidden) closeGame(); current=null; drawMe(); openModal(nm); }); }
       else if(b.id==="plAcOut"){ acLogout(); plRefresh(); toast("ออกจากระบบแล้ว · ยังเล่นต่อแบบแขกได้"); }
       else if(b.id==="plAcDel"){ if(b.dataset.sure){ acRemove(b.dataset.h); plRefresh(); toast("ลบบัญชีออกจากเครื่องแล้ว"); } else { b.dataset.sure="1"; b.textContent="แตะอีกครั้งเพื่อลบ"; setTimeout(()=>{ if(b.isConnected){ delete b.dataset.sure; b.textContent="ลบบัญชีออกจากเครื่อง"; } },3000); } }
+      else if(b.id==="pfPh") pfPickOpen(myName());
       else if(b.id==="plAcIn") wipe(()=>{ plMenuClose(true); if(!gEl.hidden) closeGame(); openModal(myName()||""); acMode("signup"); });
       else if(b.id==="plChg") wipe(()=>{ plMenuClose(true); if(!gEl.hidden) closeGame(); openModal(); });
       else if(b.id==="plQr"){ plMenuClose(true); $("qrFab")?.click(); }
@@ -14337,7 +14513,7 @@ from the Ispell distribution they are under the Ispell copyright:
     if(stTab==="acc"){
       const name=myName(), on=G_NEED&&gLinked();
       const gTxt=!G_NEED?"เชื่อมได้ในหน้าเว็บจริงของเกม":on?"เชื่อมแล้ว · เกมจำแค่รหัสลับ ไม่เก็บอีเมล":"ยังไม่ได้เชื่อม · เชื่อมได้ตอนใส่ชื่อ";
-      return `<div class="st-row st-me">${name?`<span class="st-av">${badge(name,"st-badge")}</span>`:`<span class="st-av"><span class="st-badge" style="background:#C9D1E3">?</span></span>`}<span class="st-rt"><b>${name?esc(name):"ยังไม่ได้ใส่ชื่อ"}</b><small>${name?"ชื่อที่ใช้เล่นตอนนี้":"ใส่ชื่อเล่นตอนกดเข้าเล่น"}</small></span>${gOwner()?`<span class="st-own">${gearIcon("owncrown")}เจ้าของเกม</span>`:""}</div>
+      return `<div class="st-row st-me">${name?`<span class="st-av">${avHTML(name,"st-badge")}</span>`:`<span class="st-av"><span class="st-badge" style="background:#C9D1E3">?</span></span>`}<span class="st-rt"><b>${name?esc(name):"ยังไม่ได้ใส่ชื่อ"}</b><small>${name?"ชื่อที่ใช้เล่นตอนนี้":"ใส่ชื่อเล่นตอนกดเข้าเล่น"}</small></span>${gOwner()?`<span class="st-own">${gearIcon("owncrown")}เจ้าของเกม</span>`:""}</div>
         ${(()=>{ const a=acCur();
             return a?`<div class="st-row st-ac"><span class="st-ic st-aci">@</span><span class="st-rt"><b>@${esc(a.h)}</b><small>บัญชีผู้เล่นในเครื่องนี้ · ชื่อเล่น ${esc(a.n)}</small></span></div><div class="st-acb"><button type="button" class="st-out" id="${p}AcOut">ออกจากระบบ</button><button type="button" class="st-out st-del" id="${p}AcDel" data-h="${esc(a.h)}">ลบบัญชีออกจากเครื่อง</button></div>`
                    :`<div class="st-row st-ac"><span class="st-ic st-aci">@</span><span class="st-rt"><b>บัญชีผู้เล่น</b><small>ยังไม่ได้เข้าสู่ระบบ · เล่นแบบแขกอยู่</small></span><button type="button" class="st-pill st-acin" id="${p}AcIn">สมัคร / เข้าสู่ระบบ</button></div>`; })()}
@@ -14631,18 +14807,13 @@ from the Ispell distribution they are under the Ispell copyright:
     const home=gEl.hidden, name=myName(), all=name?signOf(name,"all"):0, here=name?signOf(name,GAME):0, gName=GAMES.find(x=>x.id===GAME)?.name||"เกมนี้", tier=tierOf(all), next=SIGN_TIERS.find(t=>all<t), canVibe=!!navigator.vibrate;
     const sw=(id,on,label,desc,ic,dis)=>`<div class="pl-row"><span class="pl-ric">${ic}</span><span class="pl-rt"><b>${label}</b><small>${desc}</small></span><button type="button" class="pl-sw" id="${id}" role="switch" aria-checked="${!!on}" aria-label="${label}" ${dis?"disabled":""}><i></i></button></div>`;
     const S0=name?bdgStats(name):null, bGot=name?BADGES.filter(b=>b.v(S0)>=b.need).length:0;
-    if(plPg==="prof") return `<p class="pl-k">โปรไฟล์</p>
-      <section class="pl-card pl-prof${gearCls(name)}">${name?`<span class="pl-av">${badge(name,"pl-badge")}${gearOnAv(name)}</span>`:`<span class="pl-badge" style="background:#C9D1E3">?</span>`}<span class="pl-pt">${name&&gOwner()?`<small class="pl-own">${gearIcon("owncrown")}เจ้าของเกม</small>`:`<small>คนเล่นตอนนี้</small>`}<b>${name?esc(name):"ยังไม่ได้ใส่ชื่อ"}</b></span><button class="pl-chg" id="plChg" type="button">${name?"เปลี่ยนคนเล่น":"ใส่ชื่อ"}</button>
-        </section>
-      <p class="pl-k">แต้ม</p>
-      <section class="pl-card pl-pts">
-        <div class="pl-stats">
-          <div class="pl-stat"><b>${SIGN_IC}× ${all}</b><small>ลายเซ็นทั้งหมด</small></div>
-          ${home?`<div class="pl-stat"><b>${plRank(name)}</b><small>อันดับในตาราง</small></div>`:`<div class="pl-stat"><b>× ${here}</b><small>จาก${gName}</small></div>`}
-        </div>
-        <p class="pl-note">${eventOn()?(ownX2()?"เล่นจบ 1 เกม ได้ 2 ลายเซ็น (เจ้าของเกมเสกคูณ 2 ไว้)":"เล่นจบ 1 เกม ได้ 1 ลายเซ็น (ชนะหรือแพ้ก็ได้)"):`งานเริ่ม 4 พฤศจิกายน · อีก ${daysToEvent()} วัน · ตอนนี้ลองเล่นได้ แต่ยังไม่ได้ลายเซ็น`}</p>
-      </section>
-      `;
+    if(plPg==="prof"){ const ac=pfAcct(), mine=!!(name&&ac&&ac.n===name), dt=mine&&ac.at?new Date(ac.at).toLocaleDateString("th-TH",{day:"numeric",month:"short",year:"numeric"}):"";
+      return `<section class="pf-card${gearCls(name)}"><div class="pf-band"><img src="data:image/png;base64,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" alt=""><span>PLAYER CARD</span><em>BETA</em></div>
+        <div class="pf-body">${name?`<button type="button" class="pf-ph" id="pfPh" aria-label="เปลี่ยนรูปโปรไฟล์">${avHTML(name,"pl-badge")}${pfGet(name)?"":gearOnAv(name)}<span class="pf-cam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button>`:`<span class="pf-ph"><span class="pl-badge" style="background:#C9D1E3">?</span></span>`}
+          <div class="pf-info">${name&&gOwner()?`<small class="pl-own">${gearIcon("owncrown")}เจ้าของเกม</small>`:""}<b>${name?esc(name):"ยังไม่ได้ใส่ชื่อ"}</b><span>${mine?"@"+esc(ac.h):name?"แขก · ยังไม่มีบัญชี":""}</span><small>${mine?`สมาชิกตั้งแต่ ${dt}`:name?"สมัครบัญชีได้ตอนเปลี่ยนคนเล่น":""}</small></div></div>
+        <div class="pf-st"><div><b>${all}</b><small>ลายเซ็นทั้งหมด</small></div>${home?`<div><b>${plRank(name)}</b><small>อันดับในตาราง</small></div>`:`<div><b>${here}</b><small>จาก${gName}</small></div>`}<div><b>${tier}</b><small>ดาว</small></div></div></section>
+      <button class="pf-chg" id="plChg" type="button">${name?"เปลี่ยนคนเล่น":"ใส่ชื่อ"}</button>
+      <p class="pl-note pf-note">${eventOn()?(ownX2()?"เล่นจบ 1 เกม ได้ 2 ลายเซ็น (เจ้าของเกมเสกคูณ 2 ไว้)":"เล่นจบ 1 เกม ได้ 1 ลายเซ็น (ชนะหรือแพ้ก็ได้) · ครบ 100 · 200 · 500 ได้ดาว"):`งานเริ่ม 4 พฤศจิกายน · อีก ${daysToEvent()} วัน · ตอนนี้ลองเล่นได้ แต่ยังไม่ได้ลายเซ็น`}</p>`; }
     if(plPg==="bdg") return `
       <section class="pl-card pl-bdg">${plBdgHTML(name)}</section>
       `;
@@ -14696,6 +14867,10 @@ from the Ispell distribution they are under the Ispell copyright:
   const I18N_MON={"ม.ค.":"Jan","ก.พ.":"Feb","มี.ค.":"Mar","เม.ย.":"Apr","พ.ค.":"May","มิ.ย.":"Jun","ก.ค.":"Jul","ส.ค.":"Aug","ก.ย.":"Sep","ต.ค.":"Oct","พ.ย.":"Nov","ธ.ค.":"Dec"};
   const i18nG=g=>I18N_G[g]||g;
   const I18N_RX=[
+    [/^รูปโปรไฟล์$/,()=>"Profile photo"], [/^ถ่ายรูป$/,()=>"Take a photo"], [/^เลือกจากคลังรูป$/,()=>"Choose from photos"], [/^ลบรูป ใช้ตัวอักษรแทน$/,()=>"Remove photo, use a letter"], [/^รูปเก็บในเครื่องนี้เท่านั้น/,()=>"The photo stays on this device only. It is never sent to friends or anyone"],
+    [/^ถ่าย$/,()=>"Snap"], [/^ยกเลิก$/,()=>"Cancel"], [/^ใช้รูปนี้$/,()=>"Use this photo"], [/^ลากเพื่อเลื่อน/,()=>"Drag to move · pinch or use the slider to zoom"], [/^ใส่รูปโปรไฟล์แล้ว!$/,()=>"Profile photo set!"], [/^ลบรูปแล้ว ใช้ตัวอักษรแทน$/,()=>"Photo removed"],
+    [/^ยังไม่ได้อนุญาตให้ใช้กล้อง/,()=>"Camera not allowed. Turn on camera access in the browser, or choose from photos"], [/^ไฟล์นี้ไม่ใช่รูป$/,()=>"That file isn't a picture"], [/^เปิดรูปนี้ไม่ได้/,()=>"Couldn't open that picture. Try another"], [/^บันทึกรูปไม่ได้/,()=>"Couldn't save the photo on this device"], [/^ใส่ชื่อก่อน แล้วค่อยใส่รูปนะ$/,()=>"Add a name first, then a photo"],
+    [/^ยังไม่มีบัญชี · สมัครได้$/,()=>"No account yet · sign up any time"], [/^เปลี่ยน$/,()=>"Change"], [/^ลายเซ็น$/,()=>"Signatures"], [/^อันดับ$/,()=>"Rank"], [/^ดาว$/,()=>"Stars"], [/^แขก · ยังไม่มีบัญชี$/,()=>"Guest · no account yet"], [/^สมาชิกตั้งแต่ (.+)$/,(m,a)=>`Member since ${a}`], [/^สมัครบัญชีได้ตอนเปลี่ยนคนเล่น$/,()=>"Sign up from Change player"],
     [/^เล่นเลย$/,()=>"Play now"], [/^สมัครบัญชี$/,()=>"Sign up"], [/^เข้าสู่ระบบ$/,()=>"Log in"], [/^สร้างบัญชีแล้วเข้าเล่น$/,()=>"Create account & play"], [/^กำลังสร้างบัญชี\.\.\.$/,()=>"Creating account..."], [/^กำลังตรวจรหัส\.\.\.$/,()=>"Checking..."],
     [/^บัญชีอยู่ในเครื่องนี้เท่านั้น/,()=>"Accounts stay on this device only · the password is stored one-way encrypted, nobody can read it · "], [/^นโยบายความเป็นส่วนตัว$/,()=>"Privacy policy"],
     [/^ตั้งชื่อบัญชี a–z ตัวเล็ก ตัวเลข _ \. ได้/,()=>"Pick a handle: lowercase a–z, numbers, _ and ."], [/^ชื่อบัญชีใช้ภาษาอังกฤษตัวเล็ก/,()=>"Handles use lowercase English · switch your keyboard to EN"], [/^ชื่อบัญชีใช้ได้แค่ a–z/,()=>"Only lowercase a–z, numbers, _ and ."],
