@@ -5367,6 +5367,17 @@ body.typing #modal .dialog,body.typing #modal .dialog>*,body.typing #modal .ac-t
 .st-ac .st-aci{font:800 18px/1 "Chakra Petch",Kanit,sans-serif; color:#E3192B}
 .st-acb{display:flex; gap:8px} .st-acb .st-out{flex:1 1 0} .st-acb .st-del:not(#_){color:#FF5A6A}
 .st-acin{border:0; cursor:pointer; white-space:nowrap}
+/* log in with Google (17 ธ.ค.) */
+html #modal .ac-or{margin:6px 0 0; text-align:center; font:400 11px/1.3 Kanit,var(--display); color:var(--nsoft)}
+html #modal .ac-or[hidden]{display:none}
+.acw-body{display:flex; flex-direction:column; align-items:center; text-align:center; gap:2px}
+.acw-ok{width:54px; height:54px; border-radius:50%; background:#12924A; color:#fff; display:grid; place-items:center; padding:12px; margin:2px 0 6px; animation:acwPop .45s cubic-bezier(.3,1.6,.5,1) both}
+.acw-ok svg{width:100%; height:100%}
+@keyframes acwPop{from{transform:scale(.3); opacity:0}}
+.acw-body>b{font:700 24px/1.15 "Chakra Petch",Kanit,sans-serif} .acw-h{font:600 14px "Chakra Petch",Kanit,sans-serif; color:var(--b-acc,#E3192B)}
+.acw-body p{margin:6px 0 4px; font-size:12.5px; color:#62626E}
+.acw-go{margin-top:6px; width:100%; padding:10px; border-radius:10px; border:2px solid var(--b-acc,#E3192B); background:var(--b-acc,#E3192B); color:#fff; font:700 15px Kanit,sans-serif; cursor:pointer}
+.pfp-pg.acw-body>button.acw-go{display:block; justify-content:center; text-align:center; background:var(--b-acc,#E3192B); border-color:var(--b-acc,#E3192B); color:#fff; box-shadow:0 3px 0 #8E0F1C}
 
 /* ---------- look B for the menu (17 ธ.ค.): white brand header, mini PLAYER card, PLAYER CARD profile, photo picker ---------- */
 html{--b-ink:#141418; --b-acc:#E3192B; --b-acc2:#FF4757; --b-soft:#62626E; --b-line:#DDDDE2}
@@ -5687,7 +5698,7 @@ window.__xSnow=function(host,fixed){ var cv=document.createElement("canvas"); cv
          <button type="button" role="tab" data-acm="guest" aria-selected="true">เล่นเลย</button><button type="button" role="tab" data-acm="signup" aria-selected="false">สมัครบัญชี</button><button type="button" role="tab" data-acm="login" aria-selected="false">เข้าสู่ระบบ</button>
        </div>
        <div class="ac-box" id="acBox" hidden>
-         <div class="ac-gb" id="acGBtn" hidden></div>
+         <div class="ac-gb" id="acGBtn" hidden></div><p class="ac-or" id="acOr" hidden>หรือใช้ชื่อบัญชีและรหัสผ่าน</p>
          <label class="ac-f" id="acHf"><span class="ac-at">@</span><input id="acHandle" type="text" inputmode="email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="24" placeholder="ชื่อบัญชี"></label>
          <p class="ac-hint" id="acHh" aria-live="polite"></p>
          <div class="ac-f ac-pwf"><input id="acPw" type="password" autocomplete="new-password" maxlength="64" placeholder="รหัสผ่าน"><button type="button" class="ac-ib" id="acEye" aria-label="แสดงรหัสผ่าน" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></button><button type="button" class="ac-ib ac-dice" id="acRnd" aria-label="สุ่มรหัสผ่านให้"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="8.5" r="1.6" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.6" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.6" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.6" fill="currentColor"/></svg><span>สุ่ม</span></button></div>
@@ -7121,7 +7132,7 @@ from the Ispell distribution they are under the Ispell copyright:
     const a=w(0); return a[0].toUpperCase()+a.slice(1)+"-"+w(1)+"-"+w(2)+(10+r[3]%90)+"!?#*"[r[4]%4]; }
   // handle ideas: from the Google email name without its digits, or from an English nickname
   function acBase(t){ return String(t||"").toLowerCase().replace(/[0-9]+/g,"").replace(/[^a-z._]/g,"").replace(/[._]{2,}/g,"_").replace(/^[._]+|[._]+$/g,"").slice(0,20); }
-  let acGBase="", acGUsed=false, acBusy=false;
+  let acGBase="", acGUsed=false, acBusy=false, acGid="";
   function acIdeas(){ const nick=nameInput.value.trim(), base=acGBase||acBase(nick); if(base.length<3) return [];
     const out=[]; for(const c of [base,base+"_party",base+"_play",base+".pg"]) if(c.length<=20&&acHandleCheck(c,true).ok&&!out.includes(c)) out.push(c);
     return out.slice(0,3); }
@@ -7173,9 +7184,10 @@ from the Ispell distribution they are under the Ispell copyright:
         if(Object.keys(o.list).length>=AC_MAX){ acSay($("acPh"),`เครื่องนี้มีบัญชีครบ ${AC_MAX} บัญชีแล้ว ลบบัญชีเก่าในการตั้งค่าก่อนนะ`,"bad"); return; }
         if(o.list[h]){ acCheck(); return; }
         const salt=crypto.getRandomValues(new Uint8Array(16)), key=await acHash(pw,salt,AC_IT), nick=nameInput.value.trim();
-        o.list[h]={n:nick,s:b64(salt),k:b64(key),it:AC_IT,at:Date.now(),...(acGUsed?{g:1}:{})}; o.cur=h;
+        const gFree=acGid&&!Object.values(o.list).some(x=>x.gid===acGid);
+        o.list[h]={n:nick,s:b64(salt),k:b64(key),it:AC_IT,at:Date.now(),...(acGUsed?{g:1}:{}),...(gFree?{gid:acGid}:{})}; o.cur=h;
         if(!acSave(o)){ acSay($("acPh"),"บันทึกบัญชีไม่ได้ เครื่องนี้ไม่ยอมให้เก็บข้อมูล (โหมดไม่ระบุตัวตน?)","bad"); return; }
-        acGBase=""; acGUsed=false; acEnter(nick); toast(`สร้างบัญชี @${h} แล้ว!`);
+        acGBase=""; acGUsed=false; acGid=""; acEnter(nick); toast(`สร้างบัญชี @${h} แล้ว!`);
       } else {
         const a=o.list[h];
         if(!a){ acSay($("acHh"),`ไม่พบ @${h} ในเครื่องนี้ · บัญชีอยู่เฉพาะเครื่องที่สมัครนะ`,"bad"); acShake($("acHf")); return; }
@@ -7191,7 +7203,12 @@ from the Ispell distribution they are under the Ispell copyright:
     finally{ acBusy=false; go.textContent=label; if(!$("modal").hidden) acCheck(); }
   }
   function acFromGoogle(p){
-    if(($("modal").dataset.acm||"guest")!=="signup"||!p) return;
+    const shown=!$("modal").hidden, md=shown?($("modal").dataset.acm||"guest"):"", gid=(gAcct&&gAcct.id)||"";
+    if(md==="login"){ acGoogleLogin(gid); return; }
+    if(md!=="signup"||!p){ acLinkCur(gid); return; }
+    acGid=gid;
+    const owner=Object.entries(acLoad().list).find(([k,x])=>x.gid&&x.gid===gid);
+    if(owner){ acSay($("acHh"),`Google นี้ผูกกับ @${owner[0]} ในเครื่องนี้แล้ว · ไปที่แท็บเข้าสู่ระบบ แล้วกดปุ่ม Google ได้เลย`,"bad"); acGid=""; return; }
     // the founder's rule (17 ธ.ค.): the email's own digits are never shown; if the email name had digits, 4 random ones take their place
     // e.g. panyaphon555 -> panyaphon4821 (a new random number each time)
     const local=String(p.email||"").split("@")[0], base=acBase(local)||acBase(p.given_name);
@@ -7203,12 +7220,27 @@ from the Ispell distribution they are under the Ispell copyright:
   }
   // on the real site, a Google button inside the sign-up box (the email is read once to suggest a handle, then dropped)
   async function acGRender(){
-    const el=$("acGBtn"); if(!el) return; const on=G_NEED&&($("modal").dataset.acm==="signup");
-    el.hidden=!on; if(!on||el.dataset.done) return;
+    const el=$("acGBtn"); if(!el) return; const m=$("modal").dataset.acm, on=G_NEED&&(m==="signup"||m==="login");
+    el.hidden=!on; $("acOr").hidden=!(on&&m==="login"); if(!on||el.dataset.done===m) return; el.innerHTML="";
     try{ await gLoad(); google.accounts.id.initialize({client_id:G_CLIENT,callback:gGot,auto_select:false,cancel_on_tap_outside:true,itp_support:true,use_fedcm_for_prompt:true});
-      google.accounts.id.renderButton(el,{type:"standard",theme:"outline",size:"medium",shape:"pill",text:"signup_with",logo_alignment:"left",locale:"th",width:240}); el.dataset.done="1";
+      google.accounts.id.renderButton(el,{type:"standard",theme:"outline",size:"medium",shape:"pill",text:m==="login"?"signin_with":"signup_with",logo_alignment:"left",locale:"th",width:240}); el.dataset.done=m;
     }catch(e){ el.hidden=true; }
   }
+  // Google linked from Settings while logged in: tie it to that account (if no other account here uses it)
+  function acLinkCur(gid){ const o=acLoad(); if(!gid||!o.cur||!o.list[o.cur]||o.list[o.cur].gid) return;
+    if(Object.values(o.list).some(x=>x.gid===gid)) return; o.list[o.cur].gid=gid; o.list[o.cur].g=1; acSave(o); }
+  // log in with Google: the account on this device linked to this Google account opens straight away, with a pop-up
+  function acGoogleLogin(gid){
+    const o=acLoad(), hit=gid&&Object.entries(o.list).find(([k,x])=>x.gid===gid);
+    if(!hit){ acSay($("acHh"),"ยังไม่มีบัญชีที่ผูกกับ Google นี้ในเครื่องนี้ · สมัครบัญชีด้วย Google ได้ในแท็บสมัครบัญชี","bad"); acShake($("acGBtn")); return; }
+    const [h,a]=hit; a.fail=0; delete a.lock; o.cur=h; acSave(o);
+    acWelcome(h,a.n,()=>{ acEnter(a.n); toast(`เข้าสู่ระบบ @${h} แล้ว`); }); }
+  function acWelcome(h,n,done){
+    let el=$("acWel"); if(!el){ el=document.createElement("div"); el.id="acWel"; el.className="pfp acw"; el.setAttribute("role","alertdialog"); el.setAttribute("aria-modal","true"); document.body.appendChild(el); }
+    el.innerHTML=`<div class="pfp-card acw-card"><div class="pfp-band"><span>ยืนยันตัวตนสำเร็จ</span></div><div class="pfp-pg acw-body"><span class="acw-ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>${esc(n)}</b><span class="acw-h">@${esc(h)}</span><p>Google ยืนยันแล้วว่าเป็นเจ้าของบัญชีนี้ · ยินดีต้อนรับกลับ!</p><button type="button" class="acw-go">เข้าเล่นเลย</button></div></div>`;
+    el.hidden=false; beep(988,.08,"triangle",.05); setTimeout(()=>beep(1319,.1,"triangle",.05),90);
+    let fired=false; const fin=()=>{ if(fired) return; fired=true; clearTimeout(t); el.hidden=true; done&&done(); };
+    const t=setTimeout(fin,2600); el.querySelector(".acw-go").addEventListener("click",fin); el.querySelector(".acw-go").focus?.(); }
   function acLogout(){ const o=acLoad(); o.cur=null; acSave(o); }
   function acRemove(h){ const o=acLoad(); delete o.list[h]; if(o.cur===h) o.cur=null; acSave(o); }
   $("acTabs").addEventListener("click",e=>{ const b=e.target.closest("[data-acm]"); if(!b) return; beep(660,.04,"triangle",.03); acMode(b.dataset.acm);
@@ -14867,6 +14899,8 @@ from the Ispell distribution they are under the Ispell copyright:
   const I18N_MON={"ม.ค.":"Jan","ก.พ.":"Feb","มี.ค.":"Mar","เม.ย.":"Apr","พ.ค.":"May","มิ.ย.":"Jun","ก.ค.":"Jul","ส.ค.":"Aug","ก.ย.":"Sep","ต.ค.":"Oct","พ.ย.":"Nov","ธ.ค.":"Dec"};
   const i18nG=g=>I18N_G[g]||g;
   const I18N_RX=[
+    [/^ยืนยันตัวตนสำเร็จ$/,()=>"Verified"], [/^Google ยืนยันแล้วว่าเป็นเจ้าของบัญชีนี้/,()=>"Google confirmed this account is yours · welcome back!"], [/^เข้าเล่นเลย$/,()=>"Let's play"], [/^หรือใช้ชื่อบัญชีและรหัสผ่าน$/,()=>"or use your handle and password"],
+    [/^ยังไม่มีบัญชีที่ผูกกับ Google นี้ในเครื่องนี้/,()=>"No account on this device is linked to this Google account · sign up with Google on the Sign up tab"], [/^Google นี้ผูกกับ @(\S+) ในเครื่องนี้แล้ว/,(m,a)=>`This Google account is already linked to @${a} here · use Google on the Log in tab`],
     [/^รูปโปรไฟล์$/,()=>"Profile photo"], [/^ถ่ายรูป$/,()=>"Take a photo"], [/^เลือกจากคลังรูป$/,()=>"Choose from photos"], [/^ลบรูป ใช้ตัวอักษรแทน$/,()=>"Remove photo, use a letter"], [/^รูปเก็บในเครื่องนี้เท่านั้น/,()=>"The photo stays on this device only. It is never sent to friends or anyone"],
     [/^ถ่าย$/,()=>"Snap"], [/^ยกเลิก$/,()=>"Cancel"], [/^ใช้รูปนี้$/,()=>"Use this photo"], [/^ลากเพื่อเลื่อน/,()=>"Drag to move · pinch or use the slider to zoom"], [/^ใส่รูปโปรไฟล์แล้ว!$/,()=>"Profile photo set!"], [/^ลบรูปแล้ว ใช้ตัวอักษรแทน$/,()=>"Photo removed"],
     [/^ยังไม่ได้อนุญาตให้ใช้กล้อง/,()=>"Camera not allowed. Turn on camera access in the browser, or choose from photos"], [/^ไฟล์นี้ไม่ใช่รูป$/,()=>"That file isn't a picture"], [/^เปิดรูปนี้ไม่ได้/,()=>"Couldn't open that picture. Try another"], [/^บันทึกรูปไม่ได้/,()=>"Couldn't save the photo on this device"], [/^ใส่ชื่อก่อน แล้วค่อยใส่รูปนะ$/,()=>"Add a name first, then a photo"],
