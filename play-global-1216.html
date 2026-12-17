@@ -5548,6 +5548,8 @@ html body .pl-dw-panel .st-out{background:#fff!important; border:2px solid var(-
   html #tm.pn #tmSheet{padding-top:2px!important; padding-bottom:2px!important}
   html #tm.pn #tmSheet .tm-panel{max-height:100%!important}
   html #tm.pn #tmSheet .tm-panel .tm-body{padding-bottom:3px!important} }
+/* the side menu scrolls as a whole: its parts keep their full height instead of being squeezed (the PLAYER CARD was cut off on shorter phones) */
+html body .pl-dw-panel #plDwBody>*{flex-shrink:0!important}
 
 @media (prefers-reduced-motion: reduce){ #tm.pn .tm-sheet .tm-panel,#tm.pn .tm-sheet .tm-scrim,#tm.pn .tm-sheet *{animation:none!important} }
 @media (prefers-reduced-motion: reduce){ #tm.pn .pn-bg b{animation:none} #tm.pn .pn-card{transition:none} }
