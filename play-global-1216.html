@@ -5550,45 +5550,71 @@ html body .pl-dw-panel .st-out{background:#fff!important; border:2px solid var(-
   html #tm.pn #tmSheet .tm-panel .tm-body{padding-bottom:3px!important} }
 /* the side menu scrolls as a whole: its parts keep their full height instead of being squeezed (the PLAYER CARD was cut off on shorter phones) */
 html body .pl-dw-panel #plDwBody>*{flex-shrink:0!important}
-/* leaderboard, look C (17 ธ.ค.): the top 3 stand on a podium (1st red in the middle, 2nd black, 3rd white), the rest is a list with dashed lines */
-html[data-theme] body section.board:not(#_){background:#fff!important; border:2px solid var(--b-ink)!important; border-radius:16px!important; box-shadow:4px 4px 0 var(--b-acc)!important}
-html[data-theme] body section.board .bd-conf,html[data-theme] body section.board .bd-spot,html[data-theme] body section.board .bd-lights{display:none!important}
-html[data-theme] body section.board .board-head h2{color:var(--b-ink)!important} html[data-theme] body section.board #boardSub{color:var(--b-soft)!important}
-html[data-theme] body section.board .ic-gold{background:var(--b-ink)!important; box-shadow:none!important; color:#fff!important}
-html[data-theme] body section.board .tab{background:#fff!important; color:var(--b-ink)!important; border:2px solid var(--b-ink)!important; box-shadow:none!important}
-html[data-theme] body section.board .tab[aria-selected=true]{background:var(--b-ink)!important; color:#fff!important}
-html[data-theme] body section.board #rows:not(#_){display:grid!important; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:end; gap:0 8px!important}
-html[data-theme] body section.board #rows .row{min-width:0}
-html[data-theme] body section.board #rows .row:nth-child(n+4),html[data-theme] body section.board #rows .empty-board{grid-column:1/-1; order:4}
-html[data-theme] body section.board #rows .row.r1{order:2} html[data-theme] body section.board #rows .row.r2{order:1} html[data-theme] body section.board #rows .row.r3{order:3}
-html[data-theme] body section.board #rows .row:is(.r1,.r2,.r3):not(#_){display:flex!important; flex-direction:column!important; align-items:center!important; text-align:center; gap:4px; padding:12px 6px 0!important; border-radius:12px 12px 0 0!important; border:2px solid var(--b-ink)!important; border-bottom:0!important; box-shadow:none!important; margin-bottom:10px}
-html[data-theme] body section.board #rows .row.r1:not(#_){background:var(--b-acc)!important; min-height:200px} html[data-theme] body section.board #rows .row.r2:not(#_){background:var(--b-ink)!important; min-height:170px} html[data-theme] body section.board #rows .row.r3:not(#_){background:#fff!important; min-height:150px}
-html[data-theme] body section.board #rows .row:is(.r1,.r2) :is(b,small,.scount,.scount *){color:#fff!important}
-html[data-theme] body section.board #rows .row:is(.r1,.r2,.r3) .who2{display:flex!important; flex-direction:column!important; align-items:center!important; gap:4px; max-width:100%}
-html[data-theme] body section.board #rows .row:is(.r1,.r2,.r3) .w-tx{display:flex; flex-direction:column; align-items:center; max-width:100%}
-html[data-theme] body section.board #rows .row:is(.r1,.r2,.r3) .w-tx b{max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
-html[data-theme] body section.board #rows .row:is(.r1,.r2,.r3) .rank:not(#_){order:9; margin-top:auto; width:100%!important; height:auto!important; padding:2px 0 4px; border-radius:0!important; background:none!important; border:0!important; box-shadow:none!important; color:#fff!important; font:800 34px/1 "Chakra Petch",Kanit,sans-serif!important}
-html[data-theme] body section.board #rows .row.r3 .rank:not(#_){color:var(--b-ink)!important}
-html[data-theme] body section.board #rows .rank::before,html[data-theme] body section.board #rows .rank::after{display:none!important}
-html[data-theme] body section.board #rows .row:nth-child(n+4):not(#_){background:#fff!important; border:0!important; border-top:2px dashed var(--b-line)!important; border-radius:0!important; box-shadow:none!important}
-html[data-theme] body section.board #rows .row:nth-child(n+4) .rank:not(#_){background:#fff!important; color:var(--b-ink)!important; border:2px solid var(--b-ink)!important; box-shadow:none!important; font-family:"Chakra Petch",Kanit,sans-serif!important}
-html[data-theme] body section.board #rows .row.is-me:nth-child(n+4):not(#_){box-shadow:inset 5px 0 0 var(--b-acc)!important}
-html[data-theme] body section.board #rows .row:is(.r3,:nth-child(n+4)) .w-tx b{color:var(--b-ink)!important}
-html[data-theme] body section.board #rows .row .w-tx b,html[data-theme] body section.board #rows .scount b{font-family:"Chakra Petch",Kanit,sans-serif!important}
-html[data-theme] body section.board #rows .row .scount svg{color:var(--b-acc)!important} html[data-theme] body section.board #rows .row.r1 .scount svg{color:#fff!important}
-html[data-theme] body section.board #rows .av-ring{background:none!important; box-shadow:0 0 0 2px #fff!important}
-html[data-theme] body section.board #rows .row:nth-child(n+4) .av-ring{box-shadow:0 0 0 2px var(--b-ink)!important}
-html[data-theme] body section.board #rows .empty-board:not(#_){background:#fff!important; border:2px dashed var(--b-ink)!important; border-radius:12px!important; box-shadow:none!important; color:var(--b-ink)!important}
-html[data-theme] body section.board #rows .empty-board b{color:var(--b-ink)!important; font-family:"Chakra Petch",Kanit,sans-serif!important}
-html[data-theme] body section.board #rows .empty-board span{color:var(--b-soft)!important}
-html[data-theme] body section.board .bf-stat{background:#fff!important; border:2px solid var(--b-ink)!important; color:var(--b-ink)!important; box-shadow:2px 2px 0 var(--b-acc)!important}
-html[data-theme] body section.board .bf-stat b{color:var(--b-acc)!important; font-family:"Chakra Petch",Kanit,sans-serif!important}
-/* an empty 3rd place ("ที่ว่าง ชวนเพื่อนมาเล่นด้วยกัน") stands as a dashed podium on the right */
-html[data-theme] body section.board #rows .row.ghost:not(#_){order:3; grid-column:auto; display:flex!important; flex-direction:column!important; align-items:center!important; justify-content:center; text-align:center; gap:4px; min-height:150px; margin-bottom:10px; padding:10px 6px!important; background:#fff!important; border:2px dashed var(--b-ink)!important; border-bottom:0!important; border-radius:12px 12px 0 0!important; box-shadow:none!important; opacity:.75}
-html[data-theme] body section.board #rows .row.ghost:not(#_) .who2{flex-direction:column!important; align-items:center!important; display:flex!important}
-html[data-theme] body section.board #rows .row.ghost:not(#_) .rank{display:none!important}
-html[data-theme] body section.board #rows .row.ghost:not(#_) .scount{display:none!important}
-html[data-theme] body section.board #rows .row:is(.r1,.r2,.r3) .who2,html[data-theme] body section.board #rows .row:is(.r1,.r2,.r3) .w-tx{width:100%; min-width:0}
+/* leaderboard, look C "แถบเฉียง" (18 ธ.ค.): every player is a slanted bar, big digital rank at the front; 1st black bar, 2nd red rank, 3rd white rank, 4+ smaller bars */
+html[data-theme] body section.board:not(#_):not(#__){background:none!important; border:0!important; border-radius:0!important; box-shadow:none!important; padding:4px 0 0!important}
+html[data-theme] body section.board:not(#_):not(#__)::before,html[data-theme] body section.board:not(#_):not(#__)::after{display:none!important}
+html[data-theme] body section.board:not(#_):not(#__) .bd-conf,html[data-theme] body section.board:not(#_):not(#__) .bd-spot,html[data-theme] body section.board:not(#_):not(#__) .bd-lights,html[data-theme] body section.board:not(#_):not(#__) .ic-gold{display:none!important}
+html[data-theme] body section.board:not(#_):not(#__) .board-head{display:flex!important; align-items:center!important; gap:14px!important; margin:0 8px 12px!important; text-align:left!important; flex-wrap:wrap}
+html[data-theme] body section.board:not(#_):not(#__) .board-head h2{position:relative; margin:0!important; padding:0 16px 0 0!important; color:var(--b-ink)!important; font:700 32px/1 "Chakra Petch",Kanit,sans-serif!important; letter-spacing:.01em!important; background:none!important; -webkit-text-fill-color:currentColor!important; text-shadow:none!important; display:block!important}
+html[data-theme] body section.board:not(#_):not(#__) .board-head h2::after{content:""; position:absolute; right:0; top:2px; bottom:2px; width:6px; background:var(--b-acc); transform:skewX(-18deg)}
+html[data-theme] body section.board:not(#_):not(#__) .board-head h2::before{display:none!important}
+html[data-theme] body section.board:not(#_):not(#__) #boardSub{margin:0!important; flex:1; min-width:180px; max-width:420px; font:500 11.5px/1.45 Kanit,sans-serif!important; color:var(--b-soft)!important; text-align:left!important}
+html[data-theme] body section.board:not(#_):not(#__) .tab{background:#fff!important; color:var(--b-ink)!important; border:2px solid var(--b-ink)!important; box-shadow:none!important}
+html[data-theme] body section.board:not(#_):not(#__) .tab[aria-selected=true]{background:var(--b-ink)!important; color:#fff!important}
+html[data-theme] body section.board:not(#_):not(#__) #rows{display:block!important; padding:0 4px!important; margin:0!important; list-style:none}
+html[data-theme] body section.board:not(#_):not(#__) #rows li.row{position:relative!important; isolation:isolate; display:flex!important; flex-direction:row!important; align-items:center!important; gap:12px!important; height:62px; min-height:0!important; margin:0 12px 10px!important; padding:0 22px 0 0!important; background:none!important; border:0!important; border-radius:0!important; box-shadow:none!important; text-align:left!important; color:var(--b-ink)!important; opacity:1!important; overflow:visible!important; order:0!important}
+html[data-theme] body section.board:not(#_):not(#__) #rows li.row::before{content:""; position:absolute; top:0; left:0; right:0; bottom:0; z-index:-2; background:#fff; border:2px solid var(--b-ink); box-shadow:4px 4px 0 var(--b-acc); transform:skewX(-12deg)}
+html[data-theme] body section.board:not(#_):not(#__) #rows li.row .rank{order:-1!important; position:relative; isolation:isolate; align-self:stretch!important; flex:none; width:64px!important; height:auto!important; margin:0!important; padding:0!important; display:grid!important; place-items:center; background:none!important; border:0!important; border-radius:0!important; box-shadow:none!important; color:#fff!important; font:700 34px/1 "Chakra Petch",Kanit,sans-serif!important}
+html[data-theme] body section.board:not(#_):not(#__) #rows li.row .rank::before{content:""!important; display:block!important; position:absolute!important; top:0!important; left:0!important; right:0!important; bottom:0!important; width:auto!important; height:auto!important; margin:0!important; z-index:-1!important; background:var(--b-ink); transform:skewX(-12deg)!important; border:0; border-radius:0!important; box-shadow:none!important; opacity:1!important}
+html[data-theme] body section.board:not(#_):not(#__) #rows li.row .rank::after{display:none!important}
+html[data-theme] body section.board:not(#_):not(#__) #rows li.row .who2{flex:1; min-width:0; display:flex!important; flex-direction:row!important; align-items:center!important; gap:12px!important; width:auto!important}
+html[data-theme] body section.board:not(#_):not(#__) #rows li.row .av-ring{flex:none; padding:0!important; background:none!important; border:0!important; box-shadow:none!important; width:auto!important; height:auto!important}
+html[data-theme] body section.board:not(#_):not(#__) #rows li.row .av-ring::before,html[data-theme] body section.board:not(#_):not(#__) #rows li.row .av-ring::after{display:none!important}
+html[data-theme] body section.board:not(#_):not(#__) #rows li.row .row-badge{width:46px!important; height:46px!important; border-radius:12px!important; border:2px solid var(--b-ink)!important; background:#fff!important; color:var(--b-ink)!important; box-shadow:none!important; display:grid!important; place-items:center; font:700 20px "Chakra Petch",Kanit,sans-serif!important; margin:0!important}
+html[data-theme] body section.board:not(#_):not(#__) #rows li.row .w-tx{display:flex!important; flex-direction:column!important; align-items:flex-start!important; min-width:0; max-width:100%; width:auto!important}
+html[data-theme] body section.board:not(#_):not(#__) #rows li.row .w-tx b{display:block; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:inherit!important; font:700 21px/1.15 "Chakra Petch",Kanit,sans-serif!important}
+html[data-theme] body section.board:not(#_):not(#__) #rows li.row .w-tx small{display:flex!important; flex-direction:row!important; flex-wrap:nowrap!important; white-space:nowrap; align-items:center; gap:4px; margin:1px 0 0!important; color:var(--b-soft)!important; font:500 11.5px Kanit,sans-serif!important; background:none!important; padding:0!important}
+html[data-theme] body section.board:not(#_):not(#__) #rows li.row .w-tx small i{width:8px; height:8px; border-radius:50%; background:#B8B8C2!important; display:inline-block; flex:none; box-shadow:none!important}
+html[data-theme] body section.board:not(#_):not(#__) #rows li.row .w-tx small.on i{background:#22C55E!important}
+html[data-theme] body section.board:not(#_):not(#__) #rows li.row .scount{flex:none; display:flex!important; align-items:baseline; gap:4px; margin:0!important; background:none!important; border:0!important; box-shadow:none!important; padding:0!important; color:inherit!important}
+html[data-theme] body section.board:not(#_):not(#__) #rows li.row .scount svg{display:none!important}
+html[data-theme] body section.board:not(#_):not(#__) #rows li.row .scount b{font:700 22px/1 "Chakra Petch",Kanit,sans-serif!important; color:inherit!important}
+html[data-theme] body section.board:not(#_):not(#__) #rows li.row .scount em{font:600 11px Kanit,sans-serif; font-style:normal; color:var(--b-soft)}
+/* 1st: black bar, red rank, red avatar */
+html[data-theme] body section.board:not(#_):not(#__) #rows li.row.r1{height:74px; color:#fff!important}
+html[data-theme] body section.board:not(#_):not(#__) #rows li.row.r1::before{background:var(--b-ink)}
+html[data-theme] body section.board:not(#_):not(#__) #rows li.row.r1 .rank{font-size:42px!important} html[data-theme] body section.board:not(#_):not(#__) #rows li.row.r1 .rank::before{background:var(--b-acc)!important}
+html[data-theme] body section.board:not(#_):not(#__) #rows li.row.r1 .row-badge{width:52px!important; height:52px!important; background:var(--b-acc)!important; color:#fff!important; border-color:#fff!important}
+html[data-theme] body section.board:not(#_):not(#__) #rows li.row.r1 .w-tx small,html[data-theme] body section.board:not(#_):not(#__) #rows li.row.r1 .scount em{color:#A6A6B4!important}
+html[data-theme] body section.board:not(#_):not(#__) #rows li.row.r2 .rank::before{background:var(--b-acc)!important}
+html[data-theme] body section.board:not(#_):not(#__) #rows li.row.r3 .rank{color:var(--b-ink)!important} html[data-theme] body section.board:not(#_):not(#__) #rows li.row.r3 .rank::before{background:#fff!important; border-right:2px solid var(--b-ink)!important}
+/* 4th and below: smaller bars, indented */
+html[data-theme] body section.board:not(#_):not(#__) #rows li.row:not(.r1):not(.r2):not(.r3):not(.ghost){height:50px; margin-left:40px!important}
+html[data-theme] body section.board:not(#_):not(#__) #rows li.row:not(.r1):not(.r2):not(.r3):not(.ghost)::before{box-shadow:none; border-width:1.5px}
+html[data-theme] body section.board:not(#_):not(#__) #rows li.row:not(.r1):not(.r2):not(.r3):not(.ghost) .rank{width:50px!important; font-size:24px!important; color:var(--b-ink)!important}
+html[data-theme] body section.board:not(#_):not(#__) #rows li.row:not(.r1):not(.r2):not(.r3):not(.ghost) .rank::before{background:#F4F4F6!important; border-right:1.5px solid var(--b-ink)!important}
+html[data-theme] body section.board:not(#_):not(#__) #rows li.row:not(.r1):not(.r2):not(.r3):not(.ghost) .row-badge{width:34px!important; height:34px!important; font-size:15px!important; border-radius:9px!important}
+html[data-theme] body section.board:not(#_):not(#__) #rows li.row:not(.r1):not(.r2):not(.r3):not(.ghost) .w-tx b{font-size:17px!important}
+html[data-theme] body section.board:not(#_):not(#__) #rows li.row:not(.r1):not(.r2):not(.r3):not(.ghost) .scount b{font-size:18px!important}
+/* me: a red frame around my bar */
+html[data-theme] body section.board:not(#_):not(#__) #rows li.row.is-me::after{content:""; position:absolute; inset:-6px -5px; z-index:-3; border:3px solid var(--b-acc); transform:skewX(-12deg); pointer-events:none}
+/* empty places: dashed bars */
+html[data-theme] body section.board:not(#_):not(#__) #rows li.row.ghost{height:62px; cursor:default}
+html[data-theme] body section.board:not(#_):not(#__) #rows li.row.ghost::before{background:rgba(255,255,255,.94); border-style:dashed; box-shadow:none}
+html[data-theme] body section.board:not(#_):not(#__) #rows li.row.ghost .rank{color:#C9C9D2!important; font-size:34px!important} html[data-theme] body section.board:not(#_):not(#__) #rows li.row.ghost .rank::before{background:none!important; border-right:2px dashed #C9C9D2!important}
+html[data-theme] body section.board:not(#_):not(#__) #rows li.row.ghost.r1 .rank,html[data-theme] body section.board:not(#_):not(#__) #rows li.row.ghost:first-child .rank{color:var(--b-acc)!important}
+html[data-theme] body section.board:not(#_):not(#__) #rows li.row.ghost .row-badge{border-style:dashed!important; color:#9A9AA6!important}
+html[data-theme] body section.board:not(#_):not(#__) #rows li.row.ghost .w-tx b{color:#9A9AA6!important; font-size:19px!important}
+html[data-theme] body section.board:not(#_):not(#__) #rows li.row.ghost .scount{display:none!important}
+html[data-theme] body section.board:not(#_):not(#__) .bf-stat{background:#fff!important; border:2px solid var(--b-ink)!important; color:var(--b-ink)!important; box-shadow:2px 2px 0 var(--b-acc)!important}
+html[data-theme] body section.board:not(#_):not(#__) .bf-stat b{color:var(--b-acc)!important; font-family:"Chakra Petch",Kanit,sans-serif!important}
+@media (max-width:700px){ html[data-theme] body section.board:not(#_):not(#__) #rows li.row{gap:9px!important; padding-right:14px!important} html[data-theme] body section.board:not(#_):not(#__) #rows li.row .rank{width:52px!important} html[data-theme] body section.board:not(#_):not(#__) #rows li.row .w-tx b{font-size:18px!important} html[data-theme] body section.board:not(#_):not(#__) #rows li.row .scount em{display:none} html[data-theme] body section.board:not(#_):not(#__) #rows li.row:not(.r1):not(.r2):not(.r3):not(.ghost){margin-left:24px!important} }
+@media (prefers-reduced-motion: no-preference){
+  @keyframes lbcIn{0%{opacity:0; transform:translateX(-60px)} 70%{opacity:1} 100%{opacity:1; transform:none}}
+  html body #rows.an-pod:not(#_) li.row{animation:lbcIn .5s cubic-bezier(.3,1.5,.5,1) both!important; transform-origin:0 50%}
+  html body #rows.an-pod:not(#_) li.row:nth-child(2){animation-delay:.08s!important} html body #rows.an-pod:not(#_) li.row:nth-child(3){animation-delay:.16s!important}
+  html body #rows.an-pod:not(#_) li.row:nth-child(4){animation-delay:.24s!important} html body #rows.an-pod:not(#_) li.row:nth-child(n+5){animation-delay:.3s!important}
+}
 /* leaderboard rows open the player's card (17 ธ.ค.) */
 html[data-theme] body section.board #rows li.row:not(.ghost){cursor:pointer; transition:transform .12s}
 html[data-theme] body section.board #rows li.row:not(.ghost):active{transform:scale(.97)}
@@ -5615,6 +5641,20 @@ html[data-theme] body section.board #rows li.row:not(.ghost):active{transform:sc
 @media (max-height:380px){ .pv-ph{width:64px!important; height:64px!important} .pv-card .pf-info b{font-size:22px} .pv-top span{padding:2px 0} }
 /* settings row photo: same size as the letter circle (was showing at full size in the title settings) */
 html body .st-row .st-av>.pf-img{width:46px!important; height:46px!important; max-width:46px!important; border-radius:50%!important; object-fit:cover; flex:none}
+/* สุ่มเกม: the dice was white on the white button — red dice, white dots */
+html body #rlBtn:not(#_) svg rect{fill:var(--b-acc,#E3192B)!important}
+html body #rlBtn:not(#_) svg g, html body #rlBtn:not(#_) svg circle{fill:#fff!important}
+/* header logo, look A (18 ธ.ค.): full-colour round logo, black ring, red offset shadow; MINI GAME PARTY in the digital font */
+html[data-theme] body .wrap .head:not(#_):not(#__){overflow:visible!important}
+html[data-theme] body .wrap .head:not(#_):not(#__) .kicker{display:inline-flex!important; align-items:center!important; gap:10px!important; font:700 12px/1.2 "Chakra Petch",Montserrat,sans-serif!important; letter-spacing:.22em!important; opacity:1!important; color:var(--b-ink)!important; overflow:visible!important; padding:8px 6px 6px 4px!important; max-width:none!important; height:auto!important}
+html[data-theme] body .wrap .head:not(#_):not(#__) .kicker::before{width:36px!important; height:36px!important; flex:none; opacity:1!important; filter:none!important; background-color:#fff!important; border-radius:50%!important; box-shadow:0 0 0 2px var(--b-ink),3px 3px 0 2px var(--b-acc)!important; margin:0!important}
+@media (max-width:700px){ html[data-theme] body .wrap .head:not(#_):not(#__) .kicker{letter-spacing:.14em!important; font-size:11px!important} html[data-theme] body .wrap .head:not(#_):not(#__) .kicker::before{width:30px!important; height:30px!important} }
+@media (prefers-reduced-motion: no-preference){
+  @keyframes lgPop{0%{transform:scale(.3) rotate(-90deg)} 70%{transform:scale(1.12) rotate(8deg)} 100%{transform:none}}
+  html body.an-in .wrap .head:not(#_):not(#__) .kicker::before{animation:lgPop .6s cubic-bezier(.3,1.5,.5,1) .12s both}
+}
+/* English title on small phones: wrap instead of running under the PLAYER card */
+@media (max-width:700px){ html[data-theme] body .wrap .head:not(#_):not(#__)>div:first-child{min-width:0} html[data-theme] body .wrap .head:not(#_):not(#__) h1{white-space:normal!important; overflow-wrap:anywhere; font-size:clamp(20px,4.4vw,30px)!important; line-height:1.1!important} }
 /* FRIENDS window (17 ธ.ค.) — look B: black tab rail on the left */
 .frp .frm{width:min(580px,100%); display:flex; flex-direction:column; overflow:hidden; max-height:calc(100% - 8px)}
 .frm .pf-band{position:relative; flex:none}
@@ -5668,6 +5708,229 @@ html body .st-row .st-av>.pf-img{width:46px!important; height:46px!important; ma
 @media (max-width:520px){ .fr-tabs{width:54px} .fr-tabs .fr-tt{display:none} .fr-tabs button{justify-content:center; flex-direction:column; gap:2px} }
 .fr-av.fr-av-ic{background:#F4F4F6; color:var(--b-ink)} .fr-av.fr-av-ic .fr-ic{width:20px; height:20px}
 .fr-tabs button{position:relative} .fr-tabs button .fr-cnt{position:absolute; top:-5px; right:-5px; border:2px solid var(--b-ink)} .fr-tabs button.on .fr-cnt{border-color:#fff}
+/* animations, look A "เด้ง" (17 ธ.ค.): things pop in one after another, buttons squash and bounce back, windows pop open and shrink away.
+   All of it only when the phone allows motion; body.typing still pauses every animation. */
+@media (prefers-reduced-motion: no-preference){
+@keyframes anIn{0%{opacity:0; transform:scale(.62)} 70%{opacity:1} 100%{opacity:1; transform:none}}
+@keyframes anUp{0%{opacity:0; transform:translateY(46px) scaleY(.6)} 70%{opacity:1} 100%{opacity:1; transform:none}}
+@keyframes anBump{0%{transform:scale(.3)} 100%{transform:none}}
+@keyframes anOut{to{opacity:0; transform:scale(.72)}}
+@keyframes anToast{0%{opacity:0; transform:translate(-50%,18px) scale(.6)} 100%{opacity:1; transform:translate(-50%,0)}}
+/* coming into the menu */
+html body.an-in #tbar:not(#_), html body.an-in .wrap>header.head>*:not(#_), html body.an-in #daily:not(#_), html body.an-in .wrap>.section-title:not(#_), html body.an-in #grid>.gcard:not(#_), html body.an-in .wrap>section.board:not(#_){animation:anIn .55s cubic-bezier(.3,1.6,.5,1) both!important; animation-delay:calc(var(--an,0)*70ms)!important}
+html body.an-in #daily .dm-l li.ok .dm-ck{animation:anBump .5s cubic-bezier(.3,2,.5,1) both; animation-delay:.45s}
+/* the podium rises when the leaderboard comes into view: 2nd, then 1st, then 3rd */
+html body #rows.an-pod li.row.r2, html body #rows.an-pod li.row.r1, html body #rows.an-pod li.row.r3, html body #rows.an-pod li.row.ghost{animation:anUp .6s cubic-bezier(.3,1.5,.5,1) both; transform-origin:50% 100%}
+html body #rows.an-pod li.row.r1{animation-delay:.18s} html body #rows.an-pod li.row.r3, html body #rows.an-pod li.row.ghost{animation-delay:.34s}
+html body #rows.an-pod li.row:not(.r1):not(.r2):not(.r3):not(.ghost){animation:anIn .45s ease-out both; animation-delay:.5s}
+/* press: squash, then bounce back */
+html body #grid>.gcard, html body #grpGrid>.gcard, html body #tbar button, html body #meChip, html body #rows li.row:not(.ghost), html body .fr-b, html body .fr-tabs button, html body #daily .dm-st{transition:transform .38s cubic-bezier(.3,1.8,.5,1)!important}
+html body #grid>.gcard:active, html body #grpGrid>.gcard:active, html body #tbar button:active, html body #meChip:active, html body #rows li.row:not(.ghost):active, html body .fr-b:active, html body .fr-tabs button:active{transform:scale(.94)!important; transition:transform .08s ease-out!important}
+/* windows: pop open (already) and shrink away when closed */
+#frPop.an-out .pfp-card, #pvPop.an-out .pfp-card{animation:anOut .18s ease-in both!important}
+#frPop.an-out, #pvPop.an-out{transition:opacity .18s; opacity:0; pointer-events:none}
+/* friend request: the red number bumps, the message pops */
+#tbFrN.an-bump{animation:anBump .5s cubic-bezier(.3,2,.5,1)}
+.fr-tabs .fr-cnt.an-bump{animation:anBump .5s cubic-bezier(.3,2,.5,1)}
+html body #toast.show{animation:anToast .42s cubic-bezier(.3,1.6,.5,1) both}
+}
+/* welcome card (17 ธ.ค.), look B */
+.wbar{position:fixed; left:50%; top:62px; z-index:9500; width:min(320px,calc(100vw - 24px)); transform:translateX(-50%); background:#fff; color:#141418; border:2px solid #141418; border-radius:14px; box-shadow:4px 4px 0 #E3192B; overflow:hidden; font-family:Kanit,sans-serif; cursor:pointer}
+.wbar[hidden]{display:none}
+.wb-band{background:#E3192B; color:#fff; font:800 10px/1.4 Montserrat,Kanit,sans-serif; letter-spacing:.24em; padding:4px 12px}
+.wb-row{display:flex; align-items:center; gap:10px; padding:8px 12px}
+.wb-av{flex:none; width:46px; height:46px; border-radius:10px; border:2px solid #141418; overflow:hidden; display:grid; place-items:center; background:#fff}
+.wb-av .pl-badge{width:100%!important; height:100%!important; border-radius:0!important; display:grid!important; place-items:center; font:800 20px Kanit,sans-serif!important; color:#fff; margin:0!important; box-shadow:none!important}
+.wb-av .pf-img{width:100%; height:100%; object-fit:cover; display:block}
+.wb-tx{min-width:0; display:flex; flex-direction:column; line-height:1.15}
+.wb-tx small{font:500 12px Kanit,sans-serif; color:#6B6B78}
+.wb-tx b{font:700 22px/1.15 "Chakra Petch",Kanit,sans-serif; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.wb-tx i{font:600 12px "Chakra Petch",Kanit,sans-serif; font-style:normal; color:#E3192B}
+@media (prefers-reduced-motion: no-preference){
+  .wbar.in{animation:wbIn .5s cubic-bezier(.3,1.6,.5,1) both}
+  .wbar.in .wb-av{animation:wbAv .5s cubic-bezier(.3,1.8,.5,1) .15s both}
+  .wbar.out{animation:wbOut .26s ease-in both}
+  @keyframes wbIn{0%{opacity:0; transform:translate(-50%,-26px) scale(.7)} 100%{opacity:1; transform:translate(-50%,0)}}
+  @keyframes wbAv{0%{transform:scale(.3) rotate(-12deg)} 100%{transform:none}}
+  @keyframes wbOut{to{opacity:0; transform:translate(-50%,-22px) scale(.85)}}
+}
+/* game-group view, look B (17 ธ.ค.): dark sheet from the right over a dimmed, blurred menu */
+html body #grp:not(#_):not(#__){position:fixed!important; inset:0!important; z-index:60!important; display:block!important; background:rgba(10,10,14,.55)!important; -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); padding:0!important; margin:0!important; overflow:hidden!important; max-width:none!important; width:auto!important; height:auto!important; border:0!important; border-radius:0!important; box-shadow:none!important}
+html body #grp[hidden]:not(#_):not(#__){display:none!important}
+html body #grp:not(#_):not(#__)::before, html body #grp:not(#_):not(#__)::after{display:none!important}
+html body #grp .grp-in:not(#_):not(#__){position:absolute!important; top:0!important; right:0!important; bottom:0!important; left:auto!important; width:min(560px,62%)!important; max-width:none!important; margin:0!important; padding:0 0 16px!important; overflow-y:auto!important; overscroll-behavior:contain; background:#141418!important; border:0!important; border-left:6px solid var(--b-acc,#E3192B)!important; border-radius:0!important; box-shadow:-18px 0 40px -18px rgba(0,0,0,.6)!important; font-family:Kanit,sans-serif}
+html body #grp .grp-h:not(#_):not(#__){position:sticky!important; top:0; z-index:3; display:flex!important; align-items:center!important; gap:12px!important; margin:0!important; padding:12px 14px!important; background:#141418!important; border-bottom:1.5px solid #2C2C34!important; color:#fff!important}
+html body #grp .grp-h .section-title:not(#_):not(#__){margin:0!important; padding:0!important; flex:1; min-width:0; display:flex!important; align-items:baseline; gap:10px; flex-wrap:wrap; background:none!important; border:0!important; box-shadow:none!important}
+html body #grp .grp-h .section-title:not(#_):not(#__)::before, html body #grp .grp-h .section-title:not(#_):not(#__)::after{display:none!important}
+html body #grp .grp-h h2:not(#_):not(#__){margin:0!important; font:800 24px/1.1 Kanit,sans-serif!important; color:#fff!important; background:none!important; -webkit-text-fill-color:currentColor!important; text-shadow:none!important; padding:0!important}
+html body #grp .grp-h h2:not(#_):not(#__)::before, html body #grp .grp-h h2:not(#_):not(#__)::after{display:none!important}
+html body #grp .grp-h p:not(#_):not(#__){margin:0!important; padding:0!important; font:600 12px Kanit,sans-serif!important; color:#A6A6B4!important; background:none!important; border:0!important; box-shadow:none!important}
+html body #grp .grp-back:not(#_):not(#__){flex:none; width:38px!important; height:38px!important; border-radius:50%!important; background:#fff!important; color:#141418!important; border:0!important; box-shadow:0 0 0 3px var(--b-acc,#E3192B)!important; display:grid!important; place-items:center; padding:0!important}
+html body #grp .grp-back:not(#_):not(#__) svg{width:20px; height:20px}
+html body #grp #grpGrid:not(#_):not(#__){display:grid!important; grid-template-columns:1fr!important; gap:14px!important; padding:14px 16px 0!important; margin:0!important}
+html body #grp #grpGrid .gcard:not(#_):not(#__){border:2px solid #fff!important; border-radius:14px!important; box-shadow:4px 4px 0 var(--b-acc,#E3192B)!important}
+html body #grp #grpGrid .gcard.gx:not(#_):not(#__){aspect-ratio:16/7!important; min-height:0!important; height:auto!important}
+html body #grp #grpGrid .gcard.gx:not(#_):not(#__) .gx-play{background:#141418!important; color:#fff!important; box-shadow:0 0 0 2px #fff!important}
+html body #grp #grpGrid .gcard.gx:not(#_):not(#__) .gx-play svg{color:#fff!important; fill:#fff!important}
+html body #grp #grpGrid .gx-soon:not(#_):not(#__){background:#1C1C22!important; border:2px dashed #3A3A44!important; border-radius:14px!important; box-shadow:none!important; color:#A6A6B4!important; min-height:64px}
+html body #grp #grpGrid .gx-soon:not(#_):not(#__) *{color:#A6A6B4!important}
+@media (max-width:640px) and (orientation:portrait){ html body #grp .grp-in:not(#_):not(#__){width:92%!important} html body #grp #grpGrid .gcard.gx:not(#_):not(#__){aspect-ratio:16/9!important} }
+@media (prefers-reduced-motion: no-preference){
+  @keyframes grpFade{from{opacity:0}} @keyframes grpFadeOut{to{opacity:0}}
+  @keyframes grpIn{0%{transform:translateX(104%)} 100%{transform:none}}
+  @keyframes grpOut{to{transform:translateX(104%)}}
+  @keyframes grpPop{0%{opacity:0; transform:scale(.7)} 70%{opacity:1} 100%{opacity:1; transform:none}}
+  html body #grp:not([hidden]):not(.an-out){animation:grpFade .25s ease-out both}
+  html body #grp:not([hidden]):not(.an-out) .grp-in{animation:grpIn .46s cubic-bezier(.25,1.25,.5,1) both}
+  html body #grp:not([hidden]):not(.an-out) #grpGrid>*{animation:grpPop .5s cubic-bezier(.3,1.6,.5,1) both; animation-delay:.16s}
+  html body #grp:not([hidden]):not(.an-out) #grpGrid>*:nth-child(2){animation-delay:.23s}
+  html body #grp:not([hidden]):not(.an-out) #grpGrid>*:nth-child(3){animation-delay:.3s}
+  html body #grp:not([hidden]):not(.an-out) #grpGrid>*:nth-child(n+4){animation-delay:.37s}
+  html body #grp.an-out{animation:grpFadeOut .24s ease-in both}
+  html body #grp.an-out .grp-in{animation:grpOut .24s ease-in both}
+}
+@media (max-width:760px){ html body #grp #grpGrid .gcard.gx:not(#_):not(#__){aspect-ratio:16/10.5!important} }
+/* feedback page, look A "แถบเฉียง" (18 ธ.ค.) — same slanted bars as the leaderboard, digital font */
+html body .pl-dw-panel:not(#a):not(#b) #plDwT{font-family:"Chakra Petch",Kanit,sans-serif!important; letter-spacing:.01em}
+html body .pl-dw-panel:not(#a):not(#b) #plDwBody{counter-reset:fbk}
+html body .pl-dw-panel:not(#a):not(#b) #plDwBody .fb-q{font:700 15px "Chakra Petch",Kanit,sans-serif!important; color:var(--b-ink,#141418)!important}
+html body .pl-dw-panel:not(#a):not(#b) #plDwBody .sh-seg{background:none!important; border:0!important; box-shadow:none!important; gap:12px!important; padding:0 8px!important}
+html body .pl-dw-panel:not(#a):not(#b) #plDwBody .sh-seg button{position:relative; isolation:isolate; background:none!important; color:var(--b-ink,#141418)!important; font:700 16px "Chakra Petch",Kanit,sans-serif!important; box-shadow:none!important; border:0!important; border-radius:0!important}
+html body .pl-dw-panel:not(#a):not(#b) #plDwBody .sh-seg button::before{content:""; position:absolute; inset:0; z-index:-1; border:2px solid var(--b-ink,#141418); background:#fff; transform:skewX(-12deg)}
+html body .pl-dw-panel:not(#a):not(#b) #plDwBody .sh-seg button.on{color:#fff!important}
+html body .pl-dw-panel:not(#a):not(#b) #plDwBody .sh-seg button.on::before{background:var(--b-ink,#141418); box-shadow:4px 4px 0 var(--b-acc,#E3192B)}
+html body .pl-dw-panel:not(#a):not(#b) #plDwBody .fb-kinds{display:flex!important; flex-direction:column!important; gap:8px!important; padding:0 10px!important}
+html body .pl-dw-panel:not(#a):not(#b) #plDwBody .fb-kind{position:relative; isolation:isolate; display:flex!important; align-items:center; justify-content:flex-start!important; gap:12px; height:48px; padding:0 16px 0 0!important; background:none!important; border:0!important; border-radius:0!important; box-shadow:none!important; color:var(--b-ink,#141418)!important; font:700 18px "Chakra Petch",Kanit,sans-serif!important; text-align:left!important; counter-increment:fbk}
+html body .pl-dw-panel:not(#a):not(#b) #plDwBody .fb-kind::before{content:""; position:absolute; inset:0; z-index:-2; background:#fff; border:2px solid var(--b-ink,#141418); transform:skewX(-12deg)}
+html body .pl-dw-panel:not(#a):not(#b) #plDwBody .fb-kind::after{content:"0" counter(fbk); order:-1; width:52px; align-self:stretch; display:grid; place-items:center; background:var(--b-ink,#141418); color:#fff; font:700 20px "Chakra Petch",Kanit,sans-serif; clip-path:polygon(16% 0,100% 0,84% 100%,0 100%)}
+html body .pl-dw-panel:not(#a):not(#b) #plDwBody .fb-kind.on{color:#fff!important}
+html body .pl-dw-panel:not(#a):not(#b) #plDwBody .fb-kind.on::before{background:var(--b-ink,#141418); box-shadow:4px 4px 0 var(--b-acc,#E3192B)}
+html body .pl-dw-panel:not(#a):not(#b) #plDwBody .fb-kind.on::after{background:var(--b-acc,#E3192B)}
+html body .pl-dw-panel:not(#a):not(#b) #plDwBody .fb-chips{gap:8px 10px!important; padding:0 8px!important}
+html body .pl-dw-panel:not(#a):not(#b) #plDwBody .fb-chip{position:relative; isolation:isolate; background:none!important; border:0!important; border-radius:0!important; box-shadow:none!important; color:var(--b-ink,#141418)!important; font:600 14px Kanit,sans-serif!important; padding:6px 14px!important}
+html body .pl-dw-panel:not(#a):not(#b) #plDwBody .fb-chip::before{content:""; position:absolute; inset:0; z-index:-1; border:2px solid var(--b-ink,#141418); background:#fff; transform:skewX(-12deg)}
+html body .pl-dw-panel:not(#a):not(#b) #plDwBody .fb-chip[aria-pressed="true"]{color:#fff!important}
+html body .pl-dw-panel:not(#a):not(#b) #plDwBody .fb-chip[aria-pressed="true"]::before{background:var(--b-acc,#E3192B); border-color:var(--b-acc,#E3192B)}
+html body .pl-dw-panel:not(#a):not(#b) #plDwBody .fb-txt{border:2px solid var(--b-ink,#141418)!important; border-radius:0!important; box-shadow:none!important; background:#fff!important}
+html body .pl-dw-panel:not(#a):not(#b) #plDwBody .fb-txt:focus{border-color:var(--b-acc,#E3192B)!important; outline:0}
+html body .pl-dw-panel:not(#a):not(#b) #plDwBody .fb-send{position:relative; isolation:isolate; background:none!important; color:#fff!important; border:0!important; border-radius:0!important; box-shadow:none!important; font:700 17px "Chakra Petch",Kanit,sans-serif!important; margin:4px 10px 0!important; width:calc(100% - 20px)!important}
+html body .pl-dw-panel:not(#a):not(#b) #plDwBody .fb-send::before{content:""; position:absolute; inset:0; z-index:-1; background:var(--b-acc,#E3192B); border:2px solid var(--b-ink,#141418); box-shadow:4px 4px 0 var(--b-ink,#141418); transform:skewX(-12deg)}
+html body .pl-dw-panel:not(#a):not(#b) #plDwBody .fb-send:disabled{color:#9A9AA6!important} html body .pl-dw-panel:not(#a):not(#b) #plDwBody .fb-send:disabled::before{background:#F4F4F6; box-shadow:none; border-style:dashed}
+/* "ทุกคนบอกว่า": bars in red, numbers digital */
+html body .pl-dw-panel:not(#a):not(#b) #plDwBody .fb-bar i{background:var(--b-acc,#E3192B)!important; border-radius:0!important; transform:skewX(-12deg)}
+html body .pl-dw-panel:not(#a):not(#b) #plDwBody .fb-bar b{font-family:"Chakra Petch",Kanit,sans-serif!important}
+/* QR window: dark backdrop, red share button (poster itself is drawn in look A3) */
+html body #qrPop:not(#a){background:rgba(10,10,14,.72)!important; -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px)}
+html body #qrPop:not(#a) #qrImg{border-radius:18px!important; box-shadow:6px 6px 0 var(--b-acc,#E3192B)!important; border:0!important}
+html body #qrPop:not(#a) p{color:#fff!important; font-family:Kanit,sans-serif!important}
+html body #qrPop:not(#a) .qr-share{background:#E3192B!important; color:#fff!important; border:2px solid #fff!important; box-shadow:0 4px 0 #141418!important}
+html body #qrPop:not(#a) .qr-close{background:#141418!important; color:#fff!important; border:2px solid #fff!important; box-shadow:none!important}
+/* the rest of the feedback page: grey helper text, digital headings, slanted red button for "send" when nobody has sent yet */
+html body .pl-dw-panel:not(#a):not(#b) #plDwBody .fb-q small, html body .pl-dw-panel:not(#a):not(#b) #plDwBody .fb-note{color:var(--b-soft,#6B6B78)!important; font-family:Kanit,sans-serif!important}
+html body .pl-dw-panel:not(#a):not(#b) #plDwBody .fb-txt{font:500 15px Kanit,sans-serif!important; color:var(--b-ink,#141418)!important; padding:10px 12px!important; margin:0 2px!important; width:calc(100% - 4px)!important}
+html body .pl-dw-panel:not(#a):not(#b) #plDwBody .fb-none b{font:700 22px "Chakra Petch",Kanit,sans-serif!important; color:var(--b-ink,#141418)!important}
+html body .pl-dw-panel:not(#a):not(#b) #plDwBody .fb-none small{color:var(--b-soft,#6B6B78)!important}
+html body .pl-dw-panel:not(#a):not(#b) #plDwBody .fb-none .pl-shop-go{position:relative; isolation:isolate; background:none!important; color:#fff!important; border:0!important; border-radius:0!important; box-shadow:none!important; font:700 17px "Chakra Petch",Kanit,sans-serif!important; margin:12px 10px 0!important; width:calc(100% - 20px)!important}
+html body .pl-dw-panel:not(#a):not(#b) #plDwBody .fb-none .pl-shop-go::before{content:""; position:absolute; inset:0; z-index:-1; background:var(--b-acc,#E3192B); border:2px solid var(--b-ink,#141418); box-shadow:4px 4px 0 var(--b-ink,#141418); transform:skewX(-12deg)}
+html body .pl-dw-panel:not(#a):not(#b) #plDwBody .fb-spin{border-color:var(--b-line,#E4E4EA)!important; border-top-color:var(--b-acc,#E3192B)!important}
+html body .pl-dw-panel:not(#a):not(#b) #plDwBody .pl-k{font:700 15px "Chakra Petch",Kanit,sans-serif!important; color:var(--b-ink,#141418)!important; letter-spacing:.02em}
+html body .pl-dw-panel:not(#a):not(#b) #plDwBody .fb-head small{color:var(--b-soft,#6B6B78)!important}
+html body .pl-dw-panel:not(#a):not(#b) #plDwBody .fb-bar span{font:600 13.5px Kanit,sans-serif!important; color:var(--b-ink,#141418)!important}
+html body .pl-dw-panel:not(#a):not(#b) #plDwBody .fb-bar b{color:var(--b-acc,#E3192B)!important; font-size:16px!important}
+/* QR window buttons: slanted bars like the rest, caption in the digital font */
+html body #qrPop:not(#a) p{font:600 15px "Chakra Petch",Kanit,sans-serif!important; letter-spacing:.01em}
+html body #qrPop:not(#a) .qr-actions{gap:16px!important}
+html body #qrPop:not(#a) .qr-share, html body #qrPop:not(#a) .qr-close{position:relative; isolation:isolate; background:none!important; border:0!important; border-radius:0!important; box-shadow:none!important; color:#fff!important; font:700 18px "Chakra Petch",Kanit,sans-serif!important; padding:10px 26px!important}
+html body #qrPop:not(#a) .qr-share::before, html body #qrPop:not(#a) .qr-close::before{content:""; position:absolute; inset:0; z-index:-1; transform:skewX(-12deg); border:2px solid #fff}
+html body #qrPop:not(#a) .qr-share::before{background:#E3192B; box-shadow:4px 4px 0 #fff}
+html body #qrPop:not(#a) .qr-close::before{background:#141418}
+html body #qrPop:not(#a) .qr-share svg{color:#fff!important; fill:currentColor}
+@media (prefers-reduced-motion: no-preference){ html body #qrPop:not(#a) .qr-share:active, html body #qrPop:not(#a) .qr-close:active{transform:scale(.94); transition:transform .08s} html body #qrPop:not(#a) .qr-share, html body #qrPop:not(#a) .qr-close{transition:transform .38s cubic-bezier(.3,1.8,.5,1)} }
+/* pop animations for the feedback page and the QR window (18 ธ.ค.) */
+@media (prefers-reduced-motion: no-preference){
+@keyframes fbIn{0%{opacity:0; transform:translateX(-26px) scale(.86)} 70%{opacity:1} 100%{opacity:1; transform:none}}
+@keyframes fbPop{0%{opacity:0; transform:scale(.6)} 70%{opacity:1} 100%{opacity:1; transform:none}}
+@keyframes qrIn{0%{opacity:0; transform:scale(.55) rotate(-5deg)} 70%{opacity:1} 100%{opacity:1; transform:none}}
+@keyframes qrUp{0%{opacity:0; transform:translateY(24px)} 100%{opacity:1; transform:none}}
+@keyframes qrOut{to{opacity:0; transform:scale(.75)}}
+html body .pl-dw-panel #plDwBody.an-fb .sh-seg{animation:fbPop .45s cubic-bezier(.3,1.6,.5,1) both}
+html body .pl-dw-panel #plDwBody.an-fb .fb-kind{animation:fbIn .5s cubic-bezier(.3,1.5,.5,1) both}
+html body .pl-dw-panel #plDwBody.an-fb .fb-kind:nth-child(1){animation-delay:.07s} html body .pl-dw-panel #plDwBody.an-fb .fb-kind:nth-child(2){animation-delay:.14s} html body .pl-dw-panel #plDwBody.an-fb .fb-kind:nth-child(3){animation-delay:.21s}
+html body .pl-dw-panel #plDwBody.an-fb #fbChips, html body .pl-dw-panel #plDwBody.an-fb .fb-none, html body .pl-dw-panel #plDwBody.an-fb #fbSum>*{animation:fbPop .5s cubic-bezier(.3,1.6,.5,1) .28s both}
+html body .pl-dw-panel #plDwBody.an-fb .fb-txt, html body .pl-dw-panel #plDwBody.an-fb .fb-q:last-of-type{animation:fbIn .45s cubic-bezier(.3,1.5,.5,1) .34s both}
+html body .pl-dw-panel #plDwBody.an-fb .fb-send{animation:fbPop .5s cubic-bezier(.3,1.8,.5,1) .42s both}
+/* press: squash and bounce back */
+html body .pl-dw-panel #plDwBody .fb-kind, html body .pl-dw-panel #plDwBody .fb-chip, html body .pl-dw-panel #plDwBody .sh-seg button, html body .pl-dw-panel #plDwBody .fb-send, html body .pl-dw-panel #plDwBody .fb-none .pl-shop-go{transition:transform .38s cubic-bezier(.3,1.8,.5,1)}
+html body .pl-dw-panel #plDwBody .fb-kind:active, html body .pl-dw-panel #plDwBody .fb-chip:active, html body .pl-dw-panel #plDwBody .sh-seg button:active, html body .pl-dw-panel #plDwBody .fb-send:not(:disabled):active, html body .pl-dw-panel #plDwBody .fb-none .pl-shop-go:active{transform:scale(.94); transition:transform .08s ease-out}
+/* the bars in "ทุกคนบอกว่า" grow from the left */
+html body .pl-dw-panel #plDwBody.an-fb .fb-bar i{animation:fbGrow .7s cubic-bezier(.3,1.3,.5,1) .35s both; transform-origin:0 50%}
+@keyframes fbGrow{0%{transform:skewX(-12deg) scaleX(0)} 100%{transform:skewX(-12deg)}}
+/* QR window */
+html body #qrPop:not([hidden]):not(.an-out) #qrImg{animation:qrIn .55s cubic-bezier(.3,1.6,.5,1) both}
+html body #qrPop:not([hidden]):not(.an-out) p{animation:qrUp .4s ease-out .2s both}
+html body #qrPop:not([hidden]):not(.an-out) .qr-share{animation:qrUp .45s cubic-bezier(.3,1.6,.5,1) .28s both}
+html body #qrPop:not([hidden]):not(.an-out) .qr-close{animation:qrUp .45s cubic-bezier(.3,1.6,.5,1) .36s both}
+html body #qrPop.an-out{transition:opacity .18s; opacity:0; pointer-events:none}
+html body #qrPop.an-out #qrImg{animation:qrOut .18s ease-in both}
+}
+/* today's missions, look A "แถบเฉียง" (18 ธ.ค.) */
+html body #daily:not(#a):not(#b){background:none!important; border:0!important; box-shadow:none!important; border-radius:0!important; padding:0 4px!important}
+html body #daily:not(#a):not(#b)::before, html body #daily:not(#a):not(#b)::after{display:none!important}
+html body #daily:not(#a):not(#b) .dm-h h2{position:relative; padding-right:16px!important; font:700 24px/1.1 "Chakra Petch",Kanit,sans-serif!important; color:var(--b-ink)!important; letter-spacing:.01em; background:none!important; -webkit-text-fill-color:currentColor!important}
+html body #daily:not(#a):not(#b) .dm-h h2::after{content:""; position:absolute; right:0; top:4px; bottom:4px; width:6px; background:var(--b-acc); transform:skewX(-18deg)}
+html body #daily:not(#a):not(#b) .dm-st{position:relative; isolation:isolate; background:none!important; color:#fff!important; font:700 14px "Chakra Petch",Kanit,sans-serif!important; padding:6px 16px!important; border:0!important; border-radius:0!important; box-shadow:none!important}
+html body #daily:not(#a):not(#b) .dm-st::before{content:""; position:absolute; inset:0; z-index:-1; background:var(--b-ink); transform:skewX(-12deg); box-shadow:3px 3px 0 var(--b-acc)}
+html body #daily:not(#a):not(#b) .dm-st svg{color:#fff; fill:currentColor}
+html body #daily:not(#a):not(#b) .dm-l{gap:12px!important}
+html body #daily:not(#a):not(#b) .dm-l li{position:relative; isolation:isolate; background:none!important; border:0!important; box-shadow:none!important; border-radius:0!important; padding:10px 16px 12px 14px!important}
+html body #daily:not(#a):not(#b) .dm-l li::before{content:""; position:absolute; inset:0; z-index:-2; background:#fff; border:2px solid var(--b-ink); transform:skewX(-10deg); box-shadow:4px 4px 0 var(--b-acc)}
+html body #daily:not(#a):not(#b) .dm-l li.ok::before{background:var(--b-ink)}
+html body #daily:not(#a):not(#b) .dm-t{font:600 14.5px Kanit,sans-serif!important; color:var(--b-ink)!important}
+html body #daily:not(#a):not(#b) .dm-l li.ok .dm-t{color:#fff!important}
+html body #daily:not(#a):not(#b) .dm-ck{border-radius:3px!important; border:2px solid var(--b-ink)!important; background:#fff!important; width:18px!important; height:18px!important; box-shadow:none!important}
+html body #daily:not(#a):not(#b) .dm-l li.ok .dm-ck{background:var(--b-acc)!important; border-color:var(--b-acc)!important}
+html body #daily:not(#a):not(#b) .dm-n{font:700 16px "Chakra Petch",Kanit,sans-serif!important; color:var(--b-acc)!important}
+html body #daily:not(#a):not(#b) .dm-l li.ok .dm-n{color:#fff!important}
+html body #daily:not(#a):not(#b) .dm-bar{height:8px!important; border-radius:0!important; background:#EDEDF0!important; transform:skewX(-10deg); overflow:hidden}
+html body #daily:not(#a):not(#b) .dm-bar i{background:var(--b-acc)!important; border-radius:0!important}
+html body #daily:not(#a):not(#b) .dm-l li.ok .dm-bar{background:#34343E!important}
+html body #daily:not(#a):not(#b) .dm-f{color:var(--b-soft)!important}
+@media (prefers-reduced-motion: no-preference){ html body #daily:not(#a):not(#b) .dm-l li{transition:transform .38s cubic-bezier(.3,1.8,.5,1)} html body #daily:not(#a):not(#b) .dm-l li:active{transform:scale(.95); transition:transform .08s} }
+
+/* title-screen windows (รายละเอียด / อัปเดต / การตั้งค่า), look A (18 ธ.ค.): solid black, red slanted title tag, slanted rows */
+html body #tmSheet:not(#a):not(#b) .tm-scrim{background:rgba(10,10,14,.6)!important; -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px)}
+html body #tmSheet:not(#a):not(#b) .tm-panel{background:#141418!important; border:2px solid #34343E!important; border-radius:16px!important; box-shadow:6px 6px 0 var(--b-acc,#E3192B)!important; -webkit-backdrop-filter:none; backdrop-filter:none}
+html body #tmSheet:not(#a):not(#b) .tm-top{justify-content:flex-start!important; padding-left:18px!important}
+html body #tmSheet:not(#a):not(#b) #tmST{position:relative; isolation:isolate; color:#fff!important; font:700 24px/1.2 "Chakra Petch",Kanit,sans-serif!important; padding:4px 18px!important; margin:0!important; background:none!important; text-shadow:none!important}
+html body #tmSheet:not(#a):not(#b) #tmST::before{content:""; position:absolute; inset:0; z-index:-1; background:var(--b-acc,#E3192B); transform:skewX(-12deg)}
+html body #tmSheet:not(#a):not(#b) .tm-top .pl-dw-x{background:#fff!important; color:#141418!important; border-radius:10px!important; box-shadow:none!important; border:0!important}
+html body #tmSheet:not(#a):not(#b) .tm-top .pl-dw-x svg{color:#141418!important; stroke:currentColor}
+html body #tmSheet:not(#a):not(#b) .pl-k{color:#FF5A67!important; font:700 12px "Chakra Petch",Kanit,sans-serif!important; letter-spacing:.2em!important}
+html body #tmSheet:not(#a):not(#b) .tm-p{color:#C9C9D2!important}
+html body #tmSheet:not(#a):not(#b) .tm-games{counter-reset:g; gap:8px!important}
+html body #tmSheet:not(#a):not(#b) .tm-games li{position:relative; isolation:isolate; background:none!important; border:0!important; border-radius:0!important; padding:8px 14px 8px 56px!important; counter-increment:g}
+html body #tmSheet:not(#a):not(#b) .tm-games li::before{content:""; position:absolute; inset:0; z-index:-1; background:#1E1E25; border:1.5px solid #34343E; transform:skewX(-10deg)}
+html body #tmSheet:not(#a):not(#b) .tm-games li::after{content:counter(g,decimal-leading-zero); position:absolute; left:14px; top:50%; transform:translateY(-50%); font:700 20px "Chakra Petch",Kanit,sans-serif; color:var(--b-acc,#E3192B)}
+html body #tmSheet:not(#a):not(#b) .tm-games b{color:#fff!important; font:700 17px "Chakra Petch",Kanit,sans-serif!important}
+html body #tmSheet:not(#a):not(#b) .tm-games small{color:#9A9AA6!important}
+html body #tmSheet:not(#a):not(#b) .pl-card{background:#1A1A20!important; border:1.5px solid #34343E!important; border-radius:12px!important; box-shadow:none!important}
+@media (prefers-reduced-motion: no-preference){
+  @keyframes tmTag{0%{opacity:0; transform:translateX(-24px)} 100%{opacity:1; transform:none}}
+  @keyframes tmRow{0%{opacity:0; transform:translateX(-30px)} 70%{opacity:1} 100%{opacity:1; transform:none}}
+  html body #tmSheet.drop:not(#a) #tmST{animation:tmTag .45s cubic-bezier(.3,1.5,.5,1) .12s both}
+  html body #tmSheet.drop:not(#a) .tm-games li{animation:tmRow .45s cubic-bezier(.3,1.5,.5,1) both}
+  html body #tmSheet.drop:not(#a) .tm-games li:nth-child(1){animation-delay:.18s} html body #tmSheet.drop:not(#a) .tm-games li:nth-child(2){animation-delay:.23s} html body #tmSheet.drop:not(#a) .tm-games li:nth-child(3){animation-delay:.28s} html body #tmSheet.drop:not(#a) .tm-games li:nth-child(4){animation-delay:.33s} html body #tmSheet.drop:not(#a) .tm-games li:nth-child(n+5){animation-delay:.38s}
+}
+/* Chakra Petch puts Thai tone marks very high: give every digital-font line enough room so ้ ่ ๊ ๋ are not cut off */
+html body #daily:not(#a):not(#b){padding-top:8px!important; overflow:visible!important}
+html body #daily:not(#a):not(#b) .dm-h, html body #daily:not(#a):not(#b) .dm-h h2{overflow:visible!important}
+html body #daily:not(#a):not(#b) .dm-h h2{line-height:1.45!important}
+html[data-theme] body section.board:not(#_):not(#__) .board-head h2{line-height:1.4!important}
+html[data-theme] body section.board:not(#_):not(#__) #rows li.row .w-tx b{line-height:1.5!important; padding-top:1px}
+html body #meChip:not(#a) b, html body #meChip:not(#a) .ub-row b{line-height:1.5!important}
+html body #meChip:not(#a) small{line-height:1.45!important}
+html body .fr-tx b, html body .wb-tx b, html body .lbc-id b, html body .pv-id b, html body #pvPop .pfp-card b{line-height:1.45!important}
+html body .pl-dw-panel:not(#a):not(#b) #plDwT, html body #tmSheet:not(#a):not(#b) #tmST{line-height:1.45!important}
 
 @media (prefers-reduced-motion: reduce){ #tm.pn .tm-sheet .tm-panel,#tm.pn .tm-sheet .tm-scrim,#tm.pn .tm-sheet *{animation:none!important} }
 @media (prefers-reduced-motion: reduce){ #tm.pn .pn-bg b{animation:none} #tm.pn .pn-card{transition:none} }
@@ -7155,7 +7418,7 @@ from the Ispell distribution they are under the Ispell copyright:
     return !!ok[low.length]; }
   const EN_MASH=/^(?:qwe|wer|ert|rty|asd|sdf|dfg|zxc|xcv|cvb|qaz|wsx|edc|hjk|jkl|uio|iop)|qwert|asdf|zxcv|hjkl|uiop/;
   function enWordOk(w){ const D=nameDict().en, low=w.toLowerCase();
-    if(EN_MASH.test(low)||/^[aeiouy]{3,}$/.test(low)) return false;
+    if(EN_MASH.test(low)||/^[aeiouy]{3,}$/.test(low)||/^(.)\1+$/.test(low)) return false;   // xx, zzz: one letter repeated is not a word
     return roOk(low)||D.has(low)||(low.length>3&&/s$/.test(low)&&D.has(low.slice(0,-1)))||(low.length>=2&&low.length<=12&&!/(.)\1\1/.test(low)&&/[aeiouy]/.test(low)&&enKnown(w)); }
   function enPartOk(run){ if(enWordOk(run)) return true;
     const parts=run.match(/[A-Z][a-z]+|[a-z]+|[A-Z]+(?![a-z])/g)||[];
@@ -7486,6 +7749,55 @@ from the Ispell distribution they are under the Ispell copyright:
     try{ localStorage.setItem("party-avatars",JSON.stringify(o)); return true; }catch(e){ return false; } }
   function pfDel(name){ const o=pfAll(); delete o[pfKey(name)]; try{ localStorage.setItem("party-avatars",JSON.stringify(o)); }catch(e){} }
   function avHTML(name,cls){ const d=pfGet(name); return d?`<img class="pf-img" src="${d}" alt="">`:badge(name,cls); }
+  /* ---------- animations, look A "เด้ง" (17 ธ.ค.) ---------- */
+  const anOK=()=>{ try{ return !matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){ return true; } };
+  let anT=0, anPodDone=true, anPodIO=null;
+  function anEnter(){ if(!anOK()) return; const b=document.body; let i=0; const set=el=>{ if(el) el.style.setProperty("--an",i++); };
+    set($("tbar")); document.querySelectorAll(".wrap>header.head>*").forEach(set); set($("daily")); set(document.querySelector(".wrap>.section-title"));
+    document.querySelectorAll("#grid>.gcard").forEach((g,k)=>{ if(k<8) set(g); else g.style.setProperty("--an",i); }); set(document.querySelector(".wrap>section.board"));
+    b.classList.remove("an-in"); void b.offsetWidth; b.classList.add("an-in"); clearTimeout(anT); anT=setTimeout(()=>b.classList.remove("an-in"),900+i*70);
+    anCount(); anPodDone=false; anPodWatch(); }
+  function anCount(){ document.querySelectorAll("#meChip .ub-st>span:first-child b").forEach(el=>{ const t0=el.textContent, m=/^(\D*)(\d[\d,]*)(\D*)$/.exec(t0); if(!m) return; const to=+m[2].replace(/,/g,""); if(!(to>0)) return;
+      let last=m[1]+"0"+m[3], s=0; el.textContent=last; const step=ts=>{ if(el.textContent!==last) return; if(!s) s=ts; const k=Math.min(1,(ts-s)/650), v=Math.round(to*(1-Math.pow(1-k,3)));
+        last=k<1?m[1]+v.toLocaleString("en-US")+m[3]:t0; el.textContent=last; if(k<1) requestAnimationFrame(step); };
+      setTimeout(()=>requestAnimationFrame(step),260); }); }
+  function anPodWatch(){ const bd=document.querySelector(".wrap>section.board"); if(!bd||anPodIO||!("IntersectionObserver" in window)) return;
+    anPodIO=new IntersectionObserver(es=>{ es.forEach(e=>{ if(!e.isIntersecting||anPodDone||!anOK()) return; anPodDone=true; const r=$("rows"); if(!r) return;
+      r.classList.remove("an-pod"); void r.offsetWidth; r.classList.add("an-pod"); setTimeout(()=>r.classList.remove("an-pod"),1300); }); },{threshold:.25});
+    anPodIO.observe(bd); }
+  // the menu comes into view (after the title screen, the name screen, or a game)
+  setTimeout(()=>{ const tm=$("tm"), gm=$("game"), md=$("modal"); let was=null;
+    const chk=()=>{ const on=(!tm||tm.hidden)&&(!gm||gm.hidden)&&(!md||md.hidden); if(on&&was===false) anEnter(); was=on; };
+    const mo=new MutationObserver(chk); [tm,gm,md].forEach(e=>e&&mo.observe(e,{attributes:true,attributeFilter:["hidden"]})); chk(); },0);
+  // windows shrink away instead of vanishing
+  (function(){ const ids=new Set(["frPop","pvPop","qrPop"]); let skip=null;
+    new MutationObserver(ms=>{ if(!anOK()) return; ms.forEach(m=>{ const el=m.target; if(!ids.has(el.id)||!el.hidden||m.oldValue!==null||el===skip) return;
+        el.hidden=false; el.classList.add("an-out");
+        setTimeout(()=>{ if(!el.classList.contains("an-out")) return; skip=el; el.hidden=true; el.classList.remove("an-out"); setTimeout(()=>{ if(skip===el) skip=null; },0); },180); }); })
+      .observe(document.body,{subtree:true,attributes:true,attributeFilter:["hidden"],attributeOldValue:true}); })();
+
+  /* ---------- welcome card (17 ธ.ค.) ---------- */
+  let wbT=0;
+  function wbMaybe(msg){ const m=/^ยินดีต้อนรับ(กลับ|สู่ปาร์ตี้)? (.+)!$/.exec(String(msg||"")); if(!m) return false;
+    const name=m[2], k=m[1]==="กลับ"?["WELCOME BACK","ยินดีต้อนรับกลับ"]:m[1]?["WELCOME","ยินดีต้อนรับสู่ปาร์ตี้"]:["WELCOME","ยินดีต้อนรับ"];
+    let el=$("wbar"); if(!el){ el=document.createElement("div"); el.id="wbar"; el.className="wbar"; el.setAttribute("role","status"); el.setAttribute("aria-live","polite"); el.hidden=true; document.body.appendChild(el);
+      el.addEventListener("click",wbHide); }
+    let h=""; try{ const a=acCur(); if(a&&a.n===name) h=a.h; }catch(e){}
+    let av=""; try{ av=avHTML(name,"pl-badge"); }catch(e){ av=esc(name.slice(0,1)); }
+    el.innerHTML=`<div class="wb-band">${k[0]}</div><div class="wb-row"><span class="wb-av">${av}</span><span class="wb-tx"><small>${k[1]}</small><b>${esc(name)}</b>${h?`<i>@${esc(h)}</i>`:""}</span></div>`;
+    const tb=$("tbar"), r=tb&&!tb.hidden?tb.getBoundingClientRect():null; el.style.top=Math.max(8,Math.round((r&&r.bottom>0?r.bottom:0)+6))+"px";
+    el.classList.remove("out"); el.hidden=false; void el.offsetWidth; el.classList.add("in");
+    clearTimeout(wbT); wbT=setTimeout(wbHide,2600); return true; }
+  function wbHide(){ const el=$("wbar"); if(!el||el.hidden) return; clearTimeout(wbT); el.classList.remove("in"); el.classList.add("out"); wbT=setTimeout(()=>{ el.hidden=true; el.classList.remove("out"); },260); }
+
+  // feedback page: replay the pop-in only when the page or its tab changes
+  (function(){ let key="", t=0;
+    const chk=()=>{ const body=$("plDwBody"); if(!body) return; let k=""; try{ k=plPg==="fb"?"fb:"+FB.tab:""; }catch(e){}
+      if(k&&k!==key&&anOK()){ body.classList.remove("an-fb"); void body.offsetWidth; body.classList.add("an-fb"); clearTimeout(t); t=setTimeout(()=>body.classList.remove("an-fb"),1100); }
+      key=k; };
+    let hooked=false; const hook=()=>{ const body=$("plDwBody"); if(!body||hooked) return !!body; hooked=true; new MutationObserver(chk).observe(body,{childList:true}); chk(); return true; };
+    if(!hook()){ const mo=new MutationObserver(()=>{ if(hook()) mo.disconnect(); }); mo.observe(document.body,{childList:true,subtree:true}); } })();
+
   /* ---------- friends (17 ธ.ค.) ---------- */
   /* QRCode for JavaScript - Copyright (c) 2009 Kazuhiko Arase - MIT license - http://www.opensource.org/licenses/mit-license.php
    (from qrcode-terminal/vendor/QRCode). The word "QR Code" is registered trademark of DENSO WAVE INCORPORATED. */
@@ -8855,7 +9167,7 @@ return M.index; })();
     return (inc.length?`<p class="fr-h">ขอเป็นเพื่อนเรา</p>`+inc.map(([k,w])=>frRow(w.n,[w.h?"@"+w.h:"",V[w.via]||"",frAgo(w.at)].filter(Boolean).join(" · "),`<button type="button" class="fr-b red" data-fryes="${k}">รับ</button><button type="button" class="fr-b ghost" data-frno="${k}">ไม่รับ</button>`)).join(""):"")
       +(out.length?`<p class="fr-h">เราส่งไป</p>`+out.map(([k,w])=>frRow(w.n||"โค้ด "+frFmt(k),w.st==="sent"?"ส่งถึงแล้ว รอเขากดรับ":"รออีกฝ่ายเปิดเกม แล้วจะส่งให้เอง",`<button type="button" class="fr-b ghost" data-frcancel="${k}">ยกเลิก</button>`)).join(""):""); }
   function frBody(o){ return frNet()+(FR.tab==="find"?frFindBody(o):FR.tab==="req"?frReqBody(o):frListBody(o))+`<p class="fr-note">ไม่มีแชท · รายชื่อเพื่อนเก็บในเครื่องนี้</p>`; }
-  function frBadge(){ const b=$("tbFrN"); if(!b) return; const n=Object.keys(frLoad().inc).length; b.textContent=n>9?"9+":String(n); b.hidden=!n; $("tbFr")?.setAttribute("aria-label",n?`เพื่อน · มีคำขอ ${n}`:"เพื่อน"); }
+  function frBadge(){ const b=$("tbFrN"); if(!b) return; const n=Object.keys(frLoad().inc).length; b.textContent=n>9?"9+":String(n); b.hidden=!n; if(n>(+b.dataset.n||0)){ b.classList.remove("an-bump"); void b.offsetWidth; b.classList.add("an-bump"); } b.dataset.n=n; $("tbFr")?.setAttribute("aria-label",n?`เพื่อน · มีคำขอ ${n}`:"เพื่อน"); }
   function frUI(full){ frBadge(); const el=$("frPop"); if(!el||el.hidden) return; const o=frLoad();
     el.querySelector(".fr-tabs").innerHTML=frTabs(o);
     const q=$("frQ"); if(!full&&FR.tab==="find"&&q&&!FR.qr){ const n=el.querySelector(".fr-net"), net=frNet(); if(n) n.outerHTML=net||""; else if(net) el.querySelector(".fr-body").insertAdjacentHTML("afterbegin",net); $("frRes").innerHTML=frFindRes(o,q.value); return; }
@@ -8880,7 +9192,7 @@ return M.index; })();
       el.addEventListener("input",e=>{ if(e.target.id==="frQ"){ FR.pend=""; $("frRes").innerHTML=frFindRes(frLoad(),e.target.value); } });
       el.addEventListener("keydown",e=>{ if(e.key==="Enter"&&e.target.id==="frQ"){ const c=frClean(e.target.value); if(FR_RX.test(c)) frAsk(c,"code"); } });
     }
-    if(tab) FR.tab=tab; FR.qr=false; FR.del=""; el.hidden=false; frUI(true); try{ beep(740,.05,"triangle",.035); }catch(e){}
+    if(tab) FR.tab=tab; FR.qr=false; FR.del=""; el.classList.remove("an-out"); el.hidden=false; frUI(true); try{ beep(740,.05,"triangle",.035); }catch(e){}
     el.querySelector("[data-frx]")?.focus?.(); if(!FR.peer) frStart(); frPing(); }
   function frClose(){ const el=$("frPop"); if(el) el.hidden=true; FR.qr=false; FR.pend=""; $("tbFr")?.focus?.(); }
   document.addEventListener("keydown",e=>{ if(e.key!=="Escape") return; const el=$("frPop"), pv=$("pvPop"); if(!el||el.hidden) return; e.stopPropagation(); if(pv&&!pv.hidden){ pv.hidden=true; el.querySelector("[data-frx]")?.focus?.(); return; } if(FR.qr){ FR.qr=false; frUI(true); } else frClose(); },true);
@@ -8921,7 +9233,7 @@ return M.index; })();
       <div class="pf-st pv-st4"><div><b>${played}</b><small>เกมที่เล่นจบ</small></div><div><b>${wins}</b><small>ครั้งที่ชนะ</small></div><div><b>${sigs}</b><small>ลายเซ็น</small></div><div><b>${stars}</b><small>ดาว</small></div></div>
       ${top.length?`<div class="pv-top"><p>เกมที่เล่นบ่อย</p>${top.map(([k,v],i)=>`<span><em>${i+1}</em>${gname(k)}<b>× ${v}</b></span>`).join("")}</div>`:`<p class="pv-none">ยังไม่ได้เล่นจบสักเกม</p>`}
       ${me?`<button type="button" class="pf-chg pv-me" data-pvme>ไปที่โปรไฟล์ของฉัน (เปลี่ยนรูปได้)</button>`:""}</div>`;
-    el.hidden=false; beep(740,.05,"triangle",.035); el.querySelector("[data-pvx]")?.focus?.(); }
+    el.classList.remove("an-out"); el.hidden=false; beep(740,.05,"triangle",.035); el.querySelector("[data-pvx]")?.focus?.(); }
   function pvMine(){ try{ plMenuOpen(); setTimeout(()=>{ try{ plPg="prof"; plRefresh(); plTitle(); }catch(e){} },30); }catch(e){} }
   document.addEventListener("click",e=>{ const li=e.target.closest("#rows li.row"); if(!li||li.classList.contains("ghost")) return; const b=li.querySelector(".w-tx b"); if(b) pvOpen(b.textContent); });
   function pfRefresh(){ try{ drawMe(); }catch(e){} try{ plRefresh(); }catch(e){} try{ const st=document.querySelector('#tmSheet .st'); if(st&&!$("tmSheet").hidden&&st.querySelector(".st-body")) st.querySelector(".st-body").innerHTML=stBody("tm"); }catch(e){} }
@@ -9169,17 +9481,17 @@ return M.index; })();
     const rows=$("rows");
     rows.classList.toggle("example",isExample);
     const stars=n=>"";
-    const ghost=k=>`<li class="row row2 ghost" aria-hidden="true"><span class="who2"><span class="av-ring"><span class="row-badge">?</span></span><span class="w-tx"><b>ที่ว่าง</b><small class="st">ชวนเพื่อนมาเล่นด้วยกัน</small></span></span><span class="scount">${SIGN_IC}<b>× 0</b></span><span class="rank">${k}</span></li>`;
+    const ghost=k=>`<li class="row row2 ghost" aria-hidden="true"><span class="who2"><span class="av-ring"><span class="row-badge">?</span></span><span class="w-tx"><b>อันดับ ${k} ยังว่าง</b><small class="st">${top.length?"ชวนเพื่อนมาเล่นด้วยกัน":"เล่นเกมจบ 1 เกม ได้ 1 ลายเซ็น"}</small></span></span><span class="scount">${SIGN_IC}<b>× 0</b></span><span class="rank">${k}</span></li>`;
     rows.innerHTML=top.length?top.map((t,i)=>{
       if(t.n!==prev){rank=i+1; prev=t.n;}
       const on=t.name===me, all=signOf(t.name,"all");
       return `<li class="row row2 r${rank} ${on?"is-me":""}">
         <span class="who2"><span class="av-ring" style="--c:${colorOf(t.name)}">${badge(t.name,"row-badge")}</span><span class="w-tx"><b>${esc(t.name)}</b>
           <small class="st ${on?"on":"off"}"><i></i>${on?"ออนไลน์":`ออฟไลน์${daysAgo(t.p.last)?` ${daysAgo(t.p.last)}`:""}`}</small>${stars(all)}</span></span>
-        <span class="scount" aria-label="${t.n} ลายเซ็น">${SIGN_IC}<b>× ${t.n}</b></span>
+        <span class="scount" aria-label="${t.n} ลายเซ็น"><b>${t.n}</b><em>ลายเซ็น</em></span>
         <span class="rank" aria-label="อันดับ ${rank}">${rank}</span>
       </li>`;}).join("")+(top.length<3?Array.from({length:3-top.length},(_,j)=>ghost(top.length+j+1)).join(""):"")
-      :`<li class="empty-board">${SEASON==="bday"?EMPTY_ART_BD:EMPTY_ART}<b>ยังไม่มีใครเก็บลายเซ็น</b><span>เล่นเกมจบ 1 เกม ได้ 1 ลายเซ็น</span></li>`;
+      :[1,2,3].map(ghost).join("");
     drawReward();
     const race=$("bdRace");
     if(race){ const on=SEASON==="bday"&&top.length>0; race.hidden=!on;
@@ -9361,6 +9673,7 @@ return M.index; })();
     };
   }
   function toast(msg){
+    if(wbMaybe(msg)) return;
     const t=$("toast"); t.textContent=msg; t.classList.add("show");
     clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("show"),1800);
   }
@@ -9369,8 +9682,11 @@ return M.index; })();
   function grpOpen(id){ const G=GROUPS[id], el=$("grp"); if(!G||!el) return;
     $("grpT").textContent=G.name; $("grpN").textContent=G.note;
     $("grpGrid").innerHTML=MENU.filter(g=>g.grp===id).map((g,i)=>gxCard(g,i,true)).join("")+GRP_SOON; document.dispatchEvent(new Event("grp-open")); MENU.filter(g=>g.grp===id).forEach(g=>pcGet(g.id));
-    const bs=getComputedStyle(document.body); el.style.background=bs.backgroundImage!=="none"?bs.background:"linear-gradient(180deg,#E3F0FF 0%,var(--ground,#F2F8FF) 55%)"; el.hidden=false; el.scrollTop=0; document.body.style.overflow="hidden"; document.body.classList.add("grp-on"); }
-  function grpClose(){ const el=$("grp"); if(el) el.hidden=true; document.body.style.overflow=""; document.body.classList.remove("grp-on"); }
+    const bs=getComputedStyle(document.body); el.style.background=bs.backgroundImage!=="none"?bs.background:"linear-gradient(180deg,#E3F0FF 0%,var(--ground,#F2F8FF) 55%)"; el.classList.remove("an-out"); el.hidden=false; el.scrollTop=0; const gi=el.querySelector(".grp-in"); if(gi) gi.scrollTop=0; document.body.style.overflow="hidden"; document.body.classList.add("grp-on"); }
+  function grpClose(){ const el=$("grp"); document.body.style.overflow=""; document.body.classList.remove("grp-on"); if(!el||el.hidden) return;
+    let slide=false; try{ slide=anOK()&&!document.body.classList.contains("typing"); }catch(e){}
+    if(!slide){ el.classList.remove("an-out"); el.hidden=true; return; }
+    el.classList.add("an-out"); setTimeout(()=>{ if(el.classList.contains("an-out")){ el.hidden=true; el.classList.remove("an-out"); } },250); }
 
   /* ---------- MYSTERY CHALLENGE missions: one per game per level (9 x 4 = 36). Each game tells mxEv() what really happened;
      breaking the rule = lose (with the fail meme), leaving the game = lose. bot = the bot level used (0 ง่าย · 1 กลาง · 2 ยาก). ---------- */
@@ -9735,7 +10051,7 @@ return M.index; })();
   window.__hl={start:hlStart,stop:hlStop,src:hlSource,get:()=>HL};   // for the self-test
   function cardTap(e){
     const c=e.target.closest(".card"); if(!c) return;
-    if(c.dataset.grp){ const id=c.dataset.grp; wipe(()=>grpOpen(id)); return; }
+    if(c.dataset.grp){ const id=c.dataset.grp; grpOpen(id); return; }
     const g=GAMES.find(x=>x.id===c.dataset.id);
     if(g.id==="duel"){ hvGate("duel",()=>wipe(duOpen)); return; }
     if(g.id==="milk"){ wipe(mkOpen); return; }
@@ -9789,7 +10105,10 @@ return M.index; })();
   document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-hv]"); if(b){ e.preventDefault(); playHow(b.dataset.hv,false,null); } });
   grid.addEventListener("click",cardTap);
   $("grpGrid").addEventListener("click",cardTap);
-  $("grpBack").addEventListener("click",()=>wipe(grpClose));
+  $("grpBack").addEventListener("click",()=>grpClose());
+  $("grp").addEventListener("click",e=>{ if(e.target===$("grp")) grpClose(); });
+  document.addEventListener("keydown",e=>{ if(e.key!=="Escape") return; const g=$("grp"), gm=$("game"); if(!g||g.hidden||g.classList.contains("an-out")||(gm&&!gm.hidden)) return;
+    if(["frPop","pvPop","pfPick"].some(id=>{ const x=$(id); return x&&!x.hidden; })) return; grpClose(); });
   /* =========================================================
      GAME — ดวลคาวบอย: who has the quickest finger. Two cowboys face each other, the music plays, everyone waits…
      "ยิง!" — the first to tap wins the round. Tap before the signal = foul, that round goes to the other side.
@@ -16564,6 +16883,11 @@ return M.index; })();
   const I18N_MON={"ม.ค.":"Jan","ก.พ.":"Feb","มี.ค.":"Mar","เม.ย.":"Apr","พ.ค.":"May","มิ.ย.":"Jun","ก.ค.":"Jul","ส.ค.":"Aug","ก.ย.":"Sep","ต.ค.":"Oct","พ.ย.":"Nov","ธ.ค.":"Dec"};
   const i18nG=g=>I18N_G[g]||g;
   const I18N_RX=[
+    [/^ทุกคนบอกว่า$/,()=>"What players say"], [/^ตอนนี้โหลดไม่ได้$/,()=>"Can't load right now"], [/^ต่ออินเทอร์เน็ตแล้วลองใหม่นะ$/,()=>"Connect to the internet and try again"],
+    [/^อันดับ (\d+) ยังว่าง$/,(m,n)=>`Spot ${n} is open`], [/^ลายเซ็น$/,()=>"signatures"], [/^ออนไลน์$/,()=>"Online"], [/^ออฟไลน์$/,()=>"Offline"], [/^ออฟไลน์ (\d+) วัน$/,(m,n)=>`Offline ${n} days`], [/^ชวนเพื่อนมาเล่นด้วยกัน$/,()=>"Invite friends to play"], [/^เล่นเกมจบ 1 เกม ได้ 1 ลายเซ็น$/,()=>"Finish 1 game, get 1 signature"],
+    [/^แชร์เกมให้เพื่อน$/,()=>"Share the game"], [/^เปิด QR ให้เพื่อนสแกน หรือส่งลิงก์$/,()=>"Show a QR for friends to scan, or send the link"],
+    [/^เมนูหลัก$/,()=>"Main menu"], [/^การตั้งค่า อัปเดต และรายละเอียดเกม$/,()=>"Settings, updates and game info"],
+    [/^ยินดีต้อนรับกลับ$/,()=>"Welcome back"], [/^ยินดีต้อนรับสู่ปาร์ตี้$/,()=>"Welcome to the party"], [/^ยินดีต้อนรับ$/,()=>"Welcome"],
     [/^เพื่อน$/,()=>"Friends"], [/^ค้นหาเพื่อน$/,()=>"Find friends"], [/^คำขอ$/,()=>"Requests"], [/^เพื่อน · มีคำขอ (\d+)$/,(m,n)=>`Friends · ${n} requests`],
     [/^ยังไม่มีเพื่อน$/,()=>"No friends yet"], [/^ให้เพื่อนสแกน QR หรือพิมพ์โค้ดเพื่อนของเรา$/,()=>"Let a friend scan your QR or type your friend code"],
     [/^ดูการ์ด$/,()=>"Card"], [/^ลบ$/,()=>"Remove"], [/^ลบจริง\?$/,()=>"Sure?"], [/^ออนไลน์อยู่$/,()=>"Online now"],
@@ -20003,6 +20327,33 @@ function pwMake(){
   const QR_N=41, QR_PATH="M0 0h7v1h-7zM8 0h3v1h-3zM12 0h2v1h-2zM15 0h4v1h-4zM21 0h1v1h-1zM25 0h1v1h-1zM28 0h4v1h-4zM34 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM12 1h4v1h-4zM19 1h2v1h-2zM22 1h6v1h-6zM29 1h1v1h-1zM34 1h1v1h-1zM40 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h3v1h-3zM12 2h3v1h-3zM16 2h1v1h-1zM18 2h2v1h-2zM22 2h1v1h-1zM25 2h1v1h-1zM27 2h1v1h-1zM31 2h1v1h-1zM34 2h1v1h-1zM36 2h3v1h-3zM40 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM10 3h1v1h-1zM12 3h2v1h-2zM18 3h1v1h-1zM21 3h1v1h-1zM24 3h1v1h-1zM26 3h2v1h-2zM30 3h1v1h-1zM34 3h1v1h-1zM36 3h3v1h-3zM40 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h2v1h-2zM13 4h3v1h-3zM17 4h2v1h-2zM20 4h2v1h-2zM23 4h2v1h-2zM28 4h1v1h-1zM30 4h3v1h-3zM34 4h1v1h-1zM36 4h3v1h-3zM40 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h2v1h-2zM13 5h2v1h-2zM16 5h2v1h-2zM20 5h2v1h-2zM24 5h1v1h-1zM26 5h3v1h-3zM30 5h1v1h-1zM34 5h1v1h-1zM40 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM34 6h7v1h-7zM8 7h6v1h-6zM16 7h1v1h-1zM22 7h4v1h-4zM30 7h2v1h-2zM2 8h3v1h-3zM6 8h1v1h-1zM8 8h1v1h-1zM11 8h1v1h-1zM14 8h2v1h-2zM17 8h2v1h-2zM20 8h2v1h-2zM25 8h5v1h-5zM32 8h4v1h-4zM38 8h3v1h-3zM1 9h1v1h-1zM3 9h1v1h-1zM5 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM13 9h2v1h-2zM17 9h1v1h-1zM20 9h1v1h-1zM22 9h3v1h-3zM26 9h1v1h-1zM28 9h1v1h-1zM30 9h3v1h-3zM34 9h3v1h-3zM38 9h1v1h-1zM40 9h1v1h-1zM0 10h4v1h-4zM6 10h3v1h-3zM10 10h1v1h-1zM13 10h1v1h-1zM15 10h1v1h-1zM17 10h1v1h-1zM20 10h1v1h-1zM23 10h3v1h-3zM27 10h2v1h-2zM32 10h1v1h-1zM35 10h2v1h-2zM0 11h1v1h-1zM2 11h4v1h-4zM8 11h4v1h-4zM13 11h1v1h-1zM17 11h1v1h-1zM19 11h4v1h-4zM27 11h1v1h-1zM31 11h2v1h-2zM34 11h1v1h-1zM37 11h1v1h-1zM39 11h2v1h-2zM1 12h3v1h-3zM6 12h1v1h-1zM10 12h1v1h-1zM12 12h4v1h-4zM18 12h1v1h-1zM23 12h3v1h-3zM27 12h3v1h-3zM31 12h1v1h-1zM37 12h3v1h-3zM0 13h3v1h-3zM4 13h1v1h-1zM8 13h2v1h-2zM12 13h1v1h-1zM15 13h4v1h-4zM22 13h1v1h-1zM26 13h2v1h-2zM29 13h3v1h-3zM33 13h8v1h-8zM1 14h1v1h-1zM5 14h2v1h-2zM9 14h3v1h-3zM13 14h4v1h-4zM18 14h1v1h-1zM21 14h1v1h-1zM24 14h2v1h-2zM27 14h3v1h-3zM32 14h2v1h-2zM35 14h4v1h-4zM1 15h1v1h-1zM5 15h1v1h-1zM8 15h1v1h-1zM11 15h1v1h-1zM15 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM22 15h1v1h-1zM27 15h1v1h-1zM30 15h1v1h-1zM32 15h1v1h-1zM34 15h1v1h-1zM37 15h1v1h-1zM39 15h1v1h-1zM0 16h2v1h-2zM3 16h2v1h-2zM6 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM14 16h3v1h-3zM18 16h1v1h-1zM24 16h1v1h-1zM26 16h4v1h-4zM33 16h1v1h-1zM35 16h1v1h-1zM38 16h1v1h-1zM3 17h3v1h-3zM8 17h5v1h-5zM15 17h3v1h-3zM19 17h1v1h-1zM21 17h3v1h-3zM27 17h6v1h-6zM34 17h4v1h-4zM39 17h2v1h-2zM1 18h3v1h-3zM5 18h2v1h-2zM12 18h2v1h-2zM17 18h6v1h-6zM24 18h1v1h-1zM27 18h3v1h-3zM32 18h1v1h-1zM34 18h1v1h-1zM36 18h2v1h-2zM1 19h1v1h-1zM4 19h2v1h-2zM13 19h1v1h-1zM15 19h1v1h-1zM18 19h1v1h-1zM20 19h5v1h-5zM26 19h1v1h-1zM28 19h3v1h-3zM32 19h1v1h-1zM36 19h1v1h-1zM39 19h1v1h-1zM0 20h3v1h-3zM4 20h3v1h-3zM9 20h1v1h-1zM11 20h2v1h-2zM17 20h3v1h-3zM23 20h3v1h-3zM32 20h1v1h-1zM38 20h3v1h-3zM0 21h1v1h-1zM3 21h3v1h-3zM10 21h3v1h-3zM14 21h4v1h-4zM20 21h1v1h-1zM22 21h3v1h-3zM26 21h1v1h-1zM28 21h1v1h-1zM30 21h3v1h-3zM34 21h4v1h-4zM39 21h2v1h-2zM3 22h4v1h-4zM8 22h1v1h-1zM10 22h3v1h-3zM14 22h1v1h-1zM16 22h2v1h-2zM20 22h1v1h-1zM22 22h1v1h-1zM25 22h1v1h-1zM27 22h2v1h-2zM30 22h1v1h-1zM32 22h1v1h-1zM35 22h2v1h-2zM3 23h1v1h-1zM9 23h3v1h-3zM19 23h1v1h-1zM24 23h2v1h-2zM27 23h2v1h-2zM33 23h1v1h-1zM35 23h1v1h-1zM37 23h1v1h-1zM0 24h1v1h-1zM3 24h2v1h-2zM6 24h1v1h-1zM14 24h1v1h-1zM17 24h1v1h-1zM19 24h1v1h-1zM24 24h1v1h-1zM29 24h1v1h-1zM37 24h2v1h-2zM0 25h5v1h-5zM7 25h1v1h-1zM9 25h1v1h-1zM11 25h1v1h-1zM16 25h1v1h-1zM20 25h1v1h-1zM23 25h2v1h-2zM26 25h1v1h-1zM28 25h1v1h-1zM30 25h2v1h-2zM33 25h5v1h-5zM40 25h1v1h-1zM1 26h3v1h-3zM5 26h4v1h-4zM10 26h1v1h-1zM15 26h2v1h-2zM19 26h1v1h-1zM21 26h4v1h-4zM26 26h3v1h-3zM30 26h1v1h-1zM32 26h2v1h-2zM35 26h1v1h-1zM1 27h1v1h-1zM3 27h3v1h-3zM9 27h6v1h-6zM16 27h1v1h-1zM18 27h1v1h-1zM20 27h6v1h-6zM27 27h1v1h-1zM31 27h2v1h-2zM35 27h3v1h-3zM1 28h2v1h-2zM5 28h4v1h-4zM10 28h8v1h-8zM20 28h3v1h-3zM24 28h2v1h-2zM29 28h1v1h-1zM31 28h1v1h-1zM37 28h3v1h-3zM0 29h1v1h-1zM2 29h3v1h-3zM8 29h3v1h-3zM13 29h2v1h-2zM17 29h4v1h-4zM22 29h1v1h-1zM24 29h2v1h-2zM27 29h14v1h-14zM0 30h1v1h-1zM4 30h6v1h-6zM11 30h1v1h-1zM14 30h1v1h-1zM16 30h2v1h-2zM21 30h3v1h-3zM25 30h2v1h-2zM30 30h1v1h-1zM32 30h4v1h-4zM38 30h1v1h-1zM0 31h1v1h-1zM2 31h1v1h-1zM7 31h2v1h-2zM13 31h1v1h-1zM16 31h2v1h-2zM19 31h1v1h-1zM28 31h1v1h-1zM32 31h3v1h-3zM36 31h2v1h-2zM40 31h1v1h-1zM0 32h1v1h-1zM2 32h1v1h-1zM4 32h1v1h-1zM6 32h3v1h-3zM10 32h1v1h-1zM14 32h1v1h-1zM17 32h1v1h-1zM20 32h1v1h-1zM24 32h3v1h-3zM29 32h1v1h-1zM31 32h8v1h-8zM40 32h1v1h-1zM8 33h3v1h-3zM12 33h2v1h-2zM19 33h1v1h-1zM21 33h2v1h-2zM26 33h1v1h-1zM30 33h3v1h-3zM36 33h5v1h-5zM0 34h7v1h-7zM9 34h3v1h-3zM13 34h5v1h-5zM19 34h1v1h-1zM22 34h1v1h-1zM26 34h3v1h-3zM30 34h3v1h-3zM34 34h1v1h-1zM36 34h1v1h-1zM38 34h1v1h-1zM0 35h1v1h-1zM6 35h1v1h-1zM13 35h3v1h-3zM19 35h2v1h-2zM22 35h1v1h-1zM24 35h3v1h-3zM28 35h1v1h-1zM31 35h2v1h-2zM36 35h2v1h-2zM39 35h1v1h-1zM0 36h1v1h-1zM2 36h3v1h-3zM6 36h1v1h-1zM8 36h1v1h-1zM10 36h1v1h-1zM14 36h1v1h-1zM18 36h2v1h-2zM21 36h6v1h-6zM30 36h1v1h-1zM32 36h5v1h-5zM38 36h2v1h-2zM0 37h1v1h-1zM2 37h3v1h-3zM6 37h1v1h-1zM8 37h2v1h-2zM11 37h3v1h-3zM18 37h1v1h-1zM20 37h1v1h-1zM22 37h3v1h-3zM26 37h1v1h-1zM29 37h1v1h-1zM33 37h1v1h-1zM35 37h1v1h-1zM38 37h1v1h-1zM40 37h1v1h-1zM0 38h1v1h-1zM2 38h3v1h-3zM6 38h1v1h-1zM8 38h5v1h-5zM15 38h1v1h-1zM17 38h1v1h-1zM19 38h9v1h-9zM29 38h1v1h-1zM32 38h6v1h-6zM39 38h1v1h-1zM0 39h1v1h-1zM6 39h1v1h-1zM9 39h1v1h-1zM11 39h7v1h-7zM20 39h3v1h-3zM24 39h1v1h-1zM26 39h3v1h-3zM30 39h1v1h-1zM32 39h2v1h-2zM36 39h1v1h-1zM39 39h1v1h-1zM0 40h7v1h-7zM14 40h1v1h-1zM16 40h1v1h-1zM18 40h4v1h-4zM24 40h1v1h-1zM26 40h1v1h-1zM28 40h2v1h-2zM31 40h1v1h-1zM34 40h3v1h-3zM38 40h1v1h-1z";
   let posterURL="";
   // the QR poster: a day sky with clouds (valentine keeps its hearts)
+  function makePosterA3(){
+    const W=1080,H=1350,c=document.createElement("canvas"); c.width=W; c.height=H;
+    const x=c.getContext("2d"), INK="#141418", RED="#E3192B";
+    const spaced=(t,cx,y,gap)=>{ const ch=[...t], w=ch.reduce((a,k)=>a+x.measureText(k).width,0)+gap*(ch.length-1); let px=cx-w/2; x.textAlign="left"; ch.forEach(k=>{ x.fillText(k,px,y); px+=x.measureText(k).width+gap; }); x.textAlign="center"; };
+    x.fillStyle=INK; x.fillRect(0,0,W,H);
+    // thin slanted lines, like the menu background
+    x.save(); x.strokeStyle="rgba(255,255,255,.05)"; x.lineWidth=2; const t=Math.tan(28*Math.PI/180);
+    for(let i=-H;i<W+H;i+=34){ x.beginPath(); x.moveTo(i,0); x.lineTo(i-H*t,H); x.stroke(); } x.restore();
+    // red slanted band in the corner
+    x.save(); x.fillStyle=RED; x.beginPath(); x.moveTo(W,H-220); x.lineTo(W,H); x.lineTo(W-260,H); x.closePath(); x.fill();
+    x.fillStyle="#fff"; x.beginPath(); x.moveTo(W,H-284); x.lineTo(W,H-262); x.lineTo(W-310,H); x.lineTo(W-336,H); x.closePath(); x.fill(); x.restore();
+    x.textAlign="center"; x.textBaseline="alphabetic";
+    x.fillStyle="#FF5A67"; x.font='800 30px "Montserrat", sans-serif'; spaced("PARTY STUDIO",W/2,112,10);
+    x.fillStyle="#fff"; let tf=150; do{ x.font=`700 ${tf}px "Chakra Petch", "Kanit", sans-serif`; tf-=4; }while(x.measureText("PARTY-GAME").width>W-140&&tf>70); x.fillText("PARTY-GAME",W/2,250);
+    x.fillStyle="#C9C9D2"; x.font='700 40px "Kanit", sans-serif'; x.fillText("สแกนแล้วมาเล่นด้วยกัน",W/2,318);
+    // QR card with red scanner corners
+    const cw=560, cx0=(W-cw)/2, cy0=380, rad=34;
+    x.fillStyle="#fff"; x.beginPath(); x.roundRect?x.roundRect(cx0,cy0,cw,cw,rad):x.rect(cx0,cy0,cw,cw); x.fill();
+    const q=480, s=q/QR_N; x.save(); x.translate(cx0+(cw-q)/2, cy0+(cw-q)/2); x.scale(s,s); x.fillStyle=INK; x.fill(new Path2D(QR_PATH)); x.restore();
+    x.strokeStyle=RED; x.lineWidth=16; x.lineCap="square"; const o=34, L=96, a0=cx0-o, b0=cy0-o, a1=cx0+cw+o, b1=cy0+cw+o;
+    [[a0,b0+L,a0,b0,a0+L,b0],[a1-L,b0,a1,b0,a1,b0+L],[a0,b1-L,a0,b1,a0+L,b1],[a1-L,b1,a1,b1,a1,b1-L]].forEach(([p,q1,r,s1,u,v])=>{ x.beginPath(); x.moveTo(p,q1); x.lineTo(r,s1); x.lineTo(u,v); x.stroke(); });
+    x.fillStyle=RED; x.font='700 56px "Chakra Petch", "Kanit", sans-serif'; spaced("SCAN TO PLAY",W/2,1060,14);
+    x.fillStyle="#9A9AA6"; x.font='600 30px "Chakra Petch", "Kanit", sans-serif'; x.fillText("panyaphonsimsareal-code.github.io/Party-game",W/2,1118);
+    x.fillStyle="#fff"; x.font='700 40px "Kanit", sans-serif'; x.fillText(MENU.length+" เกม · เล่นกับเพื่อนหรือบอตก็ได้",W/2,1196);
+    x.fillStyle="#9A9AA6"; x.font='700 28px "Kanit", sans-serif'; x.fillText("สแกน · ใส่ชื่อเล่น · เลือกเกม แล้วกด “หาคนเล่นด้วย”",W/2,1250);
+    return c.toDataURL("image/png");
+  }
   function makePosterBD(){
     const W=1080,H=1350,c=document.createElement("canvas"); c.width=W; c.height=H;
     const x=c.getContext("2d"), BAL=["#FF5C8A","#FFC22E","#3D9BFF","#22C07A","#8B6CFF"], R=(a,b)=>{ let t=Math.sin(a*12.9898+b*78.233)*43758.5453; return t-Math.floor(t); };
@@ -20036,7 +20387,8 @@ function pwMake(){
   }
   async function makePoster(){
     try{ await Promise.all(['64px "Chonburi"','700 60px "Mitr"','600 40px "Mitr"','500 32px "Mitr"'].map(f=>document.fonts.load(f,SITE_TH+" "+SITE_EN+" 0123"))); }catch(e){}
-    if(BDAY) return makePosterBD();
+    try{ await Promise.all(['700 140px "Chakra Petch"','600 40px "Chakra Petch"','700 40px "Kanit"','800 30px "Montserrat"'].map(f=>document.fonts.load(f,"PARTY-GAME SCAN สแกนแล้วมาเล่นด้วยกัน 0123"))); }catch(e){}
+    return makePosterA3();
     const W=1080,H=1350,c=document.createElement("canvas"); c.width=W; c.height=H;
     const x=c.getContext("2d");
     const g=x.createLinearGradient(0,0,0,H);
@@ -20073,7 +20425,7 @@ function pwMake(){
     return c.toDataURL("image/png");
   }
   $("qrFab").addEventListener("click",async()=>{
-    qrPop.hidden=false; $("qrClose").focus();
+    qrPop.classList.remove("an-out"); qrPop.hidden=false; $("qrClose").focus();
     const im=$("qrImg");
     if(!posterURL){ im.style.opacity=".3"; posterURL=await makePoster(); }
     im.src=posterURL; im.style.opacity="";
