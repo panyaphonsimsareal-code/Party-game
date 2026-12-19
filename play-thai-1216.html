@@ -688,7 +688,7 @@ html[data-theme=birthday][data-season=xmas] .x-gone{--xs:linear-gradient(transpa
 html[data-theme=birthday][data-season=xmas] .bd-bunt{transition:opacity .15s} html[data-theme=birthday][data-season=xmas] .bd-bunt.x-gone{opacity:0}
 .x-fall{position:fixed; inset:0; z-index:5000; pointer-events:none; overflow:hidden}
 .x-fall i{position:absolute; border-radius:50%; background:radial-gradient(circle at 35% 30%,#fff 0 55%,#E6F1FF 80%,#CFE2F7 100%); box-shadow:0 1px 2px rgba(50,100,180,.3)}
-/* ห้องนอนป่วน: ตีหมอน / ซ่อนแอบ */
+/* ห้องนอนป่วน: ปาร์ตี้หมอน / ซ่อนแอบ */
 /* ---------- the game list: one big picture per game, the name over it, a round play button ---------- */
 .grid.gx-grid:not(#_){grid-template-columns:minmax(0,1fr); gap:16px; max-width:640px}
 @media (min-width:760px){ .grid.gx-grid:not(#_){grid-template-columns:repeat(2,minmax(0,1fr)); max-width:980px} }
@@ -2528,7 +2528,7 @@ h1{position:relative}
 .ap-card h2{margin:2px 0 0; font-family:var(--title); font-weight:700; font-size:clamp(22px,6vw,27px); line-height:1.3; color:var(--wine)}
 .ap-card h2 .nw{white-space:nowrap}
 .ap-note{margin:0 0 4px; font-size:14px; line-height:1.5; color:var(--ink-soft)}
-/* ===== ตีหมอนหัวใจ (game 3) ===== */
+/* ===== ปาร์ตี้หมอนหัวใจ (game 3) ===== */
 .g-pillow .art{background:radial-gradient(120% 95% at 72% 26%,#FFE1C7 0%,#FF9A76 42%,#C2185B 100%)}
 .ptable{position:relative; height:100%; display:grid; grid-template-rows:auto minmax(0,1fr) auto; grid-template-columns:minmax(0,1fr); gap:8px;
   padding:52px 10px calc(10px + env(safe-area-inset-bottom,0px)); max-width:560px; margin:0 auto; box-sizing:border-box;
@@ -3215,7 +3215,7 @@ html[data-theme=birthday] .b-pc i.f,html[data-theme=birthday] .b-fly i.f,html[da
 html[data-theme=birthday] .b-board{background:linear-gradient(160deg,#2C3A86,#141B4A); box-shadow:0 0 0 4px #fff,0 0 0 6px #C9DAFF,0 18px 30px -16px rgba(20,30,90,.7)}
 html[data-theme=birthday] .bo-board,html[data-theme=birthday] .b-art{background:linear-gradient(160deg,#2C3A86,#141B4A)}
 html[data-theme=birthday] .bc:not(.f){background:rgba(255,255,255,.08)}
-/* ---- birthday: ตีหมอนปาร์ตี้ (game 3) — balloons are the lives ---- */
+/* ---- birthday: ปาร์ตี้หมอนปาร์ตี้ (game 3) — balloons are the lives ---- */
 html[data-theme=birthday] .pc-hp i{--heart-svg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 29'%3E%3Cpath d='M16 29S0 19.5 0 9.2A8.6 8.6 0 0 1 16 4.6 8.6 8.6 0 0 1 32 9.2C32 19.5 16 29 16 29z'/%3E%3C/svg%3E")}   /* lives are hearts */
 /* ---- ลายเซ็น: leaderboard rows (name · bar · rank) and the reward bar under the cake ---- */
 .sign-ic,.bd-reward .sign-ic{width:26px; height:12px; flex:none; color:#6B3423; overflow:visible; margin:0; display:inline-block}
@@ -3850,7 +3850,7 @@ html[data-theme] .game.sk .sk-title{margin:0!important; font:900 clamp(52px,15vw
 @keyframes bcvPc{50%{translate:4px 5px}}
 .q1 .b-cover *,.lite .b-cover *{animation:none!important}
 @media (prefers-reduced-motion: reduce){ .b-cover *{animation:none!important} }
-/* menu cover of ตีหมอนปาร์ตี้ (birthday) */
+/* menu cover of ปาร์ตี้หมอนปาร์ตี้ (birthday) */
 .p-cover .pc-f{animation:pcF 3.4s ease-in-out infinite; transform-box:fill-box; transform-origin:center}
 @keyframes pcF{0%,100%{transform:translate(0,0) rotate(0)} 50%{transform:translate(3px,6px) rotate(14deg)}}
 .p-cover .pc-pow{animation:pcPow 1.6s ease-in-out infinite; transform-box:fill-box; transform-origin:center}
@@ -4411,7 +4411,7 @@ html:not(.lnd) .qz-stage{grid-template-columns:1fr; grid-template-rows:auto 1fr 
 #tHand.watching .uc{pointer-events:none; filter:saturate(.9)}
 .t-me.watching .t-acts,.t-me.watching .t-clock{display:none}
 
-/* ตีหมอน: watching the bots after we fall asleep — a button to skip to the result */
+/* ปาร์ตี้หมอน: watching the bots after we fall asleep — a button to skip to the result */
 .p-skip{position:absolute; z-index:6; top:calc(70px + env(safe-area-inset-top,0px)); left:50%; transform:translateX(-50%); border:0; padding:8px 18px; border-radius:99px; background:#1E2757; color:#fff; font:800 15px var(--display); box-shadow:0 6px 14px -6px rgba(0,0,0,.5); cursor:pointer}
 .p-skip[hidden]{display:none}
 
@@ -5931,6 +5931,188 @@ html body #meChip:not(#a) b, html body #meChip:not(#a) .ub-row b{line-height:1.5
 html body #meChip:not(#a) small{line-height:1.45!important}
 html body .fr-tx b, html body .wb-tx b, html body .lbc-id b, html body .pv-id b, html body #pvPop .pfp-card b{line-height:1.45!important}
 html body .pl-dw-panel:not(#a):not(#b) #plDwT, html body #tmSheet:not(#a):not(#b) #tmST{line-height:1.45!important}
+/* ---------- group card covers: the name (look A3, 18 ธ.ค.) ---------- */
+#grid .gcard.has-gxn .art>*:not(.gxn):not(.shine):not(.bd-bunt){display:none!important}
+#grid .gcard.has-gxn .art::before,#grid .gcard.has-gxn .art::after{display:none!important}
+#grid .gcard.has-gxn .art{background:none!important}
+#grid .gcard.has-gxn .gx-name{opacity:0!important}
+#grid .gxn{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#grid .gxn.c0{background:#E3192B} #grid .gxn.c1{background:#141418} #grid .gxn.c2{background:#F7F7F9}
+#grid .gxn i{position:absolute;left:-20%;top:-30%;width:160%;font:700 calc(var(--f,40px)*.55) 'Chakra Petch',Kanit,sans-serif;font-style:normal;line-height:1.5;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.2);transform:rotate(-12deg);word-spacing:.4em;white-space:normal}
+#grid .gxn.c2 i{-webkit-text-stroke-color:rgba(20,20,24,.12)}
+#grid .gxn b{position:absolute;left:7%;bottom:var(--nb,34%);font:700 var(--f,40px) 'Chakra Petch',Kanit,sans-serif;line-height:1.45;white-space:nowrap;color:#fff;transform:skewX(-10deg);text-shadow:3px 3px 0 #141418}
+#grid .gxn.c1 b{text-shadow:3px 3px 0 #E3192B}
+#grid .gxn.c2 b{color:#141418;text-shadow:3px 3px 0 #E3192B}
+
+@media (max-height:430px) and (max-width:780px){
+  #grid .gcard.gx.has-gxn:not(#_):not(#__):not(#___) .gx-play{width:32px;height:32px;right:7px;bottom:7px}
+  #grid .gcard.gx.has-gxn:not(#_):not(#__):not(#___) .gx-play svg{width:14px;height:14px}
+  #grid .gcard.gx.has-gxn:not(#_):not(#__):not(#___) .new-tag{right:7px;top:7px;font-size:10px;padding:1px 7px}
+}
+/* ปาร์ตี้หมอน card in the PvP group: the original cover stays, only the name gets the new font (18 ธ.ค., look A) */
+#grpGrid .gcard[data-id="pillow"] .gx-name{font-family:'Chakra Petch',Kanit,sans-serif!important;font-weight:700!important;line-height:1.45!important;letter-spacing:0!important}
+@media (max-height:430px) and (max-width:780px){
+  #grpGrid .gcard[data-id="pillow"] .gx-name{line-height:1.2!important;font-size:min(34px,8.2vh)!important}
+}
+/* ปาร์ตี้หมอน card: UI on the cover = look A (black slanted tags), play button = look C (white "PLAY" capsule) (18 ธ.ค.) */
+#grpGrid .gcard.gx[data-id="pillow"] .gx-kind{background:#141418!important;color:#fff!important;border-radius:0!important;transform:skewX(-12deg);box-shadow:3px 3px 0 #E3192B!important;font-family:'Chakra Petch',Kanit,sans-serif!important;font-weight:700!important;padding:4px 12px!important;backdrop-filter:none!important}
+#grpGrid .gcard.gx[data-id="pillow"] .gx-kind svg{color:#E3192B!important;fill:#E3192B}
+#grpGrid .gcard.gx[data-id="pillow"] .gx-q{font-family:'Chakra Petch',Kanit,sans-serif!important;font-weight:700!important;line-height:1.45!important;text-shadow:0 2px 0 rgba(0,0,0,.35)!important}
+#grpGrid .gcard.gx[data-id="pillow"] .gx-meta span{background:#141418!important;color:#fff!important;border:0!important;border-radius:0!important;transform:skewX(-12deg);backdrop-filter:none!important;box-shadow:none!important;font-family:'Chakra Petch',Kanit,sans-serif!important;font-weight:700!important}
+#grpGrid .gcard.gx[data-id="pillow"] .gx-meta span svg{color:#fff!important}
+#grpGrid .gcard.gx:not(#_):not(#__):not(#___)[data-id="pillow"] .gx-play{width:auto!important;height:44px!important;padding:0 18px!important;border-radius:999px!important;border:3px solid #141418!important;background:#fff!important;box-shadow:0 4px 0 #141418,0 0 0 3px #E3192B inset!important;display:flex!important;align-items:center;gap:8px}
+#grpGrid .gcard.gx:not(#_):not(#__):not(#___)[data-id="pillow"] .gx-play svg{order:2;width:16px!important;height:16px!important;color:#E3192B!important;fill:#E3192B!important}
+#grpGrid .gcard.gx:not(#_):not(#__):not(#___)[data-id="pillow"] .gx-play::before{content:"PLAY";order:1;display:block!important;position:static!important;inset:auto!important;width:auto!important;height:auto!important;background:none!important;border:0!important;opacity:1!important;animation:none!important;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:18px;line-height:1;letter-spacing:.12em;color:#141418}
+@media (max-height:430px) and (max-width:780px){
+  #grpGrid .gcard.gx:not(#_):not(#__):not(#___)[data-id="pillow"] .gx-play{height:36px!important;padding:0 12px!important}
+  #grpGrid .gcard.gx:not(#_):not(#__):not(#___)[data-id="pillow"] .gx-play::before{font-size:15px}
+}
+/* ---------- "เร็วๆ นี้" card: dashed, cannot be pressed (18 ธ.ค.) ---------- */
+#grid .gcard.gx-soon{pointer-events:none;cursor:default}
+#grid .gcard.gx-soon .new-tag,#grid .gcard.gx-soon .gx-play,#grid .gcard.gx-soon .shine{display:none!important}
+#grid .gcard.gx.gx-soon:not(#_):not(#__):not(#___){box-shadow:none!important;border:0!important;background:transparent!important;filter:none!important}
+#grid .gcard.gx-soon .art{background:transparent!important}
+#grid .gcard.gx-soon .gxn{background:transparent!important;border-radius:inherit}
+#grid .gcard.gx-soon .gxn::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+/* a: see-through, grey dashed outline, grey name */
+#grid .gcard.gx-soon.sa .gxn::after{border:3px dashed rgba(20,20,24,.4)}
+#grid .gcard.gx-soon.sa .gxn b{color:rgba(20,20,24,.42);text-shadow:none}
+#grid .gcard.gx-soon.sa .gxn i{display:none}
+/* animations for the new bits (18 ธ.ค.), same "เด้ง" feel as look A. Only when the phone allows motion. */
+@media (prefers-reduced-motion: no-preference){
+@keyframes gxnPop{0%{opacity:0; transform:skewX(-10deg) scale(.4) translateY(14px)} 60%{opacity:1} 100%{opacity:1; transform:skewX(-10deg)}}
+@keyframes gxnDrift{from{transform:rotate(-12deg) translateX(0)} to{transform:rotate(-12deg) translateX(-9%)}}
+@keyframes soonAnts{to{background-position:16px 0,-16px 100%,0 -16px,100% 16px}}
+@keyframes soonBreath{0%,100%{opacity:.42} 50%{opacity:.26}}
+@keyframes pvPopIn{0%{opacity:0; transform:skewX(-12deg) scale(.5)} 100%{opacity:1; transform:skewX(-12deg)}}
+@keyframes pvSlide{0%{opacity:0; transform:translateX(-30px)} 100%{opacity:1; transform:none}}
+@keyframes pvPlayIn{0%{opacity:0; transform:scale(.4) rotate(-8deg)} 100%{opacity:1; transform:none}}
+@keyframes pvNudge{0%,55%,100%{transform:translateX(0)} 70%{transform:translateX(5px)} 85%{transform:translateX(-1px)}}
+
+/* menu covers: the big name pops in right after its card; the faint name pattern drifts slowly behind it */
+html body.an-in #grid>.gcard .gxn b{animation:gxnPop .6s cubic-bezier(.3,1.6,.5,1) both; animation-delay:calc(var(--an,0)*70ms + 180ms)}
+html body #grid .gxn i{animation:gxnDrift 16s ease-in-out infinite alternate}
+html.lite body #grid .gxn i{animation:none}   /* slower phones: keep the pattern still */
+
+/* "เร็วๆ นี้": the dashed line slowly walks round the card, the word breathes */
+html body #grid .gcard.gx-soon.sa .gxn::after{border:0!important;
+  background:linear-gradient(90deg,rgba(20,20,24,.4) 50%,transparent 0) repeat-x 0 0/16px 3px,
+             linear-gradient(90deg,rgba(20,20,24,.4) 50%,transparent 0) repeat-x 0 100%/16px 3px,
+             linear-gradient(0deg,rgba(20,20,24,.4) 50%,transparent 0) repeat-y 0 0/3px 16px,
+             linear-gradient(0deg,rgba(20,20,24,.4) 50%,transparent 0) repeat-y 100% 0/3px 16px;
+  animation:soonAnts 1.6s linear infinite}
+html body #grid .gcard.gx-soon.sa .gxn b{animation:soonBreath 3.2s ease-in-out infinite}
+
+/* ปาร์ตี้หมอน card on the PvP page: tag, name, words, chips and PLAY pop in one after another each time the page opens */
+html body #grpGrid .gcard.gx[data-id="pillow"] .gx-kind{animation:pvPopIn .45s cubic-bezier(.3,1.7,.5,1) both .28s}
+html body #grpGrid .gcard.gx[data-id="pillow"] .gx-name{animation:pvSlide .5s cubic-bezier(.3,1.5,.5,1) both .36s}
+html body #grpGrid .gcard.gx[data-id="pillow"] .gx-q{animation:pvSlide .5s cubic-bezier(.3,1.5,.5,1) both .44s}
+html body #grpGrid .gcard.gx[data-id="pillow"] .gx-meta span{animation:pvPopIn .42s cubic-bezier(.3,1.7,.5,1) both .52s}
+html body #grpGrid .gcard.gx[data-id="pillow"] .gx-meta span:nth-child(2){animation-delay:.58s}
+html body #grpGrid .gcard.gx[data-id="pillow"] .gx-meta span:nth-child(3){animation-delay:.64s}
+html body #grpGrid .gcard.gx:not(#_):not(#__):not(#___)[data-id="pillow"] .gx-play{animation:pvPlayIn .55s cubic-bezier(.3,1.8,.5,1) both .66s; transition:transform .38s cubic-bezier(.3,1.8,.5,1)}
+/* PLAY: the arrow nudges forward now and then; pressing squashes the button and it bounces back */
+html body #grpGrid .gcard.gx:not(#_):not(#__):not(#___)[data-id="pillow"] .gx-play svg{animation:pvNudge 1.8s ease-in-out infinite 1.2s}
+html body #grpGrid .gcard.gx:not(#_):not(#__):not(#___)[data-id="pillow"]:active .gx-play{transform:scale(.86); transition-duration:.08s}
+}
+/* ---------- ปาร์ตี้หมอน ready window: small, near the top centre, look C (18 ธ.ค.) ---------- */
+#rdP{position:fixed;left:0;right:0;top:0;z-index:5000;display:flex;justify-content:center;padding:4vh 14px 0;pointer-events:none}
+#rdP[hidden]{display:none}
+#game.rd-on #pBig{visibility:hidden}
+#rdP .rd-card{pointer-events:auto;position:relative;width:min(600px,68vw);max-height:76vh;display:flex;flex-direction:column;gap:8px;padding:10px 12px 12px;
+  background:linear-gradient(100deg,#141418 0 52%,#E3192B 52%);color:#fff;border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 0 9999px rgba(10,10,14,.42);overflow:hidden}
+#rdP .rd-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#rdP .rd-tt{display:flex;align-items:center;gap:10px;min-width:0}
+#rdP .rd-tt i{font:700 10px/1.3 'Chakra Petch',sans-serif;letter-spacing:.12em;font-style:normal;white-space:nowrap;color:#E3192B;border-bottom:2px solid #E3192B}
+#rdP .rd-tt b{font:700 clamp(15px,2.9vh,21px)/1.45 'Chakra Petch',Kanit,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rdP .rd-cd{position:relative;width:46px;height:46px;flex:none}
+#rdP .rd-cd svg{width:100%;height:100%;display:block}
+#rdP .rd-cd path{fill:rgba(255,255,255,.22);transition:fill .25s}
+#rdP .rd-cd path.on{fill:#fff}
+#rdP .rd-cd span{position:absolute;inset:0;display:grid;place-items:center;font:700 17px/1 'Chakra Petch',sans-serif;color:#fff}
+#rdP .rd-mid{display:grid;grid-template-columns:auto 1fr;gap:16px;min-height:0;align-items:center}
+#rdP .rd-vid{position:relative;height:calc(min(76vh,440px) - 140px);aspect-ratio:16/9;overflow:hidden;border-radius:12px;box-shadow:0 0 0 3px #fff;background:#000}
+#rdP .rd-vid[hidden]{display:none} #rdP .rd-vid video{width:100%;height:100%;object-fit:cover;display:block}
+#rdP .rd-vid[hidden]+.rd-rules{grid-column:1/-1}
+#rdP .rd-rules{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;justify-content:center;min-width:0}
+#rdP .rd-rules li{display:flex;gap:8px;align-items:flex-start;font:500 clamp(10px,2vh,12.5px)/1.5 Kanit,sans-serif;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:5px}
+#rdP .rd-rules em{flex:none;width:26px;text-align:center;font:700 12px/1.5 'Chakra Petch',sans-serif;font-style:normal;background:#141418;color:#fff;transform:skewX(-12deg)}
+#rdP .rd-rules b{color:#fff}
+#rdP .rd-bot{display:flex;align-items:center;gap:12px;padding:2px 4px 0 0}
+#rdP .rd-pl{flex:1;display:flex;gap:6px;list-style:none;margin:0;padding:0;min-width:0}
+#rdP .rd-pl li{display:flex;align-items:center;gap:6px;padding:4px 8px 4px 4px;min-width:0;background:rgba(255,255,255,.1);border-radius:12px;transition:background .2s}
+#rdP .rd-pl li.ok{background:#fff;color:#141418}
+#rdP .rd-pl .av{position:relative;width:22px;height:22px;flex:none;display:grid;place-items:center;font:700 11px/1 Kanit,sans-serif;color:#fff;border-radius:8px}
+#rdP .rd-pl li .av::after{content:"";position:absolute;right:-5px;bottom:-4px;width:12px;height:12px;border-radius:50%;background:#8A8A96 radial-gradient(circle,#fff 0 2px,transparent 2.5px) 0 0/5px 12px repeat-x;box-shadow:0 0 0 2px #141418}
+#rdP .rd-pl li.ok .av::after{background:#2BB673 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 7.2l2.3 2.3 4.7-5' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%;box-shadow:0 0 0 2px #fff}
+#rdP .rd-pl b{font:700 11px/1.45 Kanit,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* the ready button: a little in from the corner */
+#rdP .rd-go{flex:none;margin:0 6px 2px 0;font:700 16px/1 'Chakra Petch',Kanit,sans-serif;padding:10px 22px;border:0;cursor:pointer;background:#141418;color:#fff;border-radius:12px;box-shadow:0 0 0 3px #fff,0 4px 0 3px rgba(0,0,0,.35);transition:transform .3s cubic-bezier(.3,1.8,.5,1),background .2s}
+#rdP .rd-go:active{transform:scale(.9);transition-duration:.08s}
+#rdP .rd-go.done{background:#fff;color:#141418;box-shadow:0 0 0 3px #141418;cursor:default}
+@media (max-width:700px){ #rdP .rd-card{width:min(600px,80vw)} #rdP .rd-pl b{display:none} #rdP .rd-pl li{padding:4px} #rdP .rd-rules li{font-size:10px} #rdP .rd-vid{height:calc(min(76vh,440px) - 150px)} }
+@media (prefers-reduced-motion: no-preference){
+  @keyframes rdIn{0%{opacity:0;transform:translateY(-24px) scale(.86)} 100%{opacity:1;transform:none}}
+  @keyframes rdOut{to{opacity:0;transform:translateY(-16px) scale(.9)}}
+  @keyframes rdOk{0%{transform:scale(.6)} 60%{transform:scale(1.15)} 100%{transform:none}}
+  #rdP:not([hidden]) .rd-card{animation:rdIn .45s cubic-bezier(.3,1.5,.5,1) both}
+  #rdP.out .rd-card{animation:rdOut .24s ease-in both}
+  #rdP .rd-pl li.ok .av::after{animation:rdOk .4s cubic-bezier(.3,1.8,.5,1) both}
+  @keyframes rdBump{0%{transform:scale(1)} 35%{transform:scale(1.55)} 100%{transform:scale(1)}}
+  #rdP .rd-cd span.bump{animation:rdBump .45s cubic-bezier(.3,1.8,.5,1)}
+}
+/* the "อัด" tip would sit on top of the window: keep it away while the window is up */
+body:has(#rdP:not([hidden])) #hlTip{display:none!important}
+/* ---------- emotes in the ready window (19 ธ.ค.) ---------- */
+/* ready / waiting badge on each player's picture: a thumbs-up (red = ready, grey = not yet) */
+#rdP .rd-pl li .av::after{width:14px!important;height:14px!important;right:-6px!important;bottom:-5px!important;border-radius:50%;
+  background:#6A6A74 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.5 10.5v8.5H5v-8.5zM9.3 19h7.4a1.8 1.8 0 0 0 1.8-1.4l1.1-5.2a1.8 1.8 0 0 0-1.8-2.2h-4l.7-3.1a1.6 1.6 0 0 0-1.6-2L9.3 10.5z' fill='%23fff' opacity='.7'/%3E%3C/svg%3E") center/80% no-repeat!important;box-shadow:0 0 0 2px #141418!important}
+#rdP .rd-pl li.ok .av::after{background:#E3192B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.5 10.5v8.5H5v-8.5zM9.3 19h7.4a1.8 1.8 0 0 0 1.8-1.4l1.1-5.2a1.8 1.8 0 0 0-1.8-2.2h-4l.7-3.1a1.6 1.6 0 0 0-1.6-2L9.3 10.5z' fill='%23fff'/%3E%3C/svg%3E") center/80% no-repeat!important;box-shadow:0 0 0 2px #fff!important}
+/* the emote bar: a white capsule */
+#rdP .rd-rx{flex:none;display:flex;gap:1px;padding:2px 5px;background:#fff;border-radius:999px;box-shadow:0 0 0 2.5px #141418,0 3px 0 2.5px rgba(0,0,0,.3)}
+#rdP .rx-b{width:30px;height:30px;border:0;padding:1px;background:transparent;cursor:pointer;border-radius:50%;transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
+#rdP .rx-b:active{transform:scale(.82);transition-duration:.08s}
+#rdP .rx-b:focus-visible{outline:2px solid #E3192B;outline-offset:1px}
+#rdP .rx-ic{display:block;width:100%;height:100%} #rdP .rx-ic svg{width:100%;height:100%;display:block;overflow:visible} #rdP .rx-ic svg *{transform-box:fill-box}
+/* the bubble over a player's chip */
+#rdP .rd-pl li{position:relative;overflow:visible}
+#rdP .rx-bub{position:absolute;left:-4px;bottom:calc(100% + 6px);width:40px;height:40px;padding:4px;box-sizing:border-box;background:#fff;border-radius:50% 50% 50% 5px;box-shadow:0 0 0 2px #141418,0 5px 12px rgba(0,0,0,.35);z-index:3;pointer-events:none}
+#rdP .rx-bub .rx-ic{width:100%;height:100%}
+@media (max-width:700px){ #rdP .rx-b{width:26px;height:26px} #rdP .rx-bub{width:34px;height:34px} }
+@media (prefers-reduced-motion: no-preference){
+  #rdP .rx-bub{animation:rxBub 2.4s cubic-bezier(.3,1.6,.5,1) both;transform-origin:10% 100%}
+  @keyframes rxBub{0%{opacity:0;transform:scale(.2) translateY(12px)} 13%{opacity:1;transform:scale(1.12)} 20%{transform:scale(1)} 84%{opacity:1;transform:none} 100%{opacity:0;transform:translateY(-20px) scale(.9)}}
+  /* หัวเราะ (L1): bouncing ha-ha */
+  #rdP .rx-on.rx-lol .p-head{animation:rxLolH 1s ease-in-out both;transform-origin:50% 85%}
+  #rdP .rx-on.rx-lol .p-eyes{animation:rxLolE 1s ease-in-out both;transform-origin:50% 50%}
+  #rdP .rx-on.rx-lol .p-mouth{animation:rxLolM 1s ease-in-out both;transform-origin:50% 0%}
+  @keyframes rxLolH{0%,100%{transform:none} 10%{transform:translateY(-3px) rotate(-8deg)} 20%{transform:rotate(-4deg)} 30%{transform:translateY(-3px) rotate(7deg)} 40%{transform:rotate(3deg)} 50%{transform:translateY(-3px) rotate(-7deg)} 60%{transform:rotate(-3deg)} 72%{transform:translateY(-2px) rotate(5deg)} 86%{transform:rotate(-1deg)}}
+  @keyframes rxLolE{0%,100%{transform:none} 10%,30%,50%,72%{transform:scaleY(.55)}}
+  @keyframes rxLolM{0%,100%{transform:none} 10%,30%,50%,72%{transform:scale(1.15,1.45)} 20%,40%,60%{transform:scale(1,.85)}}
+  /* แบร่ (B1, new tongue): head tips, wink squeezes, tongue waggles side to side */
+  #rdP .rx-on.rx-blep .p-head{animation:rxBlH 1.1s cubic-bezier(.3,1.4,.5,1) both;transform-origin:50% 90%}
+  #rdP .rx-on.rx-blep .p-wink{animation:rxBlW 1.1s ease-in-out both;transform-origin:50% 50%}
+  #rdP .rx-on.rx-blep .p-tongue{animation:rxBlT 1.1s ease-in-out both;transform-origin:50% 0%}
+  @keyframes rxBlH{0%,100%{transform:none} 15%{transform:rotate(-12deg) translateX(-1px)} 81%{transform:rotate(-9deg)}}
+  @keyframes rxBlW{0%,100%{transform:none} 15%,81%{transform:scaleX(1.3) translateY(.5px)}}
+  @keyframes rxBlT{0%{transform:scaleY(.3)} 13%{transform:scaleY(1.08)} 22%{transform:rotate(22deg)} 33%{transform:rotate(-22deg)} 44%{transform:rotate(20deg)} 55%{transform:rotate(-18deg)} 66%{transform:rotate(14deg)} 77%{transform:rotate(-9deg)} 88%{transform:rotate(4deg)} 100%{transform:none}}
+  /* ว้าว (W2): eyes pop out and wobble */
+  #rdP .rx-on.rx-wow .p-head{animation:rxWoH 1.1s cubic-bezier(.3,1.5,.5,1) both;transform-origin:50% 92%}
+  #rdP .rx-on.rx-wow .p-eyes circle{animation:rxWoE 1.1s cubic-bezier(.2,2.2,.4,1) both;transform-origin:center}
+  #rdP .rx-on.rx-wow .p-brows{animation:rxWoB 1.1s cubic-bezier(.3,1.8,.5,1) both}
+  #rdP .rx-on.rx-wow .p-mouth{animation:rxWoM 1.1s ease-in-out both;transform-origin:50% 30%}
+  @keyframes rxWoH{0%,100%{transform:none} 15%{transform:rotate(-9deg) translateY(-1px)} 82%{transform:rotate(-6deg)}}
+  @keyframes rxWoE{0%,100%{transform:none} 15%{transform:scale(2.6)} 26%{transform:scale(1.7)} 37%{transform:scale(2.2)} 48%{transform:scale(1.9)} 58%,82%{transform:scale(2)}}
+  @keyframes rxWoB{0%,100%{transform:none} 15%,82%{transform:translateY(-4.5px)}}
+  @keyframes rxWoM{0%,100%{transform:none} 18%,82%{transform:scale(1.2,1.8)}}
+  /* ง่วง (Z1): gentle sway, z's rise one after another */
+  #rdP .rx-on.rx-zz .p-head{animation:rxZzH 2.2s ease-in-out both;transform-origin:50% 90%}
+  #rdP .rx-on.rx-zz .p-mouth{animation:rxZzM 2.2s ease-in-out both;transform-origin:50% 50%}
+  #rdP .rx-on.rx-zz .p-z3{animation:rxZzZ 1.5s ease-out both} #rdP .rx-on.rx-zz .p-z1{animation:rxZzZ 1.5s ease-out .3s both} #rdP .rx-on.rx-zz .p-z2{animation:rxZzZ 1.5s ease-out .6s both}
+  @keyframes rxZzH{0%,100%{transform:none} 25%{transform:rotate(-3deg)} 55%{transform:rotate(5deg) translateY(1px)} 80%{transform:rotate(-2deg)}}
+  @keyframes rxZzM{0%,100%{transform:none} 40%,60%{transform:scale(1.2,1.5)}}
+  @keyframes rxZzZ{0%{opacity:0;transform:translate(-6px,8px) scale(.3) rotate(-10deg)} 20%{opacity:1} 60%{transform:translate(0,-2px) scale(1) rotate(6deg)} 100%{opacity:1;transform:none}}
+}
 
 @media (prefers-reduced-motion: reduce){ #tm.pn .tm-sheet .tm-panel,#tm.pn .tm-sheet .tm-scrim,#tm.pn .tm-sheet *{animation:none!important} }
 @media (prefers-reduced-motion: reduce){ #tm.pn .pn-bg b{animation:none} #tm.pn .pn-card{transition:none} }
@@ -6235,7 +6417,7 @@ window.__xSnow=function(host,fixed){ var cv=document.createElement("canvas"); cv
   <div class="ptable" id="ptable" hidden>
     <span class="p-time" id="pTime" aria-live="off"></span>
     <div class="p-hud" id="pHud"></div>
-    <div class="p-stagewrap" id="pWrap"><canvas id="pCanvas" aria-label="ห้องตีหมอน"></canvas><div class="p-big" id="pBig" aria-live="polite"></div></div>
+    <div class="p-stagewrap" id="pWrap"><canvas id="pCanvas" aria-label="ห้องปาร์ตี้หมอน"></canvas><div class="p-big" id="pBig" aria-live="polite"></div></div>
     <div class="p-pads" id="pPads"></div>
   </div>
   <div class="ctable" id="ctable" hidden>
@@ -6329,7 +6511,7 @@ window.__xSnow=function(host,fixed){ var cv=document.createElement("canvas"); cv
 
 <script>
 (function(){
-  /* ---------- the stickmen's look (ตีหมอน, ดวลคาวบอย): picked by the style bot out of 100,000 (see SM_PICK) ----------
+  /* ---------- the stickmen's look (ปาร์ตี้หมอน, ดวลคาวบอย): picked by the style bot out of 100,000 (see SM_PICK) ----------
      lw/tw = limb/body line width · hr = head radius · eye = dot|pupil|glint|oval, er = eye size, pr = pupil size ·
      hl = shine on the head · bl = cheek blush · rim = dark outline width, rk = how dark · lk = legs and back arm a shade darker · sh = shadow under the feet */
   const SM={lw:5.44,tw:6.61,hr:11.3,eye:"glint",er:3.29,pr:1.97,hl:0.2,bl:0.01,rim:0.82,rk:0.43,lk:0.09,sh:0.2};   // SM_PICK: #2 of 100,000 (10,363 passed the rules) · was {lw:5,tw:5,hr:10,eye:"dot",er:2.6,pr:0,hl:0,bl:0,rim:0,rk:.45,lk:0,sh:0}
@@ -6358,7 +6540,7 @@ window.__xSnow=function(host,fixed){ var cv=document.createElement("canvas"); cv
   const SEASON_TH={bday:"ปาร์ตี้วันเกิด",blue:"ปาร์ตี้มินิเกม",xmas:"ปาร์ตี้คริสต์มาส",newyear:"ปาร์ตี้ปีใหม่",pinkblue:"ปาร์ตี้มินิเกม",valentine:"ปาร์ตี้วาเลนไทน์"};
   const SEASON_EN={bday:"Birthday Party",blue:"Mini Game Party",xmas:"Christmas Party",newyear:"New Year Party",pinkblue:"Mini Game Party",valentine:"Valentine Party"};
   const SEASON_HI={bday:"สุขสันต์วันเกิด!",blue:"Party-game!",xmas:"เมอร์รีคริสต์มาส!",newyear:"สวัสดีปีใหม่!",pinkblue:"Party-game!",valentine:"สุขสันต์วันวาเลนไทน์!"};
-  const G1N="ไพ่", G2N="บล็อก", G3N="ตีหมอน";   // plain names, the same in every season
+  const G1N="ไพ่", G2N="บล็อก", G3N="ปาร์ตี้หมอน";   // plain names, the same in every season
   const SITE_TH=BDAY?SEASON_TH[SEASON]:"ปาร์ตี้วาเลนไทน์", SITE_EN=BDAY?SEASON_EN[SEASON]:"Valentine Party";
   const CD_XMAS={m:11,d:25,title:"คริสต์มาส",today:"เมอร์รีคริสต์มาส!",note:"อีกไม่นานซานต้าจะมา มาเล่นเกมรอกันเถอะ!",todayNote:"วันนี้วันคริสต์มาส! มาเล่นเกมฉลองกัน"},
         CD_NY={m:0,d:1,title:"ปีใหม่",today:"สวัสดีปีใหม่!",note:"นับถอยหลังสู่ปีใหม่ มาเล่นเกมรอกัน!",todayNote:"สวัสดีปีใหม่! ขอให้ปีนี้สนุกทุกวัน"},
@@ -6772,11 +6954,11 @@ ${Array.from({length:22},(_,i)=>{ const x=(i*53)%320+((i*17)%11), y=(i*37)%120, 
     {id:"tower", kind:"บล็อก", best:"multi", name:"ตึกโยกเยก", bare:true, grp:"blocks", quote:"ต่อตึกให้ถึงเส้นชัยก่อน อย่าให้ล้ม!", desc:"บล็อกสี่ช่องตกลงมา ขยับ หมุน วางต่อเป็นตึกให้สูงถึงเส้นชัยก่อนอีกฝั่ง บล็อกวางแล้วโยกเยกได้จริง ตึกล้มทีเสียหัวใจ 1 ดวง (ร่วงพร้อมกันหลายก้อนก็เสียดวงเดียว) หัวใจหมดแพ้", tags:["บล็อก","มีบอต"], players:"1–2 คน", time:"~2 นาที", color:"var(--p2)", ready:true},
     {id:"pillow", kind:"PvP", best:"multi", name:G3N, card:"PvP", bare:true, grp:"pvp", quote:"ฟาดหมอนให้หลับ รอดคนสุดท้ายชนะ!", desc:"สติกแมนถือหมอน เดิน กระโดด ฟาดหมอนใส่กัน โดนแล้วหัวใจหาย หัวใจหมดหลับไป รอดคนสุดท้ายชนะ!", tags:["ต่อสู้","ข้ามเครื่อง","มีบอต"], players:"1–4 คน", time:"~1 นาที", color:"var(--p3)", ready:true},
     {id:"duel", kind:"PvP", best:"multi", name:"ดวลคาวบอย", bare:true, grp:"pvp", quote:"รอสัญญาณ แล้วแตะให้ไวที่สุด!", desc:"คาวบอยสองคนยืนประจันหน้ากัน พอขึ้นคำว่า ยิง! ใครแตะก่อนชนะรอบนั้น แตะก่อนสัญญาณเสียรอบ ชนะครบ 2 3 หรือ 5 รอบก่อนชนะเกม", tags:["ต่อสู้","มีบอต"], players:"1–2 คน", time:"~1 นาที", color:"var(--p3)", ready:true},
-    {id:"milk", kind:"PvP", best:"multi", name:"ถุงนมลุ้นแตก", bare:true, grp:"pvp", isNew:true, quote:"เป่ายิ้งฉุบ ชนะได้ถือถุง จะบีบใส่ใคร?", desc:"เป่ายิ้งฉุบ ใครชนะได้ถือถุงนม แล้วเลือกบีบใส่ตัวเองหรือคู่แข่ง ถุงบีบได้ 6 ครั้ง แตกจริงครั้งเดียว บีบตัวเองแล้วรอดได้บีบต่อ โดนนมแตกใส่เสียหัวใจ 1 ดวง", tags:["ลุ้น","มีบอต"], players:"1–2 คน", time:"~3 นาที", color:"var(--p2)", ready:true},
+    {id:"milk", kind:"PvP", best:"multi", name:"ถุงนมลุ้นแตก", bare:true, grp:"pvp", added:"2026-11-12", quote:"เป่ายิ้งฉุบ ชนะได้ถือถุง จะบีบใส่ใคร?", desc:"เป่ายิ้งฉุบ ใครชนะได้ถือถุงนม แล้วเลือกบีบใส่ตัวเองหรือคู่แข่ง ถุงบีบได้ 6 ครั้ง แตกจริงครั้งเดียว บีบตัวเองแล้วรอดได้บีบต่อ โดนนมแตกใส่เสียหัวใจ 1 ดวง", tags:["ลุ้น","มีบอต"], players:"1–2 คน", time:"~3 นาที", color:"var(--p2)", ready:true},
     {id:"kuan", kind:"คำ", best:"multi", name:"คำถามกวนๆ", card:"คำ", bare:true, grp:"word", nobot:true, quote:"ถามกวนๆ ตอบฮาๆ ไม่มีแพ้ชนะ", desc:"อ่านคำถามกวนๆ แล้วเลือกคำตอบ 3 แบบ ถ้า… · เลือกอันไหน · เชาวน์กวนๆ ตอบแล้วเกมแซวกลับ หรือเล่น ทายใจเพื่อน 2 คนเครื่องเดียว: คนหนึ่งตอบ อีกคนทายว่าเพื่อนตอบอะไร", tags:["คำ","เล่นคนเดียว","2 คน"], players:"1–2 คน", time:"20 ข้อ", color:"var(--p4)", ready:true},
-    {id:"draw", kind:"วาดภาพ", best:"multi", name:"วาดหาสปาย", card:"ศิลปะ", bare:true, grp:"art", quote:"วาดคนละเส้น ใครไม่รู้คำ?", desc:"ทุกคนรู้คำลับ ยกเว้นสปาย 1 คน ผลัดกันวาดคนละเส้นให้เป็นรูปเดียวกัน แล้วโหวตจับสปาย! สปายต้องวาดให้เนียน", tags:["วาดรูป","ข้ามเครื่อง","มีบอต"], players:"1–6 คน", time:"~3 นาที", color:"var(--p4)", ready:true, isNew:true},   // วาดหาสปาย: out of the menu for now (its group became เกมใหม่)
-    {id:"xo", kind:"ฝึกสมอง", best:"multi", name:"XO", card:"ฝึกสมอง", bare:true, grp:"brain", quote:"เรียง 3 ช่องก่อน ชนะ!", desc:"ผลัดกันลง X กับ O ใครเรียง 3 ช่องติดกันก่อนชนะตานั้น แบบหายได้: มีได้คนละ 3 อัน อันเก่าสุดหายไป ไม่เสมอง่ายๆ หรือเล่นแบบเดิมก็ได้ ชนะครบ 3 ตาก่อนชนะเกม เล่นกับบอต 3 ระดับ หรือ 2 คนเครื่องเดียว", tags:["ฝึกสมอง","มีบอต"], players:"1–2 คน", time:"~2 นาที", color:"var(--p2)", ready:true, isNew:true},
-    {id:"quiz", kind:"ฝึกสมอง", best:"solo", name:"ตอบคำถาม", bare:true, grp:"brain", quote:"แข่งตอบกับบอต ใครถูกเร็วกว่าชนะ!", desc:"เกมละ 10 ข้อ แข่งตอบกับบอต 3 ตัว ตอบถูกได้คะแนน ยิ่งเร็วยิ่งได้มาก หรือเลือกฝึกเองแบบไม่จับเวลา เลือกวิชาได้ คณิต ภาษาไทย วิทยาศาสตร์ ภาษาอังกฤษ ระดับ ป.1–3 และ ป.4–6", tags:["ฝึกสมอง","มีบอต"], players:"1 คน", time:"10 ข้อ", color:"var(--p2)", ready:true, isNew:true},
+    {id:"draw", kind:"วาดภาพ", best:"multi", name:"วาดหาสปาย", card:"ศิลปะ", bare:true, grp:"art", quote:"วาดคนละเส้น ใครไม่รู้คำ?", desc:"ทุกคนรู้คำลับ ยกเว้นสปาย 1 คน ผลัดกันวาดคนละเส้นให้เป็นรูปเดียวกัน แล้วโหวตจับสปาย! สปายต้องวาดให้เนียน", tags:["วาดรูป","ข้ามเครื่อง","มีบอต"], players:"1–6 คน", time:"~3 นาที", color:"var(--p4)", ready:true, added:"2026-11-10"},   // วาดหาสปาย: out of the menu for now (its group became เกมใหม่)
+    {id:"xo", kind:"ฝึกสมอง", best:"multi", name:"XO", card:"ฝึกสมอง", bare:true, grp:"brain", quote:"เรียง 3 ช่องก่อน ชนะ!", desc:"ผลัดกันลง X กับ O ใครเรียง 3 ช่องติดกันก่อนชนะตานั้น แบบหายได้: มีได้คนละ 3 อัน อันเก่าสุดหายไป ไม่เสมอง่ายๆ หรือเล่นแบบเดิมก็ได้ ชนะครบ 3 ตาก่อนชนะเกม เล่นกับบอต 3 ระดับ หรือ 2 คนเครื่องเดียว", tags:["ฝึกสมอง","มีบอต"], players:"1–2 คน", time:"~2 นาที", color:"var(--p2)", ready:true, added:"2026-11-10"},
+    {id:"quiz", kind:"ฝึกสมอง", best:"solo", name:"ตอบคำถาม", bare:true, grp:"brain", quote:"แข่งตอบกับบอต ใครถูกเร็วกว่าชนะ!", desc:"เกมละ 10 ข้อ แข่งตอบกับบอต 3 ตัว ตอบถูกได้คะแนน ยิ่งเร็วยิ่งได้มาก หรือเลือกฝึกเองแบบไม่จับเวลา เลือกวิชาได้ คณิต ภาษาไทย วิทยาศาสตร์ ภาษาอังกฤษ ระดับ ป.1–3 และ ป.4–6", tags:["ฝึกสมอง","มีบอต"], players:"1 คน", time:"10 ข้อ", color:"var(--p2)", ready:true, added:"2026-11-10"},
     {id:"choco", kind:"ผจญภัย", best:"multi", name:"ช็อกโกแลตร้อน", quote:"วิ่ง ซ่อน ส่งต่อ อย่าถือนาน!", desc:"ช็อกโกแลตร้อนอยู่ในมือใคร ต้องวิ่งไปแตะส่งให้เพื่อน คนอื่นวิ่งหนีหรือแอบซ่อน · ตอนนี้เลือกห้องแล้วเข้าไปเดินลองซ่อนได้ก่อน", tags:["วิ่ง","ซ่อน"], players:"1–4 คน", time:"~2 นาที", color:"var(--p4)", ready:true, wip:true, later:true}   // later: kept for phase 2, not shown in the menu yet
   ];
 
@@ -6794,6 +6976,8 @@ ${Array.from({length:22},(_,i)=>{ const x=(i*53)%320+((i*17)%11), y=(i*37)%120, 
     "วาดภาพ":`<svg viewBox="0 0 24 24"><path d="M4 20l1.2-4.6L15.6 5a2.3 2.3 0 0 1 3.3 0l.1.1a2.3 2.3 0 0 1 0 3.3L8.6 18.8z" fill="currentColor"/><path d="M14 6.6l3.4 3.4" stroke="#fff" stroke-width="1.6"/></svg>`,
     "ผจญภัย":`<svg viewBox="0 0 24 24"><path d="M4 20 10 6l4 7 2-3 4 10z" fill="currentColor"/></svg>`};
   const metaMore=g=>`<span class="m-best ${g.best}" title="เล่นแบบไหนสนุกที่สุด">${g.best==="solo"?MI2.solo:MI.who}แนะนำเล่น${g.best==="solo"?"คนเดียว":"หลายคน"}</span><span class="m-kind">${MI2[g.kind]||""}${g.kind}</span>`;
+  // "ใหม่!" lasts 1 week from the day a game was added (Thai time), then goes away by itself
+  const NEW_DAYS=7; GAMES.forEach(g=>{ const t=g.added?Date.parse(g.added+"T00:00:00+07:00"):NaN; g.isNew=t>0&&Date.now()-t>=0&&Date.now()-t<NEW_DAYS*864e5; });
   const MENU=GAMES.filter(g=>!g.later);                // games saved for a later phase stay out of the menu
   const BD_MENU=document.documentElement.dataset.theme==="birthday";
   // birthday: a string of little flags across the top of each game picture
@@ -6902,7 +7086,7 @@ ${Array.from({length:22},(_,i)=>{ const x=(i*53)%320+((i*17)%11), y=(i*37)%120, 
 <text x="160" y="28" text-anchor="middle" font-size="26" font-weight="800" fill="#FFE58F" font-family="sans-serif">?</text></svg>`;
   ART.duel=`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="duSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B2C8F"/><stop offset=".5" stop-color="#B44A86"/><stop offset=".85" stop-color="#F7795A"/><stop offset="1" stop-color="#FFC46B"/></linearGradient><radialGradient id="duSun"><stop offset="0" stop-color="#FFE9A8"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient></defs><rect width="320" height="180" fill="url(#duSky)"/><circle cx="160" cy="118" r="80" fill="url(#duSun)"/><circle cx="160" cy="120" r="26" fill="#FFE08A"/><path d="M0 138 L18 104 L70 104 L84 138Z M236 138 L252 112 L306 112 L320 138Z" fill="#8A3E5C"/><rect y="136" width="320" height="44" fill="#E2A15E"/><rect y="136" width="320" height="2" fill="#FFE9C4" opacity=".6"/><g fill="#3E8E5A"><rect x="26" y="98" width="9" height="40" rx="4.5"/><rect x="17" y="110" width="7" height="16" rx="3.5"/><rect x="17" y="120" width="14" height="6" rx="3"/><rect x="288" y="104" width="9" height="34" rx="4.5"/><rect x="298" y="112" width="7" height="14" rx="3.5"/><rect x="292" y="120" width="13" height="6" rx="3"/></g><g stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="6"><g stroke="#E8305E"><path d="M98 138l-4-14 8-12 7 12 3 14M102 112v-24M102 92l18 -2"/></g><g stroke="#3B7BF0"><path d="M222 138l4-14-8-12-7 12-3 14M218 112v-24M218 92l-10 9 -2 9"/></g></g><circle cx="103" cy="76" r="11" fill="#E8305E"/><circle cx="217" cy="76" r="11" fill="#3B7BF0"/><g fill="#B57640"><ellipse cx="103" cy="67" rx="19" ry="4.5" fill="#9A6234"/><rect x="93" y="52" width="20" height="15" rx="6"/><ellipse cx="217" cy="67" rx="19" ry="4.5" fill="#9A6234"/><rect x="207" y="52" width="20" height="15" rx="6"/></g><rect x="119" y="86" width="15" height="5" rx="2" fill="#2A2238"/><path d="M140 88l7-5-2 8 8 1-8 4 3 7-7-5-6 6 1-8-8-1 8-3-2-8z" fill="#FFE58A"/><g transform="translate(160 40) rotate(-6)"><rect x="-50" y="-17" width="100" height="34" rx="10" fill="#fff"/><text x="0" y="8" text-anchor="middle" font-family="Mitr,sans-serif" font-weight="800" font-size="24" fill="#B44A86">ยิง!</text></g></svg>`;
   ART.xo=`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="xocB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4FC3F7"/><stop offset=".55" stop-color="#5B6CF0"/><stop offset="1" stop-color="#7C4DEB"/></linearGradient><filter id="xocD" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#1E1260" flood-opacity=".4"/></filter></defs><rect width="320" height="180" fill="url(#xocB)"/><g fill="#fff" opacity=".13" font-family="Mitr,sans-serif" font-weight="800"><text x="16" y="62" font-size="52">X</text><text x="268" y="160" font-size="56">O</text><text x="258" y="58" font-size="34">X</text><text x="30" y="168" font-size="36">O</text></g><g filter="url(#xocD)" transform="translate(72 0)"><rect x="98" y="18" width="144" height="144" rx="20" fill="#1E2757"/><g fill="#F4F7FF"><rect x="106" y="26" width="40" height="40" rx="9"/><rect x="150" y="26" width="40" height="40" rx="9"/><rect x="194" y="26" width="40" height="40" rx="9"/><rect x="106" y="70" width="40" height="40" rx="9"/><rect x="150" y="70" width="40" height="40" rx="9"/><rect x="194" y="70" width="40" height="40" rx="9"/><rect x="106" y="114" width="40" height="40" rx="9"/><rect x="150" y="114" width="40" height="40" rx="9"/><rect x="194" y="114" width="40" height="40" rx="9"/></g><g fill="none" stroke-width="7" stroke-linecap="round"><g stroke="#E8305E"><path d="M115 35l22 22M137 35l-22 22"/><path d="M159 79l22 22M181 79l-22 22"/><path d="M203 123l22 22M225 123l-22 22"/></g><g stroke="#3D8BFF"><circle cx="214" cy="46" r="11"/><circle cx="126" cy="134" r="11"/><circle cx="214" cy="90" r="11"/></g></g><path d="M112 32L228 148" stroke="#FFC22E" stroke-width="7" stroke-linecap="round" opacity=".9"/></g></svg>`; ART.quiz=`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="qzcB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3CCB7F"/><stop offset=".55" stop-color="#2FA8C9"/><stop offset="1" stop-color="#3D6BE8"/></linearGradient><filter id="qzcD" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#0E2A50" flood-opacity=".4"/></filter></defs><rect width="320" height="180" fill="url(#qzcB)"/><g fill="#fff" opacity=".16" font-family="Mitr,sans-serif" font-weight="800"><text x="12" y="56" font-size="34">1+2</text><text x="272" y="62" font-size="44">ก</text><text x="18" y="166" font-size="42">A</text><text x="270" y="168" font-size="40">?</text></g><g filter="url(#qzcD)" transform="translate(146 26) scale(.7)"><rect x="86" y="20" width="148" height="142" rx="20" fill="#fff"/><rect x="128" y="11" width="64" height="20" rx="10" fill="#3D8BFF"/><text x="160" y="26" text-anchor="middle" font-family="Mitr,sans-serif" font-weight="800" font-size="12" fill="#fff">คณิต</text><text x="160" y="72" text-anchor="middle" font-family="Mitr,sans-serif" font-weight="800" font-size="30" fill="#1E2757">7 × 8 = ?</text><rect x="98" y="88" width="60" height="28" rx="9" fill="#E8305E"/><rect x="162" y="88" width="60" height="28" rx="9" fill="#15803D"/><rect x="98" y="122" width="60" height="28" rx="9" fill="#F2851B"/><rect x="162" y="122" width="60" height="28" rx="9" fill="#2F63E0"/><g font-family="Mitr,sans-serif" font-weight="800" font-size="16" fill="#fff" text-anchor="middle"><text x="128" y="108">54</text><text x="192" y="108">56</text><text x="128" y="142">63</text><text x="192" y="142">48</text></g><circle cx="222" cy="92" r="11" fill="#FFC22E" stroke="#fff" stroke-width="3"/><path d="M216.5 92l4 4 7-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`; MI2["ฝึกสมอง"]=`<svg viewBox="0 0 24 24"><path d="M12 2.6a6.6 6.6 0 0 0-3.9 11.9c.6.5 1 1.2 1 2V17h5.8v-.5c0-.8.4-1.5 1-2A6.6 6.6 0 0 0 12 2.6z" fill="currentColor"/><rect x="9.2" y="18.4" width="5.6" height="2.2" rx="1.1" fill="currentColor"/></svg>`;
-  const GRP_ART={draw:()=>D_POSTER, cards:()=>ART_CARDS_IN, blocks:()=>ART_BLOCKS_IN, pillow:()=>ART_PILLOW_VS, duel:()=>ART_DUEL_VS, tower:()=>ART_TOWER, partycard:()=>ART_PARTYCARD};   // ตีหมอน: pillow VS pillow
+  const GRP_ART={draw:()=>D_POSTER, cards:()=>ART_CARDS_IN, blocks:()=>ART_BLOCKS_IN, pillow:()=>ART_PILLOW_VS, duel:()=>ART_DUEL_VS, tower:()=>ART_TOWER, partycard:()=>ART_PARTYCARD};   // ปาร์ตี้หมอน: pillow VS pillow
   const gxCard=(g,i,inG)=>{ const bare=g.bare&&!inG, nm=inG?g.name:(g.card||g.name), gid=!inG&&g.grp?`grp-${g.grp}`:`game-${g.id}`;
     const art=g.id==="pillow"&&SEASON==="bday"&&inG&&eventOn()?`<canvas class="p-cov" aria-hidden="true"></canvas>`:inG&&GRP_ART[g.id]?GRP_ART[g.id]():ART[g.id];
     return `
@@ -6915,10 +7099,10 @@ ${Array.from({length:22},(_,i)=>{ const x=(i*53)%320+((i*17)%11), y=(i*37)%120, 
     </button>`; };
   // the เกมใหม่ group: no games in it yet, its page says a new game is coming
   ART.newgrp=NEWG_ART[NEWG_V]||NEWG_ART[1];
-  grid.innerHTML=gxCard({id:"newgrp",name:"เกมใหม่",card:"เกมใหม่",bare:true,grp:"new",color:"var(--p4)",soon:true},0,false)+MENU.filter((g,i,a)=>!g.grp||a.findIndex(o=>o.grp===g.grp)===i).map((g,i)=>gxCard(g,i+1,false)).join("");
+  grid.innerHTML=gxCard({id:"newgrp",name:"เร็วๆ นี้",card:"เร็วๆ นี้",bare:true,grp:"new",color:"var(--p4)",soon:true},0,false)+MENU.filter((g,i,a)=>!g.grp||a.findIndex(o=>o.grp===g.grp)===i).map((g,i)=>gxCard(g.grp?{...g,isNew:MENU.some(o=>o.grp===g.grp&&o.isNew)}:g,i+1,false)).join("");
   $("gameCount").textContent=`${MENU.length} เกม`;
   const pCovHook=root=>{ if(SEASON!=="bday") return; const cv=root&&root.querySelector(".g-pillow canvas.p-cov"); if(cv){ setTimeout(()=>{ try{ pCoverSoon(); if("ResizeObserver" in window) new ResizeObserver(()=>pCoverSoon()).observe(cv); (document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>pCoverSoon()); }catch(e){} },0); } };
-  pCovHook(grid); document.addEventListener("grp-open",()=>pCovHook($("grpGrid")));   // the ตีหมอน cover now sits on the PvP group page
+  pCovHook(grid); document.addEventListener("grp-open",()=>pCovHook($("grpGrid")));   // the ปาร์ตี้หมอน cover now sits on the PvP group page
 
   const COLORS=["var(--p1)","var(--p2)","var(--p3)","var(--p4)"];
   const NAMES=["แดง","ฟ้า","เขียว","เหลือง"];
@@ -6929,7 +7113,7 @@ ${Array.from({length:22},(_,i)=>{ const x=(i*53)%320+((i*17)%11), y=(i*37)%120, 
   /* ---------- ภารกิจประจำวัน: 3 missions a day, the same for everyone (picked from the date, so friends can talk about them),
      changing at midnight. Doing all 3 on days in a row builds a streak (วันติด). Kept per name on this phone. ---------- */
   const DM_KEY="party-daily-v1";
-  const DM_G={cards:"ไพ่",partycard:"PARTYCARD",blocks:"บล็อก",tower:"ตึกโยกเยก",pillow:"ตีหมอน",duel:"ดวลคาวบอย",kuan:"คำถามกวนๆ",xo:"XO",quiz:"ตอบคำถาม"};
+  const DM_G={cards:"ไพ่",partycard:"PARTYCARD",blocks:"บล็อก",tower:"ตึกโยกเยก",pillow:"ปาร์ตี้หมอน",duel:"ดวลคาวบอย",kuan:"คำถามกวนๆ",xo:"XO",quiz:"ตอบคำถาม"};
   const DM_PLAY={cards:2,partycard:1,blocks:2,tower:2,pillow:2,duel:3,kuan:1,xo:2,quiz:1};
   const DM_WIN=["cards","partycard","blocks","tower","pillow","duel","xo"];
   const DM_ANY=[{id:"any",k:"any",n:4,t:"เล่นเกมไหนก็ได้ 4 รอบ"},{id:"kinds",k:"kinds",n:3,t:"ลองเล่น 3 เกมไม่ซ้ำกัน"},{id:"wins",k:"wins",n:2,t:"ชนะ 2 ครั้ง เกมไหนก็ได้"}];
@@ -7797,6 +7981,35 @@ from the Ispell distribution they are under the Ispell copyright:
       key=k; };
     let hooked=false; const hook=()=>{ const body=$("plDwBody"); if(!body||hooked) return !!body; hooked=true; new MutationObserver(chk).observe(body,{childList:true}); chk(); return true; };
     if(!hook()){ const mo=new MutationObserver(()=>{ if(hook()) mo.disconnect(); }); mo.observe(document.body,{childList:true,subtree:true}); } })();
+
+  // group cards: the name is the cover
+  (function(){ const SOON_LOOK="sa"; const COL={new:0,cards:1,blocks:2,pvp:0,word:1,art:2,brain:0};
+    const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+    // where the name goes: "a" = just above the play button (wide), "b" = beside it at the bottom.
+    // Every card uses the same place (whichever gives the bigger smallest name), so the grid looks even.
+    const geo=d=>{ const a=d.parentNode, g=a.parentNode; const W=a.clientWidth, H=a.clientHeight; if(!W||!H) return null;
+      const pl=g.querySelector(".gx-play"), tg=g.querySelector(".new-tag,.wip-tag");
+      const bt=pl&&pl.offsetHeight?pl.offsetTop-a.offsetTop:H*.62, tb=tg&&tg.offsetHeight?tg.offsetTop+tg.offsetHeight-a.offsetTop:H*.06;
+      const pL=pl&&pl.offsetWidth?pl.offsetLeft-a.offsetLeft:W*.7, botA=Math.max(H*.3,H-bt+2), botB=H*.08;
+      return {H, a:[botA,Math.max(H*.2,H-botA-tb),W*.86], b:[botB,H-botB-tb,pL-W*.07-6]}; };
+    const put=(d,[bot,room,wmax])=>{ const b=d.querySelector("b"); d.style.setProperty("--nb",bot+"px");
+      let lo=10, hi=Math.max(10,Math.round(Math.min(d.parentNode.clientHeight*.36,room/1.25)));
+      const ok=f=>{ d.style.setProperty("--f",f+"px"); return b.scrollWidth<=wmax; };
+      if(ok(hi)) return hi; while(hi-lo>1){ const m=(lo+hi)>>1; if(ok(m)) lo=m; else hi=m; } ok(lo); return lo; };
+    const fitAll=()=>{ const ds=[...document.querySelectorAll("#grid .gxn")].map(d=>[d,geo(d)]).filter(x=>x[1]); if(!ds.length) return;
+      let ma=1e9, mb=1e9; ds.forEach(([d,G])=>{ ma=Math.min(ma,put(d,G.a)); mb=Math.min(mb,put(d,G.b)); });
+      const m=ma>=mb?"a":"b"; ds.forEach(([d,G])=>put(d,G[m])); };
+    const ro=window.ResizeObserver?new ResizeObserver(()=>later()):null;
+    const deco=()=>{ document.querySelectorAll("#grid>.gcard[data-grp]").forEach((g,i)=>{ const a=g.querySelector(".art"), h=g.querySelector(".gx-name"); if(!a||!h) return;
+      const n=h.textContent.trim(); let d=a.querySelector(":scope>.gxn");
+      if(!d){ d=document.createElement("div"); d.className="gxn"; d.setAttribute("aria-hidden","true"); a.prepend(d); ro&&ro.observe(a); g.classList.add("has-gxn"); }
+      if(g.dataset.grp==="new"&&!g.disabled){ g.disabled=true; g.tabIndex=-1; g.setAttribute("aria-disabled","true"); g.classList.add("gx-soon",SOON_LOOK); }
+      if(d.dataset.n!==n){ d.dataset.n=n; const c=COL[g.dataset.grp]; d.className="gxn c"+(c==null?i%3:c);
+        d.innerHTML="<i>"+esc((n+" ").repeat(24))+"</i><b>"+esc(n)+"</b>"; } }); fitAll(); };
+    let q=0; const later=()=>{ if(q) return; q=requestAnimationFrame(()=>{ q=0; deco(); }); };
+    const start=()=>{ const gr=$("grid"); if(!gr) return false; new MutationObserver(later).observe(gr,{childList:true,subtree:true,characterData:true}); deco(); return true; };
+    if(!start()) document.addEventListener("DOMContentLoaded",start);
+    try{ document.fonts&&document.fonts.ready.then(()=>later()); }catch(e){} })();
 
   /* ---------- friends (17 ธ.ค.) ---------- */
   /* QRCode for JavaScript - Copyright (c) 2009 Kazuhiko Arase - MIT license - http://www.opensource.org/licenses/mit-license.php
@@ -9982,17 +10195,17 @@ return M.index; })();
     btn.addEventListener("click",()=>{ list=srPick(); draw(); box.hidden=false; try{ mxSnd("reveal"); }catch(e){} });
   }catch(e){} })();
 
-  /* Party Highlight: in the games drawn on a canvas (ตีหมอน, ดวลคาวบอย, ตึกโยกเยก, โหมดคอมโบ) a ● button records the game screen.
+  /* Party Highlight: in the games drawn on a canvas (ปาร์ตี้หมอน, ดวลคาวบอย, ตึกโยกเยก, โหมดคอมโบ) a ● button records the game screen.
      The clip stays on this phone: the player saves it or shares it. Nothing is sent anywhere. No sound in the clip (the game's
      sounds are not routed to the recorder). Phones without MediaRecorder do not show the button. */
   const HL={rec:null,chunks:[],t0:0,raf:0,rc:null,src:null,poll:0,url:"",type:""};
-  const HL_MAX=20000, HL_GAMES="ตีหมอน · ดวลคาวบอย · ตึกโยกเยก · โหมดคอมโบ";
+  const HL_MAX=20000, HL_GAMES="ปาร์ตี้หมอน · ดวลคาวบอย · ตึกโยกเยก · โหมดคอมโบ";
   const hlOK=()=>{ try{ return !!(window.MediaRecorder&&HTMLCanvasElement.prototype.captureStream); }catch(e){ return false; } };
   function hlSource(){ const on=e=>!!e&&!e.hidden;
-    try{ if(typeof CF!=="undefined"&&CF.on&&on($("cfg"))&&CF.ph!=="lobby"&&CF.ph!=="end") return {cv:CF.cv,name:"ตีหมอน · โหมดคอมโบ"};
+    try{ if(typeof CF!=="undefined"&&CF.on&&on($("cfg"))&&CF.ph!=="lobby"&&CF.ph!=="end") return {cv:CF.cv,name:"ปาร์ตี้หมอน · โหมดคอมโบ"};
       if(DU.on&&on($("duel"))&&DU.ph!=="lobby"&&DU.ph!=="end") return {cv:DU.cv,name:"ดวลคาวบอย"};
       if(TW.on&&on($("tower"))&&TW.ph!=="lobby"&&TW.ph!=="end") return {cv:TW.cv,name:"ตึกโยกเยก"};
-      const pt=$("ptable"); if(on($("game"))&&on(pt)&&$("pCanvas")) return {cv:$("pCanvas"),name:"ตีหมอน"}; }catch(e){}
+      const pt=$("ptable"); if(on($("game"))&&on(pt)&&$("pCanvas")) return {cv:$("pCanvas"),name:"ปาร์ตี้หมอน"}; }catch(e){}
     return null; }
   function hlBtn(){ let b=$("hlBtn"); if(b) return b;
     b=document.createElement("button"); b.type="button"; b.id="hlBtn"; b.className="hl-btn"; b.hidden=true; b.setAttribute("aria-label","อัดคลิปไฮไลต์");
@@ -10094,7 +10307,8 @@ return M.index; })();
     const f=HV.then; HV.then=null; if(go&&f) f(); else{ try{ musStart(); }catch(e){} }
   }
   // the first time this name opens a game: the video first, then the game
-  function hvGate(id,go){ if(!window.__hvOff&&hvHas(id)&&!hvSeen(id)) playHow(id,true,go); else go(); }
+  function hvGate(id,go){ if(!window.__hvOff&&hvHas(id)&&!hvSeen(id)&&id!=="pillow") playHow(id,true,go); else go(); }   // ปาร์ตี้หมอน shows it inside the game instead (the ready window)
+  window.__hv={has:hvHas,blob:hvBlob,rules:id=>HV_RULES[id]||[]};
   $("hvV").addEventListener("ended",()=>{ if(HV.first) hvMark(HV.id); $("hvSkip").hidden=true; $("hvX").hidden=false; $("hvBtns").hidden=false; $("hvBar").style.width="100%"; });
   $("hvTap").addEventListener("click",()=>{ $("hvTap").style.display="none"; $("hvV").play().catch(()=>{}); });
   $("hvAgain").addEventListener("click",()=>{ const v=$("hvV"); $("hvBtns").hidden=true; try{ v.currentTime=0; }catch(e){} v.play().catch(()=>{}); });
@@ -10722,9 +10936,9 @@ return M.index; })();
     wipe(()=>{ const d=$("duel"); if(d) d.hidden=true; if($("grp")&&!$("grp").hidden) document.body.style.overflow="hidden"; else document.body.style.overflow=""; try{ if(musOn()) musStart(); }catch(e){} }); }
 
   /* =========================================================
-     ตีหมอน · โหมดคอมโบ (สู้แบบเงา): one against one, seen from the side. Black shadow fighters on a bright evening sky.
+     ปาร์ตี้หมอน · โหมดคอมโบ (สู้แบบเงา): one against one, seen from the side. Black shadow fighters on a bright evening sky.
      Buttons pressed in a row make special moves (combos). Best of 3 rounds, 60 s each, against the bot (ง่าย / กลาง / ยาก).
-     A game of its own on top of the ตีหมอน page: it does not touch the normal pillow fight.
+     A game of its own on top of the ปาร์ตี้หมอน page: it does not touch the normal pillow fight.
      ========================================================= */
   const CF_LV=[{n:"ง่าย",d:"บอตช้า กันไม่ค่อยทัน ต่อคอมโบไม่ค่อยเป็น",rt:.5,blk:.15,agg:.45,cmb:.2,slam:0,gap:.9,ctr:.1,ant:.1},
                {n:"กลาง",d:"บอตกันได้บ้าง ต่อคอมโบเป็น",rt:.26,blk:.55,agg:.75,cmb:.5,slam:.06,gap:.38,ctr:.55,ant:1.3},
@@ -10925,14 +11139,14 @@ return M.index; })();
     const seg=`<p class="s-opt-k">เล่นกับ</p><div class="s-seg du-seg">${[["bot","บอต"],["2p","2 คน 1 เครื่อง"],["on","ออนไลน์"]].map(([v,n])=>`<button type="button" class="s-segb ${v===md?"on":""}" data-cf="mode" data-v="${v}">${n}</button>`).join("")}</div>`;
     const list=`<p class="s-opt-k">ท่าคอมโบ</p><ul class="cf-list">${CF_LIST.map(([k,n])=>`<li><span>${k.split(" ").map(x=>x==="แล้ว"?"<i>→</i>":/^(ตี|ตีแรง|กัน|กระโดด|กันได้)$/.test(x)?`<kbd>${x}</kbd>`:esc(x)).join(" ")}</span><b>${n}</b></li>`).join("")}</ul>`;
     const er=err?`<p class="net-err" role="alert">${esc(err)}</p>`:"";
-    if(md==="2p"){ P.innerHTML=`<h2>ตีหมอน · โหมดคอมโบ</h2>${seg}<p class="s-desc">ถือมือถือแนวนอน คนซ้ายเป็น<b style="color:${CF_COL[0]}">แดง</b> ใช้ปุ่มฝั่งซ้าย · คนขวาเป็น<b style="color:${CF_COL[1]}">ฟ้า</b> ใช้ปุ่มฝั่งขวา</p>
+    if(md==="2p"){ P.innerHTML=`<h2>ปาร์ตี้หมอน · โหมดคอมโบ</h2>${seg}<p class="s-desc">ถือมือถือแนวนอน คนซ้ายเป็น<b style="color:${CF_COL[0]}">แดง</b> ใช้ปุ่มฝั่งซ้าย · คนขวาเป็น<b style="color:${CF_COL[1]}">ฟ้า</b> ใช้ปุ่มฝั่งขวา</p>
       <button type="button" class="go du-go" data-cf="go">เริ่มสู้!</button>${list}`; return; }
-    if(md==="on"){ P.innerHTML=`<h2>ตีหมอน · โหมดคอมโบ</h2>${seg}${er}
+    if(md==="on"){ P.innerHTML=`<h2>ปาร์ตี้หมอน · โหมดคอมโบ</h2>${seg}${er}
       ${IN_CLAUDE?`<div class="net-note" role="note"><b>ตอนนี้เปิดอยู่ใน claude.ai</b>ที่นี่เล่นข้ามเครื่องไม่ได้ เปิดเกมจากเว็บจริงแทนนะ</div>`
       :`<p class="s-desc">คนหนึ่งสร้างห้อง แล้วบอกรหัส 4 ตัวให้เพื่อน · เจ้าของห้องเป็นสีแดง เพื่อนเป็นสีฟ้า</p>
       <div class="cf-net"><button type="button" class="go du-go" data-cf="mk">สร้างห้อง</button>
         <div class="cf-join"><input id="cfCode" class="code-in" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="รหัส 4 ตัว" aria-label="รหัสห้อง ตัวเลข 4 ตัว"><button type="button" class="go alt du-go" data-cf="join">เข้าห้อง</button></div></div>`}`; return; }
-    P.innerHTML=`<h2>ตีหมอน · โหมดคอมโบ</h2>${seg}
+    P.innerHTML=`<h2>ปาร์ตี้หมอน · โหมดคอมโบ</h2>${seg}
       <p class="s-opt-k">ระดับบอต</p><div class="s-seg du-seg">${CF_LV.map((l,i)=>`<button type="button" class="s-segb ${i===o.lv?"on":""}" data-cf="lv" data-v="${i}">${l.n}</button>`).join("")}</div><p class="s-desc">${CF_LV[o.lv].d}</p>
       ${list}
       ${cfTrained()?`<div class="cf-go2"><button type="button" class="tool du-lb" data-cf="train">ฝึกท่าอีกรอบ</button><button type="button" class="go du-go" data-cf="go">เริ่มสู้!</button></div>`
@@ -10957,14 +11171,14 @@ return M.index; })();
     x.fillRect(W*.17,gy-H*.2,Math.max(3,W*.006),H*.2); x.beginPath(); x.arc(W*.17+Math.max(3,W*.006)/2,gy-H*.2,Math.max(5,H*.016),0,Math.PI*2); x.fill();
     for(let i=0;i<W;i+=7){ const h=3+((i*37)%9); x.beginPath(); x.moveTo(i,gy+1); x.lineTo(i+2,gy-h); x.lineTo(i+4,gy+1); x.fill(); }
     return c; }
-  // a shadow stickman holding the game's own pillow: the same body, legs, swings and pillow as ตีหมอน, drawn black (the pillow stays white).
+  // a shadow stickman holding the game's own pillow: the same body, legs, swings and pillow as ปาร์ตี้หมอน, drawn black (the pillow stays white).
   // Sizes are the pillow game's (a fighter is about 62 px tall there), scaled to the arena.
   function cfDraw(x,F){
     const k=CF.s*2.55/62, X=cfX(F.x), Y=CF.gy-F.y*CF.s, f=F.dir, now=CF.now*1000, D=Math.PI/180, M=F.mv&&CF_MV[F.mv], c=CF_COL[F.k], ink="#0B0910";
     const air=F.air, stun=F.st==="hurt", ko=F.st==="ko", atk=F.st==="atk"&&M;
     const mv=air?0:Math.min(1,Math.abs(F.vx)/4.3), ph=F.walk*9;
     const rise=air&&F.vy>0, fall=air&&!rise;
-    // which beat of the pillow swing, and how far along (the same three beats as ตีหมอน)
+    // which beat of the pillow swing, and how far along (the same three beats as ปาร์ตี้หมอน)
     let cm=0, prog=-1;
     if(atk){ const u=Math.min(1,F.t/Math.max(.05,M.e));
       if(F.mv==="jab2"||F.mv==="counter"){ cm=1; prog=u; }
@@ -10998,7 +11212,7 @@ return M.index; })();
     const hx2=ax+Math.cos(ang)*18*f, hy2=ay+Math.sin(ang)*18;
     line([[ax,ay],[hx2,hy2]],SM.lw*1.2);
     if(prog>=0&&prog<.95&&!(cm===2&&prog<.3)&&!LITE) pSwingFx(x,ax,ay,ang,cm===2?(prog-.3)/.7:prog,f,c,now,swA0,cm===2?1.3:1);
-    // the pillow, exactly as in ตีหมอน: white, pink edge, a heart in the fighter's colour
+    // the pillow, exactly as in ปาร์ตี้หมอน: white, pink edge, a heart in the fighter's colour
     x.save(); x.translate(hx2+Math.cos(ang)*14*f,hy2+Math.sin(ang)*14); x.rotate(f>0?ang:Math.PI-ang); if(F.blk) x.rotate(Math.PI/2); if(cm===2&&prog>=0) x.scale(1.3,1.3);
     x.fillStyle="#fff"; x.strokeStyle="#F2A7C0"; x.lineWidth=2; pRound(x,-14,-9,28,18,7); x.fill(); x.stroke(); x.fillStyle=c; pHeart(x,0,0,5); x.fill(); x.restore();
     // head, the headband in the fighter's colour with its tail flying behind, two small eyes
@@ -11040,7 +11254,7 @@ return M.index; })();
   function cfEl(){ let d=$("cfg"); if(d) return d;
     d=document.createElement("div"); d.className="duel cfg"; d.id="cfg"; d.hidden=true;
     const pb=(k,t,cls)=>`<button type="button" class="cf-b ${cls||""}" data-k="${k}" aria-label="${t}">${t}</button>`;
-    d.innerHTML=`<canvas class="du-cv" aria-label="ตีหมอน โหมดคอมโบ"></canvas>
+    d.innerHTML=`<canvas class="du-cv" aria-label="ปาร์ตี้หมอน โหมดคอมโบ"></canvas>
       <button class="gexit du-exit" type="button" data-cf="exit">ออก</button>
       <div class="cf-hud" id="cfHud" hidden></div><div class="cf-combo" id="cfCombo" aria-live="polite"></div>
       <div class="du-msg cf-msg" id="cfMsg" aria-live="assertive"></div><div class="cf-train" id="cfTrain" hidden aria-live="polite"></div>
@@ -11933,7 +12147,7 @@ return M.index; })();
     ["มีฝาแฝดที่ทำทุกอย่างตรงข้ามกับเรา", "มีร่างโคลนที่ขี้เกียจกว่าเรา 2 เท่า"],
     ["นั่งรถไฟเหาะทุกเช้า", "นั่งชิงช้าสวรรค์ทุกเย็น"],
     ["ตัวมีกลิ่นข้าวมันไก่", "ตัวมีกลิ่นทุเรียน"],
-    ["เป็นตัวละครในเกมตีหมอน", "เป็นตัวละครในเกมดวลคาวบอย"]
+    ["เป็นตัวละครในเกมปาร์ตี้หมอน", "เป็นตัวละครในเกมดวลคาวบอย"]
   ];
   const KQ_WYR_WHY=[["จมูกยาวเหมือนช้าง หยิบขนมชั้นบนได้สบาย แต่จามทีเพื่อนเปียกทั้งห้อง", "คอยาวเหมือนยีราฟ เห็นทุกอย่างก่อนใคร แต่ผ้าพันคอผืนเดียวยาว 3 เมตร"], ["ไอติมรสกะเพรา… ลิ้นงงว่าเผ็ดหรือหนาว แล้วยังขอไข่ดาวโปะอีก", "กะเพราหวานเย็น คนไทยทั้งประเทศรับไม่ได้ แต่เรารับได้ น่ากลัว"], ["ตดเป็นเสียงเพลง ทุกคนปรบมือ… แต่ทุกคนก็รู้ว่าใครเป็นนักร้อง", "จามทีเหมียว คนในห้องหันหาแมวทั้งที่ไม่มีแมวสักตัว"], ["บินช้ากว่าเดิน แต่อย่างน้อยก็เท่นะ… มั้ง", "วิ่งเร็วแต่หยุดไม่ได้ ถึงโรงเรียนใน 3 วิ แล้วเลยไปอีกจังหวัด"], ["มีขา 4 ขา วิ่งเร็วเหมือนม้า แต่ซื้อรองเท้าทีต้องซื้อ 2 คู่", "มีแขน 4 แขน… เล่นเกม 2 จอ กินขนม 2 ถุง แต่การบ้านก็ยังไม่ทำอยู่ดี"], ["กุ๊กๆ ทั้งวัน ไก่ทั้งหมู่บ้านจะมาขอเป็นเพื่อน", "ร้องเพลงแทนพูด… คนรอบตัวต้องฟังเสียงเราทั้งวัน กรรมของเขา"], ["ตัวหอมส้ม แต่มดทั้งบ้านจะมาขอกอด", "สระผมด้วยนม ผมนุ่มมาก แต่บ่ายสองหัวเริ่มกลายเป็นนมเปรี้ยว"], ["หางกระดิกเวลาดีใจ… ใครถือขนมผ่านมา หางฟ้องทันทีว่าอยากได้", "หูกระดิกเวลาโกหก… เลือกข้อนี้เพราะคิดว่าไม่ค่อยโกหกใช่ไหม หูขยับแล้ว"], ["บ้านที่ทำจากขนม… อร่อยจนกินผนังห้องนอนหมด คืนนี้นอนข้างนอกนะ", "บ้านเป็นสวนสนุก แต่เข้าห้องน้ำต้องต่อคิว"], ["ไดโนเสาร์เท่าหนู น่ารัก แต่ยังกัดนิ้วเหมือนเดิม", "แมวเท่าช้างปัดของตกโต๊ะที บ้านพังทั้งหลัง"], ["ตัวเขียวไปซ่อนในสนามหญ้า ชนะซ่อนแอบตลอดกาล", "ผมสีรุ้งเดินกลางฝน คนนึกว่ารุ้งออก"], ["จะได้รู้ว่าแมวคิดอะไรเรื่องเรา… ส่วนใหญ่คือ \"คนรับใช้มาแล้ว\"", "คุยกับต้นไม้ได้… แต่มันพูดช้ามาก ถามทีเดียวรอคำตอบ 3 วัน"], ["เดินถอยหลังทั้งวัน ทุกคนเห็นแต่หน้าเรา หนีไม่ได้เลย", "กระโดดทั้งวัน ตกเย็นขากลายเป็นจิงโจ้"], ["ตะเกียบยาว 1 เมตร… กินเองไม่ได้ ต้องป้อนคนฝั่งตรงข้ามแทน", "ช้อนเท่าเล็บ กินข้าวจานเดียวเสร็จพรุ่งนี้"], ["ยิ่งหัวเราะยิ่งเป็ด ยิ่งเป็ดยิ่งขำ วนไม่จบ", "ร้องไห้เสียงแพะ เศร้าแค่ไหนทุกคนก็หัวเราะ"], ["ล่องหนได้แต่ตดดัง ทุกคนรู้ว่าเราอยู่ตรงไหน ล่องหนเสียเปล่า", "บินได้แต่ใส่ชุดไก่ คนข้างล่างนึกว่าไก่บินได้แล้ว"], ["เมฆนุ่มมาก จนฝนตกตอนตีสาม", "นอนในบ่อบอล… ตื่นมามีลูกบอลอยู่ในเสื้อยี่สิบลูก"], ["เป็นทารกได้นอนทั้งวัน ไม่ต้องทำอะไร… ต่างจากตอนนี้ตรงไหน", "เป็นคุณยาย 1 วัน… ได้บ่นทุกคนทั้งบ้าน และไม่มีใครกล้าเถียง"], ["แตะอะไรเป็นวุ้น… แตะมือถือทีเดียว เล่นเกมไม่ได้อีกเลย", "แตะอะไรเป็นขนมปัง หิวทีกินโต๊ะได้เลย"], ["เพื่อนหุ่นยนต์… ทำการบ้านแทนได้ แต่ชาร์จแบตทีไฟดับทั้งบ้าน", "เพื่อนมังกรเท่มาก แต่จามทีบ้านไหม้ที"], ["กินผักทั้งเดือน แข็งแรงขึ้น แต่ฝันถึงหมูกระทะทุกคืน", "รู้ว่าปวดฟันยังเลือก กล้าระดับฮีโร่ ฉลาดระดับ…ช่างมัน"], ["พลังจามแล้วลมพัด… จามทีกระดาษปลิวทั้งห้อง ประหยัดค่าพัดลม", "พลังหาวแล้วคนง่วง… พลังนี้จะใช้ตอนไหน เรารู้กันอยู่"], ["ถุงเท้าเปียกทั้งวัน เดินทีเสียงแจ๊บๆ เพื่อนนึกว่ามีกบตามมา", "เดี๋ยวนะ… วันนี้ใส่เสื้อกลับด้านอยู่หรือเปล่า เช็กหน่อย"], ["คิ้วยาวถึงพื้น… เดินทีกวาดบ้านไปด้วย ที่บ้านชอบเลย", "เล็บยาวเท่าดินสอ เกาหลังได้เอง แต่แกะซองขนมไม่ได้อีกเลย"], ["พูดได้แต่คำคล้องจอง… กลายเป็นแร็ปเปอร์โดยไม่ตั้งใจ", "ก็ได้ ก็ดี ก็เก่ง… ก็เบื่อแล้ว"],
     // added 2026-11-06
@@ -14712,7 +14926,7 @@ return M.index; })();
     if(d.t==="act"&&N.phase==="playing"){
       const k=N.roster.findIndex(r=>r.pid===conn.peer); if(k<0) return;
       if(GAME==="blocks") bHostAct(k,{a:String(d.a),slot:+d.slot,r:+d.r,c:+d.c,set:+d.set,seq:+d.seq||0});
-      else if(GAME==="pillow") pHostAct(k,{a:String(d.a),l:!!d.l,r:!!d.r,jN:+d.jN||0,aN:+d.aN||0});
+      else if(GAME==="pillow") pHostAct(k,{a:String(d.a),l:!!d.l,r:!!d.r,jN:+d.jN||0,aN:+d.aN||0,e:String(d.e||"").slice(0,8)});
       else if(GAME==="draw") dHostAct(k,d);
       else hostAct(k,{a:String(d.a),id:d.id,color:String(d.color||""),uno:!!d.uno});
     }
@@ -15391,7 +15605,7 @@ return M.index; })();
   }
 
   /* =========================================================
-     GAME 3 — ตีหมอนหัวใจ  (a pillow fight between stickmen)
+     GAME 3 — ปาร์ตี้หมอนหัวใจ  (a pillow fight between stickmen)
      2–4 stickmen in a bedroom: a big bed and shelves to jump between. ◀ ▶ walk, กระโดด jumps, ตี swings the pillow.
      A pillow hit takes one heart (5 each) and knocks the other one back; then 2 s nobody can hit them again.
      Hearts float down now and then: pick one up to get a heart back. No hearts left = out. Last one standing wins.
@@ -15442,6 +15656,7 @@ return M.index; })();
         ev:[], evN:0, winner:-1, how:"", order:[], log:"",
         f:names.map((_,k)=>({x:xs[k],y:ys[k],vx:0,vy:0,face:xs[k]<P_W/2?1:-1,hp:P_HP,ground:true,atk:0,cd:0,stun:0,inv:0,out:false,why:"",hits:0,
           hitSet:null,walk:0,inp:{l:false,r:false,jN:0,aN:0,sN:0},jN:0,aN:0,sN:0,sk:"",shield:0,dj:0,djUsed:false,big:0,bigN:0,bigSw:false,dash:0,dashHit:null,stomp:0,stompAir:false,ghost:0,giant:0,rk:0,rkCd:0,rkM:0,hold:null,thrownBy:-1,ai:{next:0,tx:0,dir:0,tgt:-1,wander:0,wdir:1},sz:1,spd:1,held:-1,thrown:0,mash:0,boss:false}))};
+    PG.gate=rdWanted()?{until:Date.now()+RD_MS,rd:PG.bots.map(Boolean)}:null;
   }
   function pEv(e){ e.n=++PG.evN; PG.ev.push(e); if(PG.ev.length>14) PG.ev.shift(); }
   // the buttons of player k (from this phone, another phone or a bot)
@@ -15455,6 +15670,8 @@ return M.index; })();
   }
   function pAct(k,m){
     if(!PG||PG.winner>=0||!PG.f[k]) return;
+    if(m.a==="rdy"){ if(PG.gate) PG.gate.rd[k]=true; return; }
+    if(m.a==="emo"){ const now=Date.now(); PG.emoT=PG.emoT||[]; if(PG.gate&&RX_KEYS.includes(m.e)&&now-(PG.emoT[k]||0)>900){ PG.emoT[k]=now; PG.emoN=(PG.emoN||0)+1; PG.emo=(PG.emo||[]).filter(x=>now-x.t<2600); PG.emo.push({s:k,e:m.e,id:PG.emoN,t:now}); } return; }
     if(m.a==="surrender"){ if(!PG.f[k].out) pKO(k,"quit"); return; }
     if(m.a==="in") pInput(k,m);
     if(m.a==="conj") psConj(k,m.s);
@@ -15471,6 +15688,68 @@ return M.index; })();
     F.out=true; F.why=why; F.hp=Math.max(0,F.hp); PG.order.push(k);
     pEv({type:"out",k,why,x:Math.round(F.x),y:Math.round(F.y)});
     pCheckEnd();
+  }
+  /* ---------- ready window (before the fight) ---------- */
+  const RD_MS=20000;
+  function rdWanted(){ try{ return !window.__hvOff&&!N.demo&&!N.tut&&!SK.on&&!BOSS.on; }catch(e){ return false; } }
+  function rdDone(){ const G=PG.gate; if(Date.now()>=G.until) return true;
+    return PG.f.every((F,k)=>G.rd[k]||F.out||(N.roster[k]&&N.roster[k].gone)); }
+  function rdPress(){ if(!PLV||!PLV.gate) return; beep(760,.07,"triangle",.05); pSend({a:"rdy"},0); if(N.host&&N.local&&pLocal2) pSend({a:"rdy"},1); }
+  let RDP=null, rdRound=-1, rdOutT=0, rxSeen=0;
+  /* emotes in the ready window (19 ธ.ค.): หัวเราะ, แบร่, ว้าว, ง่วง. Drawn faces (no emoji), our edited sounds,
+     and a hat for the season (none on ordinary days). */
+  const RX_SVG={"lol":"<svg viewBox=\"0 0 48 48\"><g class=\"p-head\"><circle cx=\"26.2\" cy=\"29.2\" r=\"16.5\" fill=\"#141418\"/><circle cx=\"24\" cy=\"27\" r=\"16.5\" fill=\"#fff\" stroke=\"#141418\" stroke-width=\"3\" stroke-linejoin=\"round\"/><g class=\"p-eyes\" fill=\"none\" stroke=\"#141418\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14.5 22.5l4 2.4-4 2.4\"/><path d=\"M33.5 22.5l-4 2.4 4 2.4\"/></g><ellipse cx=\"12.5\" cy=\"31\" rx=\"3\" ry=\"1.8\" fill=\"#E3192B\" opacity=\"0.45\"/><ellipse cx=\"35.5\" cy=\"31\" rx=\"3\" ry=\"1.8\" fill=\"#E3192B\" opacity=\"0.45\"/><g class=\"p-mouth\"><path d=\"M18 30.5q6 7 12 0z\" fill=\"#141418\" stroke=\"#141418\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><path d=\"M21 34.4q3-1.6 6 0\" fill=\"#E3192B\"/></g>__HAT__</g></svg>","blep":"<svg viewBox=\"0 0 48 48\"><g class=\"p-head\"><circle cx=\"26.2\" cy=\"29.2\" r=\"16.5\" fill=\"#141418\"/><circle cx=\"24\" cy=\"27\" r=\"16.5\" fill=\"#fff\" stroke=\"#141418\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path class=\"p-wink\" d=\"M14.5 25h5\" stroke=\"#141418\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle class=\"p-eye\" cx=\"31\" cy=\"25\" r=\"2.4\" fill=\"#141418\"/><ellipse cx=\"12.5\" cy=\"31\" rx=\"3\" ry=\"1.8\" fill=\"#E3192B\" opacity=\"0.45\"/><ellipse cx=\"35.5\" cy=\"31\" rx=\"3\" ry=\"1.8\" fill=\"#E3192B\" opacity=\"0.45\"/><g class=\"p-tongue\"><path d=\"M23.9 31.3h6.2v3.8c0 2-1.4 3.3-3.1 3.3s-3.1-1.3-3.1-3.3z\" fill=\"#FF6F7D\" stroke=\"#141418\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><path d=\"M27 32.2v5\" stroke=\"#E5495A\" stroke-width=\".9\" stroke-linecap=\"round\" opacity=\".7\"/><ellipse cx=\"25.3\" cy=\"35.1\" rx=\".6\" ry=\".9\" fill=\"#fff\" opacity=\".65\"/></g><path d=\"M18.5 31.6q6 1.4 11.6-1.2\" fill=\"none\" stroke=\"#141418\" stroke-width=\"2.6\" stroke-linecap=\"round\"/>__HAT__</g></svg>","wow":"<svg viewBox=\"0 0 48 48\"><g class=\"p-head\"><circle cx=\"26.2\" cy=\"29.2\" r=\"16.5\" fill=\"#141418\"/><circle cx=\"24\" cy=\"27\" r=\"16.5\" fill=\"#fff\" stroke=\"#141418\" stroke-width=\"3\" stroke-linejoin=\"round\"/><g class=\"p-eyes\"><circle cx=\"17\" cy=\"25\" r=\"2.6\" fill=\"#141418\"/><circle cx=\"31\" cy=\"25\" r=\"2.6\" fill=\"#141418\"/></g><g class=\"p-brows\" fill=\"none\" stroke=\"#141418\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M14.5 19.5h5\"/><path d=\"M28.5 19.5h5\"/></g><ellipse cx=\"12.5\" cy=\"31\" rx=\"3\" ry=\"1.8\" fill=\"#E3192B\" opacity=\"0.45\"/><ellipse cx=\"35.5\" cy=\"31\" rx=\"3\" ry=\"1.8\" fill=\"#E3192B\" opacity=\"0.45\"/><ellipse class=\"p-mouth\" cx=\"24\" cy=\"33.5\" rx=\"2.6\" ry=\"3.4\" fill=\"#141418\"/>__HAT__</g></svg>","zz":"<svg viewBox=\"0 0 48 48\"><g class=\"p-head\"><circle cx=\"26.2\" cy=\"29.2\" r=\"16.5\" fill=\"#141418\"/><circle cx=\"24\" cy=\"27\" r=\"16.5\" fill=\"#fff\" stroke=\"#141418\" stroke-width=\"3\" stroke-linejoin=\"round\"/><g fill=\"none\" stroke=\"#141418\" stroke-width=\"2.6\" stroke-linecap=\"round\"><path d=\"M14.5 25.5h5\"/><path d=\"M28.5 25.5h5\"/></g><ellipse cx=\"12.5\" cy=\"31\" rx=\"3\" ry=\"1.8\" fill=\"#E3192B\" opacity=\"0.35\"/><ellipse cx=\"35.5\" cy=\"31\" rx=\"3\" ry=\"1.8\" fill=\"#E3192B\" opacity=\"0.35\"/><path class=\"p-mouth\" d=\"M21.5 33q2.5 1.6 5 0\" fill=\"none\" stroke=\"#141418\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>__HAT__</g><g class=\"p-z\"><path class=\"p-z1\" d=\"M33 9h5.6l-5.6 6h5.6\" fill=\"none\" stroke=\"#E3192B\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path class=\"p-z2\" d=\"M38.5 1.5h7l-7 7.4h7\" fill=\"none\" stroke=\"#141418\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path class=\"p-z3\" d=\"M29 15.5h4l-4 4.2h4\" fill=\"none\" stroke=\"#141418\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>"}, RX_HAT={"xmas": "<g class=\"p-hat\"><path d=\"M9.5 13C10 6 16 2 23 2c7 0 13 2.5 17 7 3 3.5 4.5 8 4.5 13l-3.5.2c-.4-4-2-7-4-8.6z\" fill=\"#E3192B\" stroke=\"#141418\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><path d=\"M16 7.4c3-2.6 7.6-3.4 11.6-2.4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.6\" stroke-linecap=\"round\" opacity=\".55\"/><rect x=\"8.2\" y=\"11.4\" width=\"31.6\" height=\"5.6\" rx=\"2.8\" fill=\"#fff\" stroke=\"#141418\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><circle class=\"p-pom\" cx=\"42.8\" cy=\"24.6\" r=\"3.3\" fill=\"#fff\" stroke=\"#141418\" stroke-width=\"2\" stroke-linejoin=\"round\"/></g>", "newyear": "<g class=\"p-hat\"><path d=\"M24 -3L16 13.5h16z\" fill=\"#E3192B\" stroke=\"#141418\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><path d=\"M20.4 6.2l5.6 2.2M18.6 10l9.2 2.6\" stroke=\"#fff\" stroke-width=\"2\"/><circle cx=\"24\" cy=\"-4\" r=\"2.8\" fill=\"#fff\" stroke=\"#141418\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M15 13.5h18\" stroke=\"#141418\" stroke-width=\"2.6\" stroke-linecap=\"round\"/></g>", "valentine": "<g class=\"p-hat\"><path d=\"M9.5 16q14.5-12 29 0\" fill=\"none\" stroke=\"#141418\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><g transform=\"translate(15 4) scale(.62)\"><path d=\"M12 20C2 13.6 1 8.6 3 5.6c2-3 6.4-3 9 .6 2.6-3.6 7-3.6 9-.6 2 3 1 8-9 14.4z\" fill=\"#E3192B\" stroke=\"#141418\" stroke-width=\"3.2\" stroke-linejoin=\"round\"/></g><g transform=\"translate(26 5) scale(.5) rotate(14)\"><path d=\"M12 20C2 13.6 1 8.6 3 5.6c2-3 6.4-3 9 .6 2.6-3.6 7-3.6 9-.6 2 3 1 8-9 14.4z\" fill=\"#fff\" stroke=\"#141418\" stroke-width=\"3.6\" stroke-linejoin=\"round\"/></g></g>", "songkran": "<g class=\"p-hat\"><ellipse cx=\"24\" cy=\"12.5\" rx=\"17\" ry=\"3.6\" fill=\"#fff\" stroke=\"#141418\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><path d=\"M15 12.2c.4-6 4.4-8.6 9-8.6s8.6 2.6 9 8.6z\" fill=\"#fff\" stroke=\"#141418\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><path d=\"M15.4 10h17.2\" stroke=\"#E3192B\" stroke-width=\"2.6\"/><g transform=\"translate(35 8)\"><circle r=\"2.4\" fill=\"#E3192B\"/><circle cx=\"2.6\" cy=\"-1.6\" r=\"2\" fill=\"#E3192B\" opacity=\".8\"/><circle cx=\"-0.6\" cy=\"-3\" r=\"2\" fill=\"#E3192B\" opacity=\".8\"/><circle r=\"1.1\" fill=\"#fff\"/></g></g>", "halloween": "<g class=\"p-hat\"><path d=\"M24.5 -4c-2 4-7 10-9 15.5h18c-1.4-4-3-7.6-4-9.6 2-1.4 4.6-1.6 6.6-.6-3.2-3.4-7.8-5.2-11.6-5.3z\" fill=\"#141418\" stroke=\"#141418\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><ellipse cx=\"24\" cy=\"12.6\" rx=\"16.5\" ry=\"3.6\" fill=\"#141418\" stroke=\"#141418\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M16.8 9.4h15\" stroke=\"#E3192B\" stroke-width=\"2.6\"/></g>", "birthday": "<g class=\"p-hat\"><path d=\"M12.5 13.5l2-9.5 5.5 5.2L24 1.5l4 7.7 5.5-5.2 2 9.5z\" fill=\"#fff\" stroke=\"#141418\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><circle cx=\"14.5\" cy=\"3.6\" r=\"1.8\" fill=\"#E3192B\"/><circle cx=\"24\" cy=\"1.2\" r=\"1.8\" fill=\"#E3192B\"/><circle cx=\"33.5\" cy=\"3.6\" r=\"1.8\" fill=\"#E3192B\"/><path d=\"M13 11.8h22\" stroke=\"#E3192B\" stroke-width=\"2.4\"/></g>"}, RX_SND={"lol":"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","blep":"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","wow":"SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//tQwAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAAjAAAdYgAODhUVFRwcHCMjIyoqKjExMTg4Pz8/R0dHTk5OVVVVXFxcY2NjampxcXF4eHh/f3+Hh4eOjo6VlZWcnKOjo6qqqrGxsbi4uL+/v8fHx87O1dXV3Nzc4+Pj6urq8fHx+Pj4//8AAAAATGF2YzYwLjMxAAAAAAAAAAAAAAAAJANrAAAAAAAAHWIaUQXEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7UMQAAolwyvBnmE8BbCOlJYYJeAAAAjE+LIGyEiCZCLCUB1jgIQW9dLCjUjazLAABzpWq83cuHaaUhbTsPShByL7ux0VCmZn7s7EOn7f2apimKKGECwiz//0umH//+YaAuogCGG4TATO8Sewx+IYXXL3bH8vgHIQHFEBgspN2KHBbOEpPtr936VMzOPk5nZ+m/Ttb++hFOghziwgx6nUDOdJznb6N0IdAAQHGP/////OeryEBi2f+s/k1ABEgEW8rKVgvtvDAMS+ZZFadOEb/+1LECgAMzMc1LLEpgXoi5yWUiejl8bpVCYAcrhIRLpDTRCOTIf2F5VNDEVB4M06MvJhyWSQObUVbyKzFYlGf0sjeiidCmXVsKdRk3NGgMVm+V1vnlyXmhT//2sidoFy+hEcZFShROCBAAAPjPIAOAaZC5iZkQf6qkNFYJYPD11/2a3CQGUKaiDERE+yFgdEJgmGl5sahgjj2WtSncPk6IRzjGewV1RDFzEKzBkJ71TM86HIhCf/+//+d1hTwIiFYb5zbQ9TAAIJIAklOav87Qf/7UsQFgAsYz0OsJGmBhJ7qNPGiPVqteVCRIytefZCGBCJlws0NA0RlF0KTpJrVvTYcTNfA6EK1mk4+bGxrDUudirn1y/l9SezSkVyb90IPbv3L7V6mqUCAQY8VFaUlhEgqQoDJd1ru8d256m4A8bUglVSMssamQHPiBVV76vrSbEGFRRnVSJGI7VQ9BKlzyPVRDGeGJh41/z8o3S/Yyz59KUkeEKiQ5pVa762ibbQcyhODCgiPeaEUjR02u3/+njKvdfcAAAKpKWuEqRyEmui7//tSxAaAC4UjRayMUeF6JOso9gnWLEjlBddpiNVoFFvNBq1/g6Wzz/OvVhDijBxAjauG30VCQ4CLLF1mSBWZdvmgyUp4RycreoUaCyIzNmU5L//9rO/0cvQyaPK0G3784va9dGiD/mOSMJrRMA6br5Nm1Dls01aaZL1MoCRCAIYIpLD9K2d/1Dhkrk8DPXDgYdTIpyNU7/W/IQgk9YV4iuPKrSOaVI9mazX/p2q70//znQiiznPQ4s6L/efD8EBKOOCqeNspe8QAFNzDiXcJRQL/+1LEBwAL7GtENaeAEXmjahcxAACAFAc1Rs5AYemmdAo/gJmIxAwAQgGcJowQ0LU0BgUaNXKTNMwE42XV7JFY54ETL/bGz3eKB5l+F33hgHAUWPBv////8FiIaJGyr2O/urpgEEHgCCTgMOAmK8abEBquWIhkZRjcSE5c5MtLU67PZSbSzyaIeC6OMY0XGmYkyOQRwoh84LOME3TJ8TgSpXEdGkxZneQMtkUNkDEgpOr29ZOLZ6kkl//////////9zcZ4liUF0Wjl4UVFSs3LSv/7UsQGAAu0h1IZnAABeRMrizDwABRMxYFMDLiBxAiUM8oSKCRACeELYumFTI0WZFYm4zUf7dDDETafG82BQilmX/fmjpKlyxL7cqf6j3jORvVrDuH//1WXO////yYIeNdxT//d6kgbngcELab1RxUDtP4y5ZyYZhbZISoBG6ptFmCJqewNVbJQsJ+1Jn6vfqR/NMyK6LHeFwVr9eW37+NEvXbOwPIFXB42Wk1iWn8e+M63t/LhHKcz//9ngMF2U//zh8VTgOWuQ462m9WFVUYa//tSxAYADAyZXhmHgAF1rW13nlACMHXeYRo/NOMREEaCiUKXZxxmIFYiYcd8xPlqErlSvI3eE6SFDlOo1OtLECq7coTknUknlfEb6NLJrX/8Rhtf6rqeIK/zbv/X/6Al1mkf+1LPmXAREIRAAAACbjcXQ7hb3HCrXZPdq1gmP1DGBfouAIPFxQYYjJu93KrIhWTTeurKRzlR9mRBEgkhRrmd7uVFdGpr/1d51v///9Kp2YyFRc//9GppeQosRlIzj4oUQ8mvtYJCAgABAFF3zZv/+1LEBQALdWdp54xSwXis7PzxliiMMNk89khacsLjAMetUTHiqnD464zFFtYrXVX0uDHqv9Y2YzmxWrrRMeY9Xq/9N/t8iIIRUVWR2rt///t66PP6NfTtRN1BkRnQMMQAhzZz6pBdhBCAAAAA07bbRLqUxy9jcMfbchGk68ZFMj8HMwPFwzsBEzPd9ig7gz8/NaU6ygkdWWYxmvhiECqsZkVNW9v0KzlVCldWV61v///VfXam8n/99mVpio6ONiZIWNdHoaOmZRMBMxFWSRhEif/7UsQGAAtI12vnmE9hiK4s/PMJ1Uo3hGUkQhNvynOB8/PGEr0a0S4QEAZBrjfdRtQ7FmLTbd3PjvD2VqX9WMhBTQbE0/J+tW6yJUyqGQCmhP/+14kxdui6l56KwmIWlBZLBXCc4IEITKKVUkTpgMYVIzoC6Nc7DUWkr08haXcU25IsAk5x9pbFDioaQSR0bvpeYE0hTPVCuZlQWxqLf00T9359V1KqGV2ef///o62CLRMylZN5uzfqm9SuwkUUMKCCnf1zSrBjcjATYMkMxRRH//tSxAWAC0kVZeewqyFnpGw88Ypgrkdg4ll+XY2oLaKQsSACC+zDB/jpUd+KB9mrUorSBUIVa321IyroedTnqYjEaS3yJv/7GiBSKJpQinkb///rQQYBXAb/0UQys0FjzOzm+yQAkIwARCQLfkgPMinICujZEowQAvxAGkvwkCtspSQOqp1QueAwMW2EEH0YM/Jcvk9aUt7oUZFk7M7/76f+t8GtEJOhcv5rf+9Xcyw5yBlDkPr/uMqBayYUxdWgEhEBACBIEdkZ2bkYMWmUiPD/+1LECQAJ6E1j560uAUusLXz1lgCBKXUFZWAMo741CkL7vSaNWHnVRG3vTbSDHKQXpaSCK1A/b6vOxYaLHA4gO//l4guAJO/b1bxGlTAeYy+GKE2FCADEMBWeVEqzmcZeI5MEDuU7A/cS4LdXyEi1bxXecdjXxok7jF79e3LxjYzjb/v3/lrRln7tq+v+/XvX5HaPbCLY19H//+jDXGaxM9hNRPUqogIjAAIQUE3HKG5VFGvvpBR7uXcRq1FwP2sGOVOsSKCecJtlegDjlcQfIf/7UsQVgAo8z2vnlHOBQSPt/PKKaK80985qzs5zMeFuT7//m+qBUKBVqDyP/fIzqQjdZ/2vcsiJ0ueN39JIooZIYBCk1xG1+UKgrvooCbVyNMbcVuBCPN7OQX0+j2deKg2IGzPiHfk5Hy8j1KuAhpXb//brysxwpajNDk3b///093iJQsr/2Wm2ifr31eQxgUEDAAAh3YHAQwLBdvTC4SshYCugHea+tNZbo3bFLN0FZH0E4QudtO+iPu1CmkUSp2N////WiV2RjF////7mRUVq//tSxCIACillb+Y8RYlIkW189JZAWsX//+27WGOAbLFO/zBlIBSBEJAUc9VRIcHwYDfgesxFBDFEqmwXUJR4p8lbrAsjN8hs1iYm0DrOEAK0TfP21NqZ6FxmMDtFP98IEGIaJmJ//7Eh61b22XzpYzQGHsNK4Y4BBIAAJikyKydaatQ4DfWxdySRWMQsStEyDNOGsAOwmRu9FWbXJujFB+lGWve6IfuTosRHSBwZIgEQEzf/kAqJEkL/p/1iyUO/+gQHDBwKrcqykyAQAAABLm3/+1LELgAKYIllp6RwwUUPrXzHjRhCwVUAyTQEEIW3BQeKtawF9K9SF9UUiGRjdPRjcjw5QGBMZZn5/mUs4sMVQWeKM/+0CgyJCAKvCn6/4bWPUh7/U4DKHvEqzASq4wAAAAABBzcY8wEdQmGvoQ3koxgKaQhMCFMSfQb3YHOepvHtttMKHpEZDwHEqAMAyTxrQ2NCCSil//F2qSfT8ci/sHrSGQVHsWc+XjVPLpMwECAAA1uSr7+6XOFEl6jLgeNQzyQsCQdkIAQQnnV0JoS1y//7UsQ5gQoMU2emPMcBKJHtPPYNUKkBgK1JUnb3yzeoREWZ6KkGUH4a/1lkiNxZ57/d/LTKn7/7gELD1IrqtEktCzM6cJnoxz5FKNc+RvMMMyHicW9ph7IiuShBftqytjXgKs5s/ja+21PdE6SnXyahn2UtP///R3ZypRyUb/6Z5L3+lE0IiK59v//6HsMovuTDABIAD9k2oVBkFiIGXyEiUYeAjZujzZXh7k5Ms8SdSt3s3fXQdw9OxluXMjqRB9blF8+FFuDNjC/+5bA8QH2f//tSxEoACmVjdYeYT7k5kiz08w3YSUcY/xcwbQmSZW7saOrlIEFRkvw5/CFmNsgaV5jbNweS5TWl1hfNWEwX4xicFIa2brBAUIjEoTzw5IKkN1s6WvBYfMhGm//02msjFILBERCDu51OaZHup6WFCoyZ1dMUoAAAAABC5ATikzJhkrsPLFy86DQpAtSXQdVri52aqyuFA0xKet1HU9OsKiglEbk0fkYg2oFICsJdErI6D3uGO3f/sX/pSdx5sCK5Y2PB1KWtrnDggutMcwBAVM//+1LEVwAKQN9vh4xRcUcPKzGEmdjOw8i32NwdaQa18sSHlyRx7vY1xTZy6lrmzYP103ycK9kZMeyLHU1C6EDGIZP//3SZrLZNX//6Kyt0cjtSjo/fdkYYophAQ0EoJcCVNXBInHQGohRYiMAKGYuHMPhLOUN3CUzzLNozVnM7g+c1/OECaNteMjL5Z3Cb5t3/26sy1YxncpFI4g6OZKK320ZK3vN/7asNR5IXRvfyFQB0Ep1pjmcjRObE/Qw50kB4HaeQ2UccLxJAmUvHIB0PV//7UsRjAAo1NWDnmFDRSKVs6MGWY6f35sJnpOl6dqdLUvTErNJonqRhrj4i8rbprpGPFFbGVKUpbEI3cojYwVFVDCxdKI2iCXEEUqShKS77/ihpG58GQp0GIvBuHn0pJfFLNeFVrQECBQ8ly4YtwJHBGaC6SOzUFzBQ2KzKMTb/8hr/qTT/++tfz96blZnW6+hllcZd6Sxida2mE5YWm6kxNgRJ1E5hnkYCiIwX5AzORzotQMUjI+ew2CIa71J0xzF5EzxXIY81hEJh2UUJWhT7//tSxG8ACkCJXUeszFFNpm01gYovm/LdNCXjAssLXxSeMoItcKDxgus+wa16bYBcrCTdRQwRgwg3iDlcPodp/GgYr5+sIsBKCWBakMkRST0aL2XPdUYSkJNAph2ctYWphaUPKiMZ62Du0DCvapyoHBg9AXePRI5O8KrWWtAClU0ASpEUm6SRonY50UQEylCfK4BVjVkMNsaCWzuEnnclFpY8+XxE0IN5ty9TG0yzm2v3xAvcZ9Rm2OQpP/U7lXQ3yP///dvS52VSA2tDnOAX2oz/+1LEegAJ9GFvrDxh8UaPLPT2DZaw2RxUJIBBUYRTpCGCEJk8CYIclzBM4HIjIiKSDoyvNK3JJHoSnDY/Z1ojqRR6O9NryoPLHrZYmNc6uVmK4odvT6IRzbpW7p/6/7NfdL7ZEsjJb5hl1ZXcJQzuO2d+1SUQS5EEU6ihyuUJaEOYSKGAmwLJTNCpM44S3qYsCMZ1SziHEIbX8bEahpqbjyWIDYTKpba3d0MSRinPg0Rc+n6Oln87SJr05aW1Zi1oupq1Uh3MUpXulzHeJo0YP//7UsSHAArBCWGnmE+5aSardPSV5wNAV38AEAA+0xdGlYiJWGACKhpZEyYj3SsMwlbDTRC7IGmLZlomZX2TTLVOn4oiAnUBBpTHJwucUB3XHWIShI0qsV2IR3BnYif+vRLvn0Lyf7cyHvX6yHdgak/WyPY5GdH0WUHGqgAApAJdaY9JuGyJlFJVNi48QWIUKSc5mSwqIT7nohGa83IV7I61Y/HmbpH1w0OXbrZ73fUCYDU6zJfMcKKIBMQWU7a/+zfPklTTfbrotyvXW1zqeFKh//tSxIyADCktXaeYsTmDqGidlInop0vusrLYKZ0WGdEHHCCAfag4PFB0GRVBY6qUWJGNBmCSmoFnIRJfhAAXAocb6cMMx2a5vdnl+vnyrdrXpbJF5vEGxAQKOQkuoFljE5XPM9eftdATZchl5T/5P/yP//89mRMis8+5bBSTabEkxB1ZnMRCMCQXRRACkhaSqKEIk6HiVIcOQ3z2NwtgzUNRSpjNgSKhHOwyw1BhZGbFYZe9REBdgjAJDiNZplVSk5bO6dXyqiw087mkv/8j1+j/+1LEiQIMXUVLTLBNWaAoqF2kitHqbMR0ZP+mnzeyqjqh1BIh6P35qmczFMcSLDsQOVAAABUQJK0cG2UJ+wPDjS4+qxAeMMXqNCizOIOf2JyAJMAeAky3kxwniUDQ2mmaaS5dLSMTrvr/phoCGO7z//I9v73dis3//QyKzfyOUjiUka3sWzMzB0ZmFnQWyEfQQAC0AA5thqPY2TiSiGwxaQNQLsIyrQJlyMVDosBotLOPNlGMyZvwRwoKU5U3QqA6t/1KQdpb//f6+qbe3//Xav/7UsSBgAyRRV+npE35eahqdYMJ6/otb00/6807nQ7j5F+yoB8ClPZBUWIojmVZyHWaiyBqw1gT5XniFUjIBRTu5FYxOZd7Ue1pW8oSIcnsiLEbjZxAEIOwSOcBGY6/9G7F8uZP0M//UqP/VuhjKa3/86o7qoUSxHkBAGQCFo2NMETuiTzL3kDBlYjJhk7iCyU22aB7FRhSvo+1DTa67WfZLJjUcQHabMGUOwMjGf9wyiRMZzP/9lRnT79P//Vlv/9v9Nl2zPXygxiUiRQIAVIJ//tSxH4ACa1BU0eYUJlaKGso9Am7A1kEhXoJ1TwMrh9XngkE/SOiyUaHd0nld28fIg6pQM+/o1vDAxRRxueHfCwKkHFgFVFhOed+x/VXWz32DqW61BAYB2sJHRZBmPatoJoCC4US+CRe1gxLyLklbWFl0im7riJjMnTehVSAhoXUJ1JlELKTlx32OFchQsUhpXIwQcTMTdL+vsuPEVwA6L/5///1SZn/2SQqXrul9RbkOYotQ7CxloZlBrrnDb0AApBIFjQeBQ9jz1MPSvVjAIT/+1LEigAKhUFPTDBNEUuM6aj8GDK3RcFaiuCBKk3GL4/vnAQqtb9zaf15ibYKllqaQBJ2ePAqNJ0NPoF8goMCYQfrf/RR9iGrUOenElQIEBTry/B82hAAIAAP6IgclEg0HDTYTAE0hUDzEQRw2EGRpQaRSnqx1nc+/xZLJiY3OZs/P+80fg2MhWbh8TGTpQ+UnIm7Im7xT/0n+hxQf1DMSljYl+UHfkgkSGM9oUZs+SSkqxFidINTAaETLwAAABWkmAAOQAQADAzUQk5kTuZYvv/7UsSUgAtZIVNMIE3RS40paYYZomDiRpY2YOFHvMxxmScwCmjCxno4aoGJNHwLalpngQYWBCS1CjqZnTZZ6dLkGBDrPM9TdYbTRTMZ3G6w7kRqLXAkUrYS/DDlztfdd3IwgRYjB1A/2TLoLhqbioBTK7f6UOSETOrb+GaGktHv///lrVQ2+qx2FTx0JsWCv2pf1EgqWgABYAAIiQY2ACguIGHgUVG8ySQBADlRMtupa4H2NPwrQXSgILsSaMzjVVFJN0gFDQWDKI7M+hHjDKMn//tSxJuADMCJQVWmAAJXEydzN4AAUXU8KqdTh8qaqxidY2Gf/4utQbR9vP2CroqKsQDMyvUgBCwEAgDB4yEx4BZso9M9wdhH7Tj8MFlRDHhoUJmJCo6pxhGVSQJd51RB0S2mY870QpChk7HMdTpYsIA/GCAHhOXo1b8XvvXYo5FpWiWipA9d///+IiwyTbHwCoVdevZSk46iAABwAAgSCnEA0ilmlDGDLEgcMPBaCb4qcMSWWMkbNcKb9LMnEteZy62dPWXc01H/GKGaEwER0ZP/+1LEe4KMBI0/XZSAEXqQpuWdMNDjJqNo9JSRaVWmno7eSPNPFBcCgVjDDO6J////////mRbj08xkM1bMIqpYpzf3UFKLpuCARsJpfh0GQK3Gabi144n0wAo58EwRM4nDtOOCUKDuCpc3KHhjChRH7T1qMrH9KTxWWIhAKDw1Hjw7OnJMFx8SAlquRXrDBeuXaOuUE5fdmtYlhv////qXXjLlL+qui6oIC6h4h5iII+BC6Q7Ik9zkzNA94I850IkheoZwYknshRNkJVrE4sTm2//7UsR6Ag1VJzdNMK2JfpIlVayxEDPs2hqWFCVJ9HUTZJEJldKyA2daACPArcHkqG0mo/DSqQyFBkgyW7TEwj///////u0BcSNpIzfQ41cSQfNFhz3CzyEQwUdIOJMyZkbg0pe454D5bla1Vg0zJJPXcKNJEepxKNSpdKR6+Yl+GxJ4pWxjeOU8mLb19vc2Y0AooLAs4z//////VQAAYAAZRPcw2CshlmEODgUP4GWHnFGFrDLlzPQS0Urk6noxKW6NPtEmz0U+03I2Arx4Vzmq//tSxHKDS0yVJi09LQFVEOTBvTyYndxNhsQpmfUM93t15TNmQfJjAn////+oQMZnkkAWIbYCbo8Y6YDkoUFGTeHMpm5Adeg0G8LTxgUJLJZWpmsbXtM1WMpbiEdJIookb8CSxsaE0tBugsLJvFs2gtf2ljilAaQX4KIw5/////3V//xe1UVDXFQecOSpMyXGPBypQBbI0HAFDCYGBg6uXvhtxb9GpMBLIL2JdH2mRCEEhAdLJPYUKQAMc5VNJSsq5/+coIQ8TDxOu4kPhr////3/+1LEeILJmIMnDOkhgV8SY9WssQhcq6y7/0g2QaHPGY5MjE7QkALI2tmJTES0waQ5rA6I4wYSjdHUjFXi7+OrKQLEbCouRJLIomGq8ywswoiNRVis6Gxq921kQiFRqLJQA////1aPUFaLf+1KL3njKAnqYc+bwUfIubnJhfgAILmlVk+sAh8RjPV1g1GF2kKFAo2oWg0s9WJsnMzEJ5aZLD2Wpre1C57lTyU8PgkkHZJP////X+pn/aYQmfwKleKzTSeMkoyHTRURiXKHnHL4ff/7UsSEA8o0kxoNGS8BSBGiQZ0kaIgiHBRrI4zGhstAlHXUVJWgq6R8im0jFQne5FdHF2YqylGGx2lpMpS1yLKIrrvLf/////kUf7ZbsgAAABU2pPtOOQHgbA2RmI0aER9gEnkZK7dc24idZkfKnUyy3+1X9+e+R6KP//5ORBRVgRGormBmeII6iEPRfOD9QrUmRJKpcO3H6bADBkf7ms/7AVnKwMFA9QDISbULsxXxRtQsK62eLahdn/xZn/1C7MV9XFhWTEFNRTMuMTAwqqqq//tSxJADyYx/Cg1lJQFBkeABrKRoqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqr/+1LEn4IF+B0Vpg0kIRwN2QjBDkiqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqg==","zz":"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"};
+  const RX_KEYS=["lol","blep","wow","zz"], RX_NAME={lol:"หัวเราะ",blep:"แบร่",wow:"ว้าว",zz:"ง่วง"}, RX_VOL={lol:.9,blep:.57,wow:1.05,zz:1.15};
+  // today's hat (Thai time): Christmas 15-26 Dec, New Year 27 Dec-5 Jan, Valentine 1-14 Feb, Songkran 12-16 Apr, Halloween 25-31 Oct, birthday 19 Nov
+  function rxHatNow(){ const d=new Date(Date.now()+7*3600e3), md=(d.getUTCMonth()+1)*100+d.getUTCDate();
+    if(md>=1215&&md<=1226) return "xmas"; if(md>=1227||md<=105) return "newyear"; if(md>=201&&md<=214) return "valentine";
+    if(md>=412&&md<=416) return "songkran"; if(md>=1025&&md<=1031) return "halloween"; if(md===1119) return "birthday"; return ""; }
+  function rxSvg(k){ const h=rxHatNow(); let v=RX_SVG[k]; if(k==="zz"&&h==="xmas") v=v.replace('<g class="p-z">','<g class="p-z" transform="translate(-30 2)">'); return v.replace("__HAT__",h?RX_HAT[h]:""); }
+  const RX_BUF={};
+  function rxSound(k){ try{ if(!fxOn()) return; actx=actx||new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==="suspended") actx.resume();
+      const play=()=>{ const s=actx.createBufferSource(), g=actx.createGain(); s.buffer=RX_BUF[k]; g.gain.value=RX_VOL[k]; s.connect(g); g.connect(actx.destination); s.start(); };
+      if(RX_BUF[k]) return play();
+      const bin=atob(RX_SND[k]), u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i);
+      actx.decodeAudioData(u.buffer,b=>{ RX_BUF[k]=b; play(); },()=>{}); }catch(e){} }
+  let rxLast=0;
+  function rxSend(k){ const now=Date.now(); if(now-rxLast<1000||!PLV||!PLV.gate) return; rxLast=now; pSend({a:"emo",e:k},0); }
+  function rxShow(seat,k){ const li=$("rdPl")&&$("rdPl").querySelector(`li[data-s="${seat}"]`); if(!li) return;
+    li.querySelector(".rx-bub")?.remove(); const b=document.createElement("span"); b.className="rx-bub"; b.setAttribute("role","img"); b.setAttribute("aria-label",RX_NAME[k]);
+    b.innerHTML=`<span class="rx-ic rx-on rx-${k}">${rxSvg(k)}</span>`; li.appendChild(b); setTimeout(()=>b.remove(),2500); rxSound(k); }
+  function rdBuild(){
+    const d=document.createElement("div"); d.id="rdP"; d.hidden=true; d.setAttribute("role","dialog"); d.setAttribute("aria-modal","false"); d.setAttribute("aria-labelledby","rdT");
+    d.innerHTML=`<div class="rd-card"><div class="rd-top"><div class="rd-tt"><i>HOW TO PLAY</i><b id="rdT"></b></div>
+      <div class="rd-cd" aria-live="off"><svg viewBox="0 0 48 48" aria-hidden="true" id="rdSeg"><path d="M24.0 7.0L24.0 2.0A22 22 0 0 1 28.8 2.53L27.71 7.41A17 17 0 0 0 24.0 7.0Z"/><path d="M29.25 7.83L30.8 3.08A22 22 0 0 1 35.2 5.06L32.65 9.37A17 17 0 0 0 29.25 7.83Z"/><path d="M33.99 10.25L36.93 6.2A22 22 0 0 1 40.5 9.45L36.75 12.76A17 17 0 0 0 33.99 10.25Z"/><path d="M37.75 14.01L41.8 11.07A22 22 0 0 1 44.19 15.26L39.6 17.25A17 17 0 0 0 37.75 14.01Z"/><path d="M40.17 18.75L44.92 17.2A22 22 0 0 1 45.9 21.93L40.92 22.4A17 17 0 0 0 40.17 18.75Z"/><path d="M41.0 24.0L46.0 24.0A22 22 0 0 1 45.47 28.8L40.59 27.71A17 17 0 0 0 41.0 24.0Z"/><path d="M40.17 29.25L44.92 30.8A22 22 0 0 1 42.94 35.2L38.63 32.65A17 17 0 0 0 40.17 29.25Z"/><path d="M37.75 33.99L41.8 36.93A22 22 0 0 1 38.55 40.5L35.24 36.75A17 17 0 0 0 37.75 33.99Z"/><path d="M33.99 37.75L36.93 41.8A22 22 0 0 1 32.74 44.19L30.75 39.6A17 17 0 0 0 33.99 37.75Z"/><path d="M29.25 40.17L30.8 44.92A22 22 0 0 1 26.07 45.9L25.6 40.92A17 17 0 0 0 29.25 40.17Z"/><path d="M24.0 41.0L24.0 46.0A22 22 0 0 1 19.2 45.47L20.29 40.59A17 17 0 0 0 24.0 41.0Z"/><path d="M18.75 40.17L17.2 44.92A22 22 0 0 1 12.8 42.94L15.35 38.63A17 17 0 0 0 18.75 40.17Z"/><path d="M14.01 37.75L11.07 41.8A22 22 0 0 1 7.5 38.55L11.25 35.24A17 17 0 0 0 14.01 37.75Z"/><path d="M10.25 33.99L6.2 36.93A22 22 0 0 1 3.81 32.74L8.4 30.75A17 17 0 0 0 10.25 33.99Z"/><path d="M7.83 29.25L3.08 30.8A22 22 0 0 1 2.1 26.07L7.08 25.6A17 17 0 0 0 7.83 29.25Z"/><path d="M7.0 24.0L2.0 24.0A22 22 0 0 1 2.53 19.2L7.41 20.29A17 17 0 0 0 7.0 24.0Z"/><path d="M7.83 18.75L3.08 17.2A22 22 0 0 1 5.06 12.8L9.37 15.35A17 17 0 0 0 7.83 18.75Z"/><path d="M10.25 14.01L6.2 11.07A22 22 0 0 1 9.45 7.5L12.76 11.25A17 17 0 0 0 10.25 14.01Z"/><path d="M14.01 10.25L11.07 6.2A22 22 0 0 1 15.26 3.81L17.25 8.4A17 17 0 0 0 14.01 10.25Z"/><path d="M18.75 7.83L17.2 3.08A22 22 0 0 1 21.93 2.1L22.4 7.08A17 17 0 0 0 18.75 7.83Z"/></svg><span id="rdN">20</span></div></div>
+      <div class="rd-mid"><div class="rd-vid" id="rdVw"><video id="rdV" muted loop playsinline webkit-playsinline disablepictureinpicture preload="auto"></video></div><ol class="rd-rules" id="rdR"></ol></div>
+      <div class="rd-bot"><ul class="rd-pl" id="rdPl"></ul><div class="rd-rx" id="rdRx" role="group" aria-label="ส่งอีโมต">${RX_KEYS.map(k=>`<button type="button" class="rx-b" data-k="${k}" aria-label="${RX_NAME[k]}"><span class="rx-ic">${rxSvg(k)}</span></button>`).join("")}</div><button class="rd-go" id="rdGo" type="button">พร้อม!</button></div></div>`;
+    document.body.appendChild(d); d.querySelector("#rdGo").addEventListener("click",rdPress);
+    d.querySelector("#rdRx").addEventListener("click",e=>{ const b=e.target.closest(".rx-b"); if(!b) return; const ic=b.querySelector(".rx-ic"); ic.classList.remove("rx-on",...RX_KEYS.map(x=>"rx-"+x)); void ic.offsetWidth; ic.classList.add("rx-on","rx-"+b.dataset.k); rxSend(b.dataset.k); });
+    return d; }
+  function rdHide(){ if(!RDP||RDP.hidden||RDP.classList.contains("out")) return; RDP.classList.add("out"); try{ $("rdV").pause(); }catch(e){}
+    clearTimeout(rdOutT); rdOutT=setTimeout(()=>{ RDP.hidden=true; RDP.classList.remove("out"); },260); gEl.classList.remove("rd-on"); }
+  function rdSync(v){
+    if(!(v&&v.gate&&v.phase==="ready")){ rdHide(); return; }
+    if(!RDP) RDP=rdBuild();
+    const mine=pMine(v), G=v.gate;
+    if(rdRound!==v.round||RDP.hidden){ if(rdRound!==v.round) rxSeen=0; rdRound=v.round; RDP.dataset.s=""; clearTimeout(rdOutT); RDP.classList.remove("out"); RDP.hidden=false; gEl.classList.add("rd-on");
+      const g=GAMES.find(x=>x.id==="pillow"); $("rdT").textContent="วิธีเล่น "+(g?g.name:"");
+      const H=window.__hv, vid=$("rdV"), has=!!(H&&H.has("pillow"));
+      $("rdVw").hidden=!has; if(has){ try{ if(vid.dataset.id!=="pillow"){ vid.src=H.blob("pillow"); vid.dataset.id="pillow"; } vid.currentTime=0; const pr=vid.play(); if(pr&&pr.catch) pr.catch(()=>{}); }catch(e){} }
+      $("rdR").innerHTML=(H?H.rules("pillow"):[]).map((t,i)=>`<li><em>0${i+1}</em><span>${t}</span></li>`).join(""); }
+    const sec=Math.max(0,Math.ceil(G.l/1000));
+    if(RDP.dataset.s!==String(sec)){ const was=+RDP.dataset.s; RDP.dataset.s=sec; const n=$("rdN"); n.textContent=sec;
+      [...$("rdSeg").children].forEach((pth,i)=>pth.classList.toggle("on",i<sec));
+      // the last 5 seconds: the number jumps and ticks
+      const last=sec>0&&sec<=5; RDP.classList.toggle("rd-hurry",last);
+      if(last&&was>sec){ n.classList.remove("bump"); void n.offsetWidth; n.classList.add("bump"); try{ beep(sec===1?990:820,.05,"square",.035); }catch(e){} } }
+    const seats=v.names.map((n,k)=>k).filter(k=>!v.bots[k]);
+    const key=seats.join(",")+"|"+mine.join(",");
+    if(RDP.dataset.k!==key){ RDP.dataset.k=key;
+      $("rdPl").innerHTML=seats.map(k=>`<li data-s="${k}" class="${mine.includes(k)?"rd-me":""}"><span class="av" style="background:${PCOL[k%PCOL.length]}">${esc(initialOf(v.names[k]))}</span><b>${esc(v.names[k])}${mine.includes(k)?" (เรา)":""}</b></li>`).join(""); }
+    $("rdPl").querySelectorAll("li").forEach(li=>li.classList.toggle("ok",!!G.rd[+li.dataset.s]));
+    const meOk=mine.every(k=>G.rd[k]), btn=$("rdGo"); if(btn.classList.contains("done")!==meOk){ btn.disabled=meOk; btn.classList.toggle("done",meOk); btn.textContent=meOk?"พร้อมแล้ว":"พร้อม!"; }
+    // emotes: show each new one once, over that player's chip, with its sound
+    for(const x of (v.emo||[])) if(x.id>rxSeen){ rxSeen=x.id; rxShow(x.s,x.e); }
   }
   function pPlayerLeft(k){ if(PG&&PG.f[k]&&!PG.f[k].out&&PG.winner<0) pKO(k,"left"); }
   // the winner: the last one standing; in a bot game, as soon as no kid is left
@@ -15775,7 +16054,7 @@ return M.index; })();
   // the clock: ready… go!, then steps
   function pAdvance(dt){
     if(!PG||PG.winner>=0) return;
-    if(PG.phase==="ready"){ if(Date.now()>=PG.readyUntil-20){ PG.phase="play"; pEv({type:"go"}); if(PS_ON&&PG.boss==null) PG.f.forEach((F,k)=>{ if(pOwnSeat(k)) psGive(k); }); } return; }
+    if(PG.phase==="ready"){ if(PG.gate){ if(rdDone()){ PG.gate=null; } PG.readyUntil=Date.now()+P_READY; if(PG.gate) return; } if(Date.now()>=PG.readyUntil-20){ PG.phase="play"; pEv({type:"go"}); if(PS_ON&&PG.boss==null) PG.f.forEach((F,k)=>{ if(pOwnSeat(k)) psGive(k); }); } return; }
     pStep(dt/2); pStep(dt/2);
   }
   /* ---------- bots: go for someone close, jump up to them, swing when close; not perfect on purpose ----------
@@ -15828,7 +16107,7 @@ return M.index; })();
   /* ---------- what the phones see ---------- */
   function pViewFor(me){
     const G=PG;
-    return {t:"state",g:"pillow",me,round:G.round,phase:G.phase,ready:Math.max(0,G.readyUntil-Date.now()),time:Math.max(0,(G.tmax||P_TIME)-G.t),
+    return {t:"state",g:"pillow",me,round:G.round,phase:G.phase,ready:Math.max(0,G.readyUntil-Date.now()),gate:G.gate?{l:Math.max(0,G.gate.until-Date.now()),rd:G.f.map((F,k)=>!!(G.gate.rd[k]||F.out))}:null,emo:(G.emo||[]).filter(x=>Date.now()-x.t<2600).map(x=>({s:x.s,e:x.e,id:x.id})),time:Math.max(0,(G.tmax||P_TIME)-G.t),
       boss:G.boss!=null?{k:G.boss,max:G.bmax,st:G.f[G.boss].bs.st,p2:G.f[G.boss].bs.p2}:null,
       shots:(G.shots||[]).map(s=>[Math.round(s.x),Math.round(s.y),Math.round(s.r*10)/10]),waves:(G.waves||[]).map(w=>[Math.round(w.x),Math.round(w.y),w.dir,Math.round(w.ttl*100)/100]),
       names:G.names,bots:G.bots,order:G.order,winner:G.winner,how:G.how,log:G.log,
@@ -15839,7 +16118,7 @@ return M.index; })();
   function pSanitize(d){
     const num=(x,lo,hi)=>Math.max(lo,Math.min(hi,+x||0));
     const arr=(a,f)=>Array.isArray(a)?a.slice(0,6).map(f):[];
-    return {me:num(d.me,0,5)|0,round:+d.round||0,phase:["ready","play","end"].includes(d.phase)?d.phase:"play",ready:num(d.ready,0,12000),time:num(d.time,0,300),
+    return {me:num(d.me,0,5)|0,round:+d.round||0,phase:["ready","play","end"].includes(d.phase)?d.phase:"play",ready:num(d.ready,0,12000),gate:d.gate&&typeof d.gate==="object"?{l:num(d.gate.l,0,30000),rd:arr(d.gate.rd,Boolean)}:null,emo:arr(d.emo,x=>x&&typeof x==="object"&&["lol","blep","wow","zz"].includes(x.e)?{s:num(x.s,0,5)|0,e:x.e,id:num(x.id,0,1e9)|0}:null).filter(Boolean),time:num(d.time,0,300),
       boss:d.boss&&typeof d.boss==="object"?{k:num(d.boss.k,0,5)|0,max:num(d.boss.max,1,99)|0,st:String(d.boss.st||"").slice(0,10),p2:!!d.boss.p2}:null,
       shots:(Array.isArray(d.shots)?d.shots:[]).slice(0,16).map(a=>[num(a?.[0],-40,P_W+40),num(a?.[1],-40,P_H),+a?.[2]||0]),
       waves:(Array.isArray(d.waves)?d.waves:[]).slice(0,8).map(a=>[num(a?.[0],0,P_W),num(a?.[1],0,P_H),+a?.[2]<0?-1:1,num(a?.[3],0,2)]),
@@ -15940,7 +16219,7 @@ return M.index; })();
           <input id="oCode" class="code-in" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="รหัส 4 ตัว" aria-label="รหัสห้องสู้บอส ตัวเลข 4 ตัว">
           <button class="go" id="pbJoin" type="button" ${IN_CLAUDE?"disabled":""}>เข้าห้อง</button></div>
       </div>
-      <div class="gp-actions"><button class="go alt" id="pbSolo" type="button">สู้คนเดียวก่อน</button><button class="tool" id="pbBack" type="button">กลับหน้าตีหมอน</button></div>
+      <div class="gp-actions"><button class="go alt" id="pbSolo" type="button">สู้คนเดียวก่อน</button><button class="tool" id="pbBack" type="button">กลับหน้าปาร์ตี้หมอน</button></div>
     </div>`);
   }
   function pLobbyHTML(name,err){
@@ -16026,7 +16305,7 @@ return M.index; })();
   }
   const SK_BACK=`<svg viewBox="0 0 120 180" aria-hidden="true"><rect x="3" y="3" width="114" height="174" rx="16" fill="#1C1726" stroke="#fff" stroke-width="6"/><rect x="14" y="14" width="92" height="152" rx="10" fill="none" stroke="#4A3F66" stroke-width="3" stroke-dasharray="6 6"/>
     <g transform="translate(60 92) scale(.42) translate(-100 -60)"><path d="M150 64 Q170 30 178 6 Q182 34 162 70 Z" fill="#B48CFF"/><path d="M10 84 Q24 62 64 60 L136 60 Q176 62 190 84 Q170 96 100 96 Q30 96 10 84 Z" fill="#fff"/><path d="M58 64 Q54 30 66 14 Q100 2 134 14 Q146 30 142 64 Q100 74 58 64 Z" fill="#fff"/><path d="M60 52 Q100 62 140 52 L141 62 Q100 72 59 62 Z" fill="#FF5C8A"/></g></svg>`;
-  const SK_ST=[{g:"pillow",n:"หมอน",s:"ตีหมอน 1 ต่อ 1"},{g:"cards",n:"ไพ่ No Mercy",s:"กติกาไม่ปรานี"},{g:"blocks",n:"บล็อก",s:"แข่งต่อบล็อก"},{g:"draw",n:"วาดหาสปาย",s:"+ บอตอีก 2 ตัว"}];
+  const SK_ST=[{g:"pillow",n:"หมอน",s:"ปาร์ตี้หมอน 1 ต่อ 1"},{g:"cards",n:"ไพ่ No Mercy",s:"กติกาไม่ปรานี"},{g:"blocks",n:"บล็อก",s:"แข่งต่อบล็อก"},{g:"draw",n:"วาดหาสปาย",s:"+ บอตอีก 2 ตัว"}];
   const SK={on:false,i:0,res:[null,null,null,null],busy:false};      // res per stage: 1 = we won it, -1 = he did, 0 = nobody
   // the easter egg can be played once: when the 4 games are over, this phone never finds the room again
   const SK_KEY="party-secret-done";
@@ -16214,7 +16493,7 @@ return M.index; })();
     ["rulesPop","howPop","giveUp"].forEach(id=>$(id).hidden=true); tableEl.hidden=true; ["btable","ptable","ctable","dtable"].forEach(id=>$(id).hidden=true);
     gEl.querySelector(".sk-mid")?.remove(); NM.G=null; NM.pick=null; gEl.classList.remove("sk");
   }
-  const SK_SAY=["ด่านแรก ตีหมอน! ฉันเป็นบอส ระวังหมอนฉันให้ดี","ด่านสอง ไพ่ไม่ปรานี ครบ 25 ใบแพ้ทันที","ด่านสาม ต่อบล็อก ฉันนำไปก่อนสองก้าวนะ","ด่านสุดท้าย วาดหาสปาย ฉันพาเพื่อนมาสองคน"];
+  const SK_SAY=["ด่านแรก ปาร์ตี้หมอน! ฉันเป็นบอส ระวังหมอนฉันให้ดี","ด่านสอง ไพ่ไม่ปรานี ครบ 25 ใบแพ้ทันที","ด่านสาม ต่อบล็อก ฉันนำไปก่อนสองก้าวนะ","ด่านสุดท้าย วาดหาสปาย ฉันพาเพื่อนมาสองคน"];
   function skPlay(i){
     SK.i=i; rkHush(); skStop(); const g=SK_ST[i].g, nm=myName();
     setTimeout(()=>{ if(SK.on&&SK.i===i&&SK.res[i]==null&&!gEl.hidden) rkSay(SK_SAY[i],{ex:"laugh"}); },g==="pillow"?5200:900);
@@ -16546,7 +16825,7 @@ return M.index; })();
     const bd=st.querySelector(".st-body"); bd.innerHTML=stBody(st.dataset.p); bd.classList.remove("in"); void bd.offsetWidth; bd.classList.add("in");
     beep(760,.04,"triangle",.03); }
   /* ---------- คลังสินค้า: trails, name tags and things to wear ----------
-     Unlocked by signatures (nothing is spent, so nobody drops in the table), worn by our stickman in ตีหมอน and on the profile picture.
+     Unlocked by signatures (nothing is spent, so nobody drops in the table), worn by our stickman in ปาร์ตี้หมอน and on the profile picture.
      Plain colours only, no gradients. The 3 prizes of the secret mode show up here once won (as "???" until then). */
   const GEAR={
     trail:[{id:"none",n:"ไม่มี"},{id:"star",n:"ดาว",bdg:"first"},{id:"heart",n:"หัวใจ",bdg:"pillow"},{id:"bubble",n:"ฟองสบู่",bdg:"blocks"},{id:"feather",n:"ขนนก",bdg:"regular"},{id:"note",n:"โน้ตเพลง",bdg:"all4"},{id:"ownstar",n:"ประกายเจ้าของ",own:true}],
@@ -16561,13 +16840,13 @@ return M.index; })();
   const BDG_KEY="party-badge-v1";
   const BADGES=[
     {id:"first",n:"ตั้งใจเล่น",d:"เล่นจบ 50 เกม",ic:"play",col:"#3D86F2",need:50,v:S=>bdgPlays(S)},
-    {id:"pillow",n:"นักตีหมอน",d:"ชนะตีหมอน 50 ครั้ง",ic:"pillow",col:"#FF5C8A",need:50,v:S=>S.w.pillow||0},
+    {id:"pillow",n:"นักตีหมอน",d:"ชนะปาร์ตี้หมอน 50 ครั้ง",ic:"pillow",col:"#FF5C8A",need:50,v:S=>S.w.pillow||0},
     {id:"cards",n:"เซียนไพ่",d:"ชนะเกมไพ่ 50 ครั้ง",ic:"card",col:"#F5A300",need:50,v:S=>S.w.cards||0},
     {id:"blocks",n:"ช่างต่อบล็อก",d:"ชนะต่อบล็อก 50 ครั้ง",ic:"block",col:"#22A86A",need:50,v:S=>S.w.blocks||0},
     {id:"draw",n:"นักสืบ",d:"ชนะวาดหาสปาย 50 ครั้ง",ic:"pen",col:"#8B6CFF",need:50,v:S=>S.w.draw||0},
     {id:"regular",n:"ขาประจำ",d:"เล่นจบ 150 เกม",ic:"star",col:"#FF7A3D",need:150,v:S=>bdgPlays(S)},
     {id:"all4",n:"ครบทุกเกม",d:"เล่นทุกเกม เกมละ 50 ครั้ง",ic:"four",col:"#1E9BD7",need:50,v:S=>Math.min(...["pillow","cards","blocks","draw"].map(g=>S.p[g]||0))},
-    {id:"skWin",n:"ปราบ realkhawpun",d:"ชนะบอส realkhawpun ในเกมตีหมอน",hint:"ช่วงวันเกิด มีป้ายชี้ทางอยู่ในเกมตีหมอน",ic:"hat",col:"#2A2238",need:1,secret:true,v:S=>S.sk.win||S.sk.boss?1:0},
+    {id:"skWin",n:"ปราบ realkhawpun",d:"ชนะบอส realkhawpun ในเกมปาร์ตี้หมอน",hint:"ช่วงวันเกิด มีป้ายชี้ทางอยู่ในเกมปาร์ตี้หมอน",ic:"hat",col:"#2A2238",need:1,secret:true,v:S=>S.sk.win||S.sk.boss?1:0},
     {id:"champ",n:"แชมป์ปาร์ตี้",d:"ชนะรวม 250 ครั้ง (เกมไหนก็ได้)",ic:"crown",col:"#D99A00",need:250,gold:true,v:S=>Object.values(S.w).reduce((a,b)=>a+b,0)},
     // only games finished during Halloween 2026 (22 Oct – 1 Nov) count; after that it can no longer be won
     {id:"hw2026",n:"Halloween 2026",d:"เล่นจบ 20 เกม ช่วง 22 ต.ค. – 1 พ.ย. 2026",ic:"hwpk",col:"#F2701E",need:20,v:S=>S.sk.hw26||0,
@@ -16653,7 +16932,7 @@ return M.index; })();
         <small>${on?"ใส่อยู่":it.own?"ของเจ้าของเกม":has?"แตะเพื่อใส่":hide?esc(B?B.hint:"ของลับ"):`ได้จาก Badge ${esc(B.n)}`}</small></button>`; };
     return `<div class="pl-qseg inv-tabs n${GEAR_CAT.length}" role="tablist">${GEAR_CAT.map(([k,n])=>`<button type="button" class="pl-segb ${plInvTab===k?"on":""}" data-invtab="${k}" role="tab" aria-selected="${plInvTab===k}">${n}</button>`).join("")}</div>
       <div class="inv-grid">${GEAR[plInvTab].filter(it=>!it.own||ownMe(name)).map(it=>tile(plInvTab,it)).join("")}</div>
-      <p class="pl-note">${ownMe(name)?"เจ้าของเกม ใช้ของได้ทุกชิ้น มีของที่มีแค่เจ้าของเกม (มงกุฎม่วง) · ใส่แล้วเห็นที่ตัวในเกมตีหมอนและรูปโปรไฟล์":name?"ได้ Badge แล้วของจะปลดล็อกเอง · ใส่แล้วเห็นที่ตัวในเกมตีหมอนและรูปโปรไฟล์":"ใส่ชื่อก่อน แล้วค่อยมาเลือกของนะ"}</p>`;
+      <p class="pl-note">${ownMe(name)?"เจ้าของเกม ใช้ของได้ทุกชิ้น มีของที่มีแค่เจ้าของเกม (มงกุฎม่วง) · ใส่แล้วเห็นที่ตัวในเกมปาร์ตี้หมอนและรูปโปรไฟล์":name?"ได้ Badge แล้วของจะปลดล็อกเอง · ใส่แล้วเห็นที่ตัวในเกมปาร์ตี้หมอนและรูปโปรไฟล์":"ใส่ชื่อก่อน แล้วค่อยมาเลือกของนะ"}</p>`;
   }
   /* the side menu: a 2×2 of buttons, each opening its own page (โปรไฟล์และแต้ม · Badge · คลังสินค้า · การตั้งค่า) */
   let plPg="home";
@@ -16722,7 +17001,7 @@ return M.index; })();
   /* ---------- ความคิดเห็น: what to fix, what to update, which new games/groups to add.
      There is no server for words, so nothing typed is kept: tapping topics (and typing, which picks the matching topics by itself)
      adds +1 to public counters (the same free counter as the play counts). "ทุกคนบอกว่า" reads the counters back and writes the summary itself. ---------- */
-  const FB_G=[["cards","ไพ่"],["blocks","บล็อก"],["pillow","ตีหมอน"],["all","ทั้งเกม"]];
+  const FB_G=[["cards","ไพ่"],["blocks","บล็อก"],["pillow","ปาร์ตี้หมอน"],["all","ทั้งเกม"]];
   const FB_FIX=[["lag","ค้าง กระตุก"],["hard","ยากไป"],["easy","ง่ายไป"],["ctrl","ปุ่มกดยาก"],["confuse","งง ไม่เข้าใจ"],["bug","บั๊ก เล่นต่อไม่ได้"]];
   const FB_UP=[["stage","ฉากใหม่"],["outfit","ชุดกับหมวกใหม่"],["mode","โหมดเล่นเป็นทีม"],["longer","เล่นได้นานขึ้น"],["music","เพลงใหม่"],["prize","ของในร้านเพิ่ม"]];
   const FB_NEW=[["race","แข่งวิ่ง","กีฬา"],["sport","ฟุตบอล กีฬา","กีฬา"],["quiz","ทายคำ ตอบคำถาม","ใช้สมอง"],["draw","วาดรูป","ใช้สมอง"],["memory","จับคู่ ความจำ","ใช้สมอง"],
@@ -17542,7 +17821,7 @@ return M.index; })();
     const now=performance.now();
     if(v.round!==pRoundSeen){ pRoundSeen=v.round; pSnaps=[]; pEvSeen=0; pFx=[]; pEndAt=0; clearTimeout(pEndTimer); if(PWK.on){ PWK.on=false; PWK.old=null; PWK.fg=null; PWK.deb=[]; pBgC=null; } PWK.pre=PWK.preFg=null; pBuild(v); }
     v.at=now; pSnaps.push(v); if(pSnaps.length>14) pSnaps.shift();
-    PLV=v;
+    PLV=v; rdSync(v);
     if(pTable.hidden||!stage.hidden){ gEl.classList.remove("p-lob"); stage.hidden=true; tableEl.hidden=true; $("btable").hidden=true; pTable.hidden=false; pLandOn(); pResize(); }
     setExit(pMine(v).every(k=>v.f[k]&&v.f[k][5]&1)?"ออก":"ยอมแพ้");
     pEvents(v); pHud(v); if(PS_ON) psBtns(v);
@@ -18595,7 +18874,7 @@ function pwMake(){
     const t=b===a?1:Math.max(0,Math.min(1,(rt-a.at)/Math.max(1,b.at-a.at)));
     return b.f.map((fb,k)=>{ const fa=a.f[k]||fb; return {x:fa[0]+(fb[0]-fa[0])*t,y:fa[1]+(fb[1]-fa[1])*t,face:fb[2],hp:fb[3],atk:fb[4],fl:fb[5],walk:fa[7]+(fb[7]-fa[7])*t,sk:fb[9]||"",fx:fb[10]|0,cmb:fb[11]|0}; });
   }
-  // ดูคนอื่นเล่น (ตีหมอน): who to follow once all of ours are asleep — the chosen one, or else whoever has the most hearts
+  // ดูคนอื่นเล่น (ปาร์ตี้หมอน): who to follow once all of ours are asleep — the chosen one, or else whoever has the most hearts
   let PSPEC=null, pSkipEl=null;
   function pSkipShow(on){ if(on&&!pSkipEl){ pSkipEl=document.createElement("button"); pSkipEl.type="button"; pSkipEl.className="p-skip"; pSkipEl.textContent="ดูผลเลย ›";
       pSkipEl.addEventListener("click",()=>{ if(N.host&&PG&&PG.winner<0){ PG.skipWatch=true; try{ pCheckEnd(); }catch(e){} } pSkipShow(false); }); gEl.appendChild(pSkipEl); }
@@ -18772,7 +19051,7 @@ function pwMake(){
     if(B.p2){ x.strokeStyle="#FF5C8A"; x.lineWidth=2; const by=-76; x.beginPath(); x.moveTo(sx+15,by); x.lineTo(sx+21,by-5); x.moveTo(sx+21,by); x.lineTo(sx+15,by-5); x.stroke(); }
     x.restore();
   }
-  /* ---------- what we wear in ตีหมอน (from คลังสินค้า): on our own stickman only ---------- */
+  /* ---------- what we wear in ปาร์ตี้หมอน (from คลังสินค้า): on our own stickman only ---------- */
   /* the hat has a little physics: it tilts back when we run, swings when we start, stop or get hit, floats up a bit
      while we fall and bounces down when we land; on a KO it flies off, bounces on the floor and stays there */
   const P_HATSP={party:1,crown:.6,goldcrown:.6,owncrown:.6,rkhat:.85,rkfeather:1,cap:.3,bow:.45}, P_HATFLY={party:1,crown:1,goldcrown:1,owncrown:1,rkhat:1,cap:1};
@@ -19242,6 +19521,7 @@ function pwMake(){
   document.addEventListener("keyup",e=>{ const m=P_KEYS[e.code]; if(!m||!pKeyDown.has(e.code)) return; pKeyDown.delete(e.code); const pad=N.host&&N.local&&pLocal2?m[1]:0; pPress(pad,m[0],false); });
   /* ---------- the end ---------- */
   function pRoundEnd(v){
+    rdHide();
     pStop(); $("pBig").innerHTML=""; $("pBig").dataset.t="";
     const draw=v.how==="draw", botWon=!draw&&!!v.bots[v.winner], friendWon=!draw&&N.local&&pLocal2&&N.roster[v.winner]?.pid==="me2";
     if(pRecorded!==v.round&&v.boss&&!draw&&!botWon&&v.f[v.boss.k]&&(v.f[v.boss.k][5]&1)) bdgAdd(pMine(v).map(k=>v.names[k]).filter(Boolean),S=>{ S.sk.win=1; });   // beat realkhawpun: his black hat
@@ -20506,7 +20786,7 @@ function pwMake(){
       f.innerHTML=`<div class="gf gb">${backHTML()}</div><div class="gf g1">${cardHTML({c:"y",v:"3"})}</div><div class="gf g2">${cardHTML({c:"b",v:"5"})}</div><div class="gf g3">${cardHTML({c:"r",v:"d2"})}</div><div class="gf g4">${cardHTML({c:"w",v:"wild"})}</div>${BDAY?`<i class="gbl a"></i><i class="gbl b"></i><i class="gbl c"></i>`:""}${[[31,64,1.2,0,1],[93,19,1.05,.5,0],...(BDAY?[]:[[57,83,.85,1.1,1]]),[19,14,.95,1.6,0],[72,10,.8,.3,1],[90,62,.75,.9,1],[37,54,.7,1.9,0],[84,39,.55,2.6,0]].map(([x,y,k,d,w])=>`<i class="gsp${w?"":" y"}" style="left:${x}%;top:${y}%;--k:${k};animation-delay:${d}s"></i>`).join("")}`;
       const svg=art.querySelector("svg"); svg?.after(f); art.classList.add("has-fan"); } };
   gcFan(); document.addEventListener("grp-open",gcFan);   // the ไพ่ game card now lives on its group page
-  // menu cover of ตีหมอนปาร์ตี้ (birthday): two kids mid pillow fight on the party bed, feathers flying
+  // menu cover of ปาร์ตี้หมอนปาร์ตี้ (birthday): two kids mid pillow fight on the party bed, feathers flying
   if(false){ const art=document.querySelector("#game-pillow .art"), old=art?.querySelector("svg");
     if(old){
       const bal=(x,y,r,c,sx,sy)=>`<path d="M${x} ${y+r*1.15}Q${(x+sx)/2+4} ${(y+sy)/2} ${sx} ${sy}" stroke="#fff" stroke-opacity=".7" stroke-width="1" fill="none"/><ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*1.15}" fill="${c}"/><path d="M${x-2.4} ${y+r*1.15+2.6}h4.8l-2.4-3z" fill="${c}"/><ellipse cx="${x-r*.38}" cy="${y-r*.42}" rx="${r*.22}" ry="${r*.34}" transform="rotate(24 ${x-r*.38} ${y-r*.42})" fill="#fff" opacity=".5"/>`;
@@ -21538,7 +21818,7 @@ function pwMake(){
       }catch(e){ bad("ทดสอบหน้าจอบล็อกหัวใจไม่จบ",String(e.message||e)); try{ watchStop(); closeGame(); }catch(x){} }
       finally{ try{ if(backup===null) localStorage.removeItem(KEY); else localStorage.setItem(KEY,backup); scores=loadScores(); signs=JSON.parse(signBackup); saveSigns(); drawBoard(); }catch(e){} }
     }
-    // ---------- 10c) game 3: ตีหมอนหัวใจ ----------
+    // ---------- 10c) game 3: ปาร์ตี้หมอนหัวใจ ----------
     // a whole round on a pretend clock: bots fight each other, and with kid=true seat 0 plays like a kid who chases and mashes "ตี"
     function simPillow(n,kid){
       pStart(Array.from({length:n},(_,i)=>"P"+i),Array.from({length:n},(_,i)=>kid&&!i?"me":"ai"),Array.from({length:n},(_,i)=>!(kid&&!i)),0);
@@ -21556,7 +21836,7 @@ function pwMake(){
       return {ended:G.winner>=0,winner:G.winner,how:G.how,secs:G.t,bad};
     }
     async function testPillow(){
-      group("10c. ตีหมอนหัวใจ (เกมที่ 3)");
+      group("10c. ปาร์ตี้หมอนหัวใจ (เกมที่ 3)");
       // a) whole rounds: they end, nothing goes out of the room
       let n=0, ended=0, secs=0, timeUp=0; const bads=[];
       try{
@@ -21582,20 +21862,20 @@ function pwMake(){
         check(gap>=80,"เริ่มรอบ ทุกคนยืนห่างกัน ไม่โดนตีตั้งแต่วินาทีแรก",`ใกล้สุด ${Math.round(gap)}`);
         let junk=true; try{ const j=pSanitize({f:[[1e9,-1e9,5,99,500,99,"x",1,"<b>"]],ev:[{type:"zzz"}],names:[{}]}); junk=j.f[0][0]<=P_W&&j.f[0][3]<=P_HP&&j.ev[0].type===""; }catch(e){ junk=false; }
         check(junk,"ข้อมูลเพี้ยนจากเครื่องอื่น เกมกรองทิ้ง ไม่พัง");
-      }catch(e){ bad("ทดสอบกติกาตีหมอนไม่จบ",String(e.message||e)); }
+      }catch(e){ bad("ทดสอบกติกาปาร์ตี้หมอนไม่จบ",String(e.message||e)); }
       PG=null;
       // c) on this screen: against the bots
       const backup=localStorage.getItem(KEY), signBackup=JSON.stringify(signs);
       try{
         if(visible($("game"))){ closeGame(); await sleep(250); }
         gCard("pillow").click(); await sleep(250); if(visible($("askPop"))) $("apYes").click(); await waveDone();
-        check(visible($("game"))&&!!$("oBots")&&/ปะทะ|ห้องนอนป่วน|ตีหมอน/.test(stage.textContent),"กดเกมตีหมอนหัวใจแล้วเข้าหน้าเลือกวิธีเล่นได้");
+        check(visible($("game"))&&!!$("oBots")&&/ปะทะ|ห้องนอนป่วน|ปาร์ตี้หมอน/.test(stage.textContent),"กดเกมปาร์ตี้หมอนหัวใจแล้วเข้าหน้าเลือกวิธีเล่นได้");
         $("oBots").click(); await waveDone();
         const up=await waitFor(()=>visible($("ptable"))&&PLV&&PLV.phase==="play",8000);
         check(up&&$("pHud").children.length===4,"เล่นกับบอตได้ทันที มีเรากับบอต 3 ตัว");
         const btns=[...$("pPads").querySelectorAll(".p-btn,.pp-joy")].map(b=>b.getBoundingClientRect());
         check(btns.length===3&&btns.every(r=>r.left>=0&&r.right<=innerWidth+.5&&r.bottom<=innerHeight+.5&&r.height>=50),"จอยเดิน ปุ่มกระโดด ปุ่มตี อยู่ในจอครบ ใหญ่พอให้นิ้วกด",btns.map(r=>`${Math.round(r.left)}–${Math.round(r.right)}`).join(" "));
-        const cv=$("pCanvas").getBoundingClientRect(); check(cv.right<=innerWidth+.5&&cv.left>=-.5&&cv.width>200,"ห้องตีหมอนอยู่ในจอ ไม่ล้น");
+        const cv=$("pCanvas").getBoundingClientRect(); check(cv.right<=innerWidth+.5&&cv.left>=-.5&&cv.width>200,"ห้องปาร์ตี้หมอนอยู่ในจอ ไม่ล้น");
         const me=pPadSeat(0), x0=PG.f[me].x, fire=(el,t)=>{ const r=el.getBoundingClientRect(); el.dispatchEvent(new PointerEvent(t,{bubbles:true,cancelable:true,clientX:r.left+r.width/2,clientY:r.top+r.height/2,pointerId:9,pointerType:"touch",isPrimary:true})); };
         const bA=$("pPads").querySelector('[data-key="a"]'), joy=$("pPads").querySelector(".pp-joy");
         const facing=PG.f[me].face, jr=joy.getBoundingClientRect(), jfire=(t,dx)=>joy.dispatchEvent(new PointerEvent(t,{bubbles:true,cancelable:true,clientX:jr.left+jr.width/2+dx,clientY:jr.top+jr.height/2,pointerId:8,pointerType:"touch",isPrimary:true}));
@@ -21609,7 +21889,7 @@ function pwMake(){
         check(endOk&&document.querySelectorAll(".gp-rank li").length===4,"จบรอบแล้วขึ้นหน้าผล พร้อมอันดับ");
         $("oBack")?.click(); await waveDone(); closeGame(); await sleep(200);
         check(!visible($("game")),"ออกจากเกมกลับหน้าเมนูได้");
-      }catch(e){ bad("ทดสอบหน้าจอตีหมอนไม่จบ",String(e.message||e)); try{ closeGame(); }catch(x){} }
+      }catch(e){ bad("ทดสอบหน้าจอปาร์ตี้หมอนไม่จบ",String(e.message||e)); try{ closeGame(); }catch(x){} }
       finally{ try{ if(backup===null) localStorage.removeItem(KEY); else localStorage.setItem(KEY,backup); scores=loadScores(); signs=JSON.parse(signBackup); saveSigns(); drawBoard(); }catch(e){} }
     }
     async function testChoco(){
