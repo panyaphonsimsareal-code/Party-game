@@ -5967,6 +5967,12 @@ html body .pl-dw-panel:not(#a):not(#b) #plDwT, html body #tmSheet:not(#a):not(#b
   #grpGrid .gcard.gx:not(#_):not(#__):not(#___)[data-id="pillow"] .gx-play{height:36px!important;padding:0 12px!important}
   #grpGrid .gcard.gx:not(#_):not(#__):not(#___)[data-id="pillow"] .gx-play::before{font-size:15px}
 }
+/* ปาร์ตี้หมอน card: PLAY sits above the chip row, so "เล่นแล้ว N ครั้ง" is never under it */
+/* P1: PLAY back to bottom-right, play-count chip at top-right */
+#grpGrid .gcard.gx:not(#_):not(#__):not(#___)[data-id="pillow"] > .gx-plays.gx-pc{position:absolute!important;top:16px;right:16px;margin:0!important;background:#141418!important;color:#fff!important;transform:skewX(-12deg);padding:4px 10px!important;font:700 12px/1.45 'Chakra Petch',Kanit,sans-serif!important;display:inline-flex!important;align-items:center;gap:5px;box-shadow:none!important;border-radius:0!important;z-index:3}
+#grpGrid .gcard.gx:not(#_):not(#__):not(#___)[data-id="pillow"] > .gx-plays.gx-pc[hidden]{display:none!important}
+#grpGrid .gcard.gx:not(#_):not(#__):not(#___)[data-id="pillow"] > .gx-plays.gx-pc svg{width:11px!important;height:11px!important;fill:#fff;color:#fff}
+@media (max-height:430px) and (max-width:780px){ #grpGrid .gcard.gx:not(#_):not(#__):not(#___)[data-id="pillow"] > .gx-plays.gx-pc{top:12px;right:12px;font-size:11px!important;padding:3px 8px!important} }
 /* ---------- "เร็วๆ นี้" card: dashed, cannot be pressed (18 ธ.ค.) ---------- */
 #grid .gcard.gx-soon{pointer-events:none;cursor:default}
 #grid .gcard.gx-soon .new-tag,#grid .gcard.gx-soon .gx-play,#grid .gcard.gx-soon .shine{display:none!important}
@@ -6112,6 +6118,24 @@ body:has(#rdP:not([hidden])) #hlTip{display:none!important}
   @keyframes rxZzH{0%,100%{transform:none} 25%{transform:rotate(-3deg)} 55%{transform:rotate(5deg) translateY(1px)} 80%{transform:rotate(-2deg)}}
   @keyframes rxZzM{0%,100%{transform:none} 40%,60%{transform:scale(1.2,1.5)}}
   @keyframes rxZzZ{0%{opacity:0;transform:translate(-6px,8px) scale(.3) rotate(-10deg)} 20%{opacity:1} 60%{transform:translate(0,-2px) scale(1) rotate(6deg)} 100%{opacity:1;transform:none}}
+}
+/* the emote bubble over a fighter's head in the room */
+#rdP > .rx-bub.rx-at{position:absolute;left:0;top:0;bottom:auto;width:46px;height:46px;margin:-58px 0 0 -23px;border-radius:50%;z-index:6;transform-origin:50% 120%}
+#rdP > .rx-bub.rx-at::after{content:"";position:absolute;left:50%;top:100%;margin-left:-7px;border:7px solid transparent;border-top:9px solid #141418}
+#rdP > .rx-bub.rx-at::before{content:"";position:absolute;left:50%;top:calc(100% - 3px);margin-left:-5px;border:5px solid transparent;border-top:7px solid #fff;z-index:1}
+@media (max-width:700px){ #rdP > .rx-bub.rx-at{width:40px;height:40px;margin:-52px 0 0 -20px} }
+/* beside the fighter (when the window covers the spot over the head): the tail points back at the fighter */
+#rdP > .rx-bub.rx-at.rx-side{margin:0;border-radius:50% 50% 50% 6px;transform-origin:0 100%}
+#rdP > .rx-bub.rx-at.rx-side.rx-l{border-radius:50% 50% 6px 50%;transform-origin:100% 100%}
+#rdP > .rx-bub.rx-at.rx-side::before,#rdP > .rx-bub.rx-at.rx-side::after{display:none}
+/* the emote grows out of the player's picture: centred on the avatar, tail pointing down into it */
+#rdP .rd-pl li .rx-bub.rx-pop{left:calc(4px + 11px - 23px);bottom:calc(100% + 10px);width:46px;height:46px;border-radius:50%;z-index:4}
+#rdP .rd-pl li .rx-bub.rx-pop::after{content:"";position:absolute;left:50%;top:100%;margin-left:-7px;border:7px solid transparent;border-top:10px solid #141418}
+#rdP .rd-pl li .rx-bub.rx-pop::before{content:"";position:absolute;left:50%;top:calc(100% - 3px);margin-left:-5px;border:5px solid transparent;border-top:8px solid #fff;z-index:1}
+@media (max-width:700px){ #rdP .rd-pl li .rx-bub.rx-pop{width:40px;height:40px;left:calc(4px + 11px - 20px)} }
+@media (prefers-reduced-motion: no-preference){
+  #rdP .rd-pl li .rx-bub.rx-pop{animation:rxOut 2.4s cubic-bezier(.3,1.6,.5,1) both;transform-origin:50% 140%}
+  @keyframes rxOut{0%{opacity:0;transform:translateY(34px) scale(.15)} 14%{opacity:1;transform:translateY(-4px) scale(1.12)} 22%{transform:none} 84%{opacity:1;transform:none} 100%{opacity:0;transform:translateY(-14px) scale(.9)}}
 }
 
 @media (prefers-reduced-motion: reduce){ #tm.pn .tm-sheet .tm-panel,#tm.pn .tm-sheet .tm-scrim,#tm.pn .tm-sheet *{animation:none!important} }
@@ -8010,6 +8034,10 @@ from the Ispell distribution they are under the Ispell copyright:
     const start=()=>{ const gr=$("grid"); if(!gr) return false; new MutationObserver(later).observe(gr,{childList:true,subtree:true,characterData:true}); deco(); return true; };
     if(!start()) document.addEventListener("DOMContentLoaded",start);
     try{ document.fonts&&document.fonts.ready.then(()=>later()); }catch(e){} })();
+  /* P1: pillow card play-count chip pinned to the card's top-right corner */
+  (function(){ const mv=()=>document.querySelectorAll('#grpGrid .gcard[data-id="pillow"]').forEach(g=>{ const c=g.querySelector(".gx-meta .gx-plays"); if(c){ c.classList.add("gx-pc"); g.appendChild(c); } });
+    const go=()=>{ const gg=document.getElementById("grpGrid"); if(!gg) return false; new MutationObserver(mv).observe(gg,{childList:true,subtree:true}); mv(); return true; };
+    if(!go()) document.addEventListener("DOMContentLoaded",go); })();
 
   /* ---------- friends (17 ธ.ค.) ---------- */
   /* QRCode for JavaScript - Copyright (c) 2009 Kazuhiko Arase - MIT license - http://www.opensource.org/licenses/mit-license.php
@@ -15704,7 +15732,7 @@ return M.index; })();
   function rxHatNow(){ const d=new Date(Date.now()+7*3600e3), md=(d.getUTCMonth()+1)*100+d.getUTCDate();
     if(md>=1215&&md<=1226) return "xmas"; if(md>=1227||md<=105) return "newyear"; if(md>=201&&md<=214) return "valentine";
     if(md>=412&&md<=416) return "songkran"; if(md>=1025&&md<=1031) return "halloween"; if(md===1119) return "birthday"; return ""; }
-  function rxSvg(k){ const h=rxHatNow(); let v=RX_SVG[k]; if(k==="zz"&&h==="xmas") v=v.replace('<g class="p-z">','<g class="p-z" transform="translate(-30 2)">'); return v.replace("__HAT__",h?RX_HAT[h]:""); }
+  function rxSvg(k){ const h=rxHatNow(); let v=RX_SVG[k]; if(k==="zz"&&h==="xmas") v=v.replace('<g class="p-z">','<g class="p-z" transform="translate(7 -8)">'); return v.replace("__HAT__",h?RX_HAT[h]:""); }
   const RX_BUF={};
   function rxSound(k){ try{ if(!fxOn()) return; actx=actx||new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==="suspended") actx.resume();
       const play=()=>{ const s=actx.createBufferSource(), g=actx.createGain(); s.buffer=RX_BUF[k]; g.gain.value=RX_VOL[k]; s.connect(g); g.connect(actx.destination); s.start(); };
@@ -15713,9 +15741,13 @@ return M.index; })();
       actx.decodeAudioData(u.buffer,b=>{ RX_BUF[k]=b; play(); },()=>{}); }catch(e){} }
   let rxLast=0;
   function rxSend(k){ const now=Date.now(); if(now-rxLast<1000||!PLV||!PLV.gate) return; rxLast=now; pSend({a:"emo",e:k},0); }
-  function rxShow(seat,k){ const li=$("rdPl")&&$("rdPl").querySelector(`li[data-s="${seat}"]`); if(!li) return;
-    li.querySelector(".rx-bub")?.remove(); const b=document.createElement("span"); b.className="rx-bub"; b.setAttribute("role","img"); b.setAttribute("aria-label",RX_NAME[k]);
-    b.innerHTML=`<span class="rx-ic rx-on rx-${k}">${rxSvg(k)}</span>`; li.appendChild(b); setTimeout(()=>b.remove(),2500); rxSound(k); }
+  // the bubble comes out of that player's picture in the list (it grows out of the avatar, tail pointing back at it)
+  function rxShow(seat,k){ if(!RDP) return; rxSound(k);
+    const li=$("rdPl")&&$("rdPl").querySelector(`li[data-s="${seat}"]`); if(!li) return;
+    li.querySelector(".rx-bub")?.remove();
+    const b=document.createElement("span"); b.className="rx-bub rx-pop"; b.setAttribute("role","img"); b.setAttribute("aria-label",RX_NAME[k]);
+    b.innerHTML=`<span class="rx-ic rx-on rx-${k}">${rxSvg(k)}</span>`; li.appendChild(b);
+    setTimeout(()=>b.remove(),2500); }
   function rdBuild(){
     const d=document.createElement("div"); d.id="rdP"; d.hidden=true; d.setAttribute("role","dialog"); d.setAttribute("aria-modal","false"); d.setAttribute("aria-labelledby","rdT");
     d.innerHTML=`<div class="rd-card"><div class="rd-top"><div class="rd-tt"><i>HOW TO PLAY</i><b id="rdT"></b></div>
