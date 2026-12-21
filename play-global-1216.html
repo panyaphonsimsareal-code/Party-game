@@ -6129,14 +6129,19 @@ body:has(#rdP:not([hidden])) #hlTip{display:none!important}
 #rdP > .rx-bub.rx-at.rx-side.rx-l{border-radius:50% 50% 6px 50%;transform-origin:100% 100%}
 #rdP > .rx-bub.rx-at.rx-side::before,#rdP > .rx-bub.rx-at.rx-side::after{display:none}
 /* the emote grows out of the player's picture: centred on the avatar, tail pointing down into it */
-#rdP .rd-pl li .rx-bub.rx-pop{left:calc(4px + 11px - 23px);bottom:calc(100% + 10px);width:46px;height:46px;border-radius:50%;z-index:4}
-#rdP .rd-pl li .rx-bub.rx-pop::after{content:"";position:absolute;left:50%;top:100%;margin-left:-7px;border:7px solid transparent;border-top:10px solid #141418}
-#rdP .rd-pl li .rx-bub.rx-pop::before{content:"";position:absolute;left:50%;top:calc(100% - 3px);margin-left:-5px;border:5px solid transparent;border-top:8px solid #fff;z-index:1}
-@media (max-width:700px){ #rdP .rd-pl li .rx-bub.rx-pop{width:40px;height:40px;left:calc(4px + 11px - 20px)} }
+#rdP .rd-pl li .rx-bub.rx-pop{left:var(--nx,-8px);bottom:calc(100% - 6px);width:46px;height:46px;border-radius:50%;z-index:4}
+#rdP .rd-pl li .rx-bub.rx-pop::after{display:none}
+#rdP .rd-pl li .rx-bub.rx-pop::before{display:none}
+@media (max-width:700px){ #rdP .rd-pl li .rx-bub.rx-pop{width:40px;height:40px} }
 @media (prefers-reduced-motion: no-preference){
   #rdP .rd-pl li .rx-bub.rx-pop{animation:rxOut 2.4s cubic-bezier(.3,1.6,.5,1) both;transform-origin:50% 140%}
   @keyframes rxOut{0%{opacity:0;transform:translateY(34px) scale(.15)} 14%{opacity:1;transform:translateY(-4px) scale(1.12)} 22%{transform:none} 84%{opacity:1;transform:none} 100%{opacity:0;transform:translateY(-14px) scale(.9)}}
 }
+
+/* E3: whose emote — ring in the player's colour + their name tag glows while it shows */
+#rdP .rd-pl li .rx-bub.rx-pop{box-shadow:0 0 0 3.5px var(--pc,#141418),0 5px 12px rgba(0,0,0,.35)}
+#rdP .rd-pl li{transition:box-shadow .2s}
+#rdP .rd-pl li.rx-own{box-shadow:0 0 0 2.5px var(--pc,#fff),0 0 14px var(--pc,#fff)!important}
 
 @media (prefers-reduced-motion: reduce){ #tm.pn .tm-sheet .tm-panel,#tm.pn .tm-sheet .tm-scrim,#tm.pn .tm-sheet *{animation:none!important} }
 @media (prefers-reduced-motion: reduce){ #tm.pn .pn-bg b{animation:none} #tm.pn .pn-card{transition:none} }
@@ -15747,7 +15752,10 @@ return M.index; })();
     li.querySelector(".rx-bub")?.remove();
     const b=document.createElement("span"); b.className="rx-bub rx-pop"; b.setAttribute("role","img"); b.setAttribute("aria-label",RX_NAME[k]);
     b.innerHTML=`<span class="rx-ic rx-on rx-${k}">${rxSvg(k)}</span>`; li.appendChild(b);
-    setTimeout(()=>b.remove(),2500); }
+    const cx=li.clientWidth-6; b.style.setProperty("--nx",Math.round(cx-b.offsetWidth/2)+"px");
+    const av=li.querySelector(".av"); if(av){ const pc=getComputedStyle(av).backgroundColor; li.style.setProperty("--pc",pc); b.style.setProperty("--pc",pc); }
+    li.classList.add("rx-own"); const tk=li._rxT=(li._rxT||0)+1;
+    setTimeout(()=>{ b.remove(); if(li._rxT===tk) li.classList.remove("rx-own"); },2500); }
   function rdBuild(){
     const d=document.createElement("div"); d.id="rdP"; d.hidden=true; d.setAttribute("role","dialog"); d.setAttribute("aria-modal","false"); d.setAttribute("aria-labelledby","rdT");
     d.innerHTML=`<div class="rd-card"><div class="rd-top"><div class="rd-tt"><i>HOW TO PLAY</i><b id="rdT"></b></div>
