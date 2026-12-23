@@ -10801,7 +10801,7 @@ return M.index; })();
   function hlStart(){ const S=hlSource(); if(!S||!hlOK()) return;
     const sw=S.cv.width, sh=S.cv.height, k=Math.min(1,1280/Math.max(sw,sh)), rc=document.createElement("canvas"); rc.width=Math.round(sw*k/2)*2; rc.height=Math.round(sh*k/2)*2;
     const x=rc.getContext("2d"); HL.rc=rc; HL.src=S;
-    const paint=()=>{ if(!HL.rec) return; const cv=(hlSource()||{}).cv; if(!cv){ hlStop(); return; }
+    let lp=0; const paint=()=>{ if(!HL.rec) return; const pn=performance.now(); if(pn-lp<31){ HL.raf=requestAnimationFrame(paint); return; } lp=pn; const cv=(hlSource()||{}).cv; if(!cv){ hlStop(); return; }
       try{ x.drawImage(cv,0,0,rc.width,rc.height); }catch(e){}
       const f=Math.round(rc.height*.045); x.font=`700 ${f}px Mitr, sans-serif`; x.textBaseline="bottom"; const t="PARTYGAME · "+S.name, w=x.measureText(t).width;
       x.fillStyle="rgba(0,0,0,.45)"; x.fillRect(f*.5,rc.height-f*2.1,w+f,f*1.6); x.fillStyle="#fff"; x.fillText(t,f,rc.height-f*.75);
@@ -11578,7 +11578,10 @@ return M.index; })();
     axe:{n:"ส้นตอก",k:1,sl:1,a:0,e:.12,d:.48,r:2.5,dmg:14,kb:3,st:.76,combo:1},
     dive:{n:"ถีบดิ่ง",k:1,sl:1,a:0,e:.12,d:.5,r:2.4,dmg:15,kb:6,st:.72,ax:8,ay:-13,combo:1},
     quakek:{n:"ลงสองเท้า",k:1,sl:1,a:0,e:.12,d:.54,r:3.5,dmg:10,kb:5,st:.66,ax:0,ay:-19,combo:1}};
-  const CF_SPD=2.35; for(const k in CF_MV){ const m=CF_MV[k]; ["a","e","d","st"].forEach(q=>{ m[q]=+(m[q]*CF_SPD).toFixed(3); }); if(m.last) m.last={...m.last,st:+(m.last.st*CF_SPD).toFixed(3)}; if(m.move) m.move=+(m.move/CF_SPD).toFixed(2); }
+  const CF_SPD=1.6; for(const k in CF_MV){ const m=CF_MV[k], f=v=>+v.toFixed(3); m.pa=m.a; m.pe=m.e; m.pd=m.d; const air=m.ar||k==="air"||k==="akick";
+    if(m.a<.02){ m.e=f(m.pe*CF_SPD); m.d=f(m.pd*CF_SPD); } else if(air){ m.a=f(.06+.8*m.pa); m.e=f(m.a+(m.pe-m.pa)*1.35); m.d=f(m.e+(m.pd-m.pe)*1.45); } else { m.a=f(.1+.85*m.pa); m.e=f(m.a+(m.pe-m.pa)*1.5); m.d=f(m.e+(m.pd-m.pe)*1.75); }
+    m.st=f(m.st*1.35); if(m.last) m.last={...m.last,st:f(m.last.st*1.35)}; if(!air&&m.r&&!m.sl) m.r=f(m.r+(m.low?.2:.3)); }
+  { const G={jab:2.7,jab2:2.8,rush:3.6,heavy:3.6,spin:4.2,counter:3.4,sweep:2.6,upper:2.6,kick:2.6,kick2:2.8,kick3:3.6,teep:3.4,heel:3.6,kcount:3.4,lowk:2.6}; for(const k in G) CF_MV[k].go=Math.max(CF_MV[k].go||0,G[k]); }
   CF_MV.air.ar=1; ["jab","jab2","lunge","swipe","sweep","scoop","spring"].forEach(k=>CF_MV[k].lk=1); ["jab","jab2","air","swipe","flee"].forEach(k=>CF_MV[k].hi=1); CF_MV.upper.jc=1; CF_MV.swoop.lk=1; ["kick","kick2","step","shin","lowk","slide","knee","fknee"].forEach(k=>CF_MV[k].lk=1); ["kick2","kick3","round","akick","bkick"].forEach(k=>CF_MV[k].hi=1); CF_MV.mule.jc=1; CF_MV.akick.ar=1;
   const CF_8D=["F","DF","D","DB","B","UB","U","UF"], CF_BASE={lunge:"F",push:"F",swipe:"B",bheavy:"B",sweep:"D",upper:"D",scoop:"DF",ram:"DF",spring:"DB",pounce:"DB",air:"U",slam:"U",swoop:"UF",meteor:"UF",flee:"UB",quake:"UB",stab:"D",step:"F",fkick:"F",shin:"B",round:"B",lowk:"D",mule:"D",slide:"DF",slidel:"DF",knee:"DB",drop:"DB",akick:"U",axe:"U",fknee:"UF",dive:"UF",bkick:"UB",quakek:"UB",stomp:"D"};
   const CF_MN={F:"พุ่ง",B:"ง้าง",D:"มุด",U:"เหิน",DF:"ไถล",DB:"สปริง",UF:"โผ",UB:"พลิก"}, CF_SN={lunge:"แทง",push:"กระแทก",swipe:"ตวัด",sweep:"กวาด",upper:"เสย",air:"ฟาดฟ้า",slam:"ทุบ",flee:"ตวัดหนี"};
@@ -11606,7 +11609,7 @@ return M.index; })();
   const cfHow=h=>h.split(" ").map(q=>/^[0-7]$/.test(q)?`<i class="ar"><svg viewBox="-12 -12 24 24" aria-label="${["ขวา","เฉียงลงขวา","ลง","เฉียงลงซ้าย","ซ้าย","เฉียงขึ้นซ้าย","ขึ้น","เฉียงขึ้นขวา"][+q]}"><path transform="rotate(${q*45})" d="M-7 0H7M2 -5 7 0 2 5"/></svg></i>`:"AHKJ".includes(q)?`<i class="${q==="A"||q==="H"?"bt":"bt k"}">${q==="A"||q==="H"?"ตี":"เตะ"}${q==="H"||q==="J"?"<u>ค้าง</u>":""}</i>`:`<em>${q}</em>`).join("");
   function cfSkill(t){ const P=$("cfPanel"), T=CF_SKL[t]?t:"a"; P.hidden=false; P.className="du-panel du-lob cf-panel cf-skp";
     P.innerHTML=`<div class="cf-skh"><button type="button" class="tool du-lb" data-cf="lobby">กลับ</button><h2>ทักษะ</h2><div class="s-seg du-seg">${Object.entries(CF_SKL).map(([k,[n]])=>`<button type="button" class="s-segb ${k===T?"on":""}" data-cf="skill" data-v="${k}">${n}</button>`).join("")}</div></div>
-      <div class="cf-skb">${T==="f"?`<p>ขยับจอย <b>ทิศที่ 1</b> › <b>ทิศที่ 2</b> › <i class="bt">ตี</i> หรือ <i class="bt k">เตะ</i> แตะหรือค้าง · เจอแล้ว <b>${cfFound().size}/${CF_FN}</b></p><p><b>ทิศที่ 2</b> เลือกท่า <b>ทิศที่ 1</b> ใส่ลูกเล่น</p>
+      <div class="cf-skb">${T==="f"?`<p>สะบัดจอยไวๆ <b>ทิศที่ 1</b> › <b>ทิศที่ 2</b> › <i class="bt">ตี</i> หรือ <i class="bt k">เตะ</i> แตะหรือค้าง · เจอแล้ว <b>${cfFound().size}/${CF_FN}</b></p><p><b>ทิศที่ 2</b> เลือกท่า <b>ทิศที่ 1</b> ใส่ลูกเล่น</p>
         <ul class="cf-skl"><li><b>หน้า</b><span>พุ่งไกลขึ้น</span></li><li><b>หลัง</b><span>ง้างหลบก่อน แรงขึ้น</span></li><li><b>ขึ้น</b><span>ตีแล้วลอย</span></li><li><b>ลง</b><span>มุดต่ำ เสียหลักมากขึ้น</span></li><li><b>เฉียง</b><span>ได้สองอย่าง</span></li><li><b>ทิศเดิมซ้ำ</b><span>ซูเปอร์</span></li></ul>`
       :`<ul class="cf-skl">${CF_SKL[T][1].map(([n,h])=>`<li><b>${n}</b><span>${cfHow(h)}</span></li>`).join("")}</ul><p>${T==="a"||T==="k"?"<b>เข้าหัว</b> แรงขึ้น · <b>คริติคอล</b> แรงขึ้นมาก ได้ตอนตีโดนคนที่กำลังง้างท่าแรง คนที่ลอยอยู่ หรือสวนหลังกันได้<br>":""}${T==="m"?"ภาพนี้คือตอนหันขวา หันซ้ายให้กลับด้าน":T==="k"?"เตะเจ็บน้อยกว่าตี แต่เสียหลักง่ายกว่า และเตะใส่คนที่กันอยู่ กันจะแตก":"คนที่ล้มอยู่ โดนเฉพาะท่าที่ดันจอยลง"}</p>`}</div>`; }
   const CF={on:false,ph:"lobby",opt:{lv:1},f:[],round:0,wins:[0,0],left:CF_TIME,timers:[],raf:0,last:0,cv:null,x:null,bg:null,W:0,H:0,dpr:1,s:40,gy:0,fx:[],shake:0,slowT:0,done:false,now:0};
@@ -11625,30 +11628,30 @@ return M.index; })();
   function cfNew(k){ return {k,x:k?2.6:-2.6,y:0,vx:0,vy:0,dir:k?-1:1,hp:CF_HP,show:CF_HP,st:"idle",t:0,mv:null,hits:0,stun:0,blk:false,blkT:-9,blkHit:-9,jb:-9,hitT:-9,mh:[],sv:"slam",rp:0,rq:0,hA:0,hb:"A",hu:0,hT:-9,hd:"",lt:-1,ch0:[],hn:0,wp:(CF.wp&&CF.wp[k])|0,rs:{},lh:-9,safe:-9,bd:"",bal:100,balT:-9,gd:100,gdT:-9,fell:false,gb:0,
     hold:{L:0,R:0,B:0},chain:[],chainT:-9,tapF:-9,run:-9,air:false,slam:false,buf:null,combo:0,comboT:-9,walk:0,ai:{q:[],next:0,guardFor:"",guard:false,guardAt:0,lastBlk:-9}}; }
   /* ---------- the moves ---------- */
-  function cfBegin(F,id){ F.mv=id; F.st="atk"; F.t=0; F.hits=0; F.buf=null; F.nw=0; if(F.q2){ if(CF.now-F.q2[2]<.9){ F.buf=F.q2[0]; F.bd=F.q2[1]; } F.q2=null; } const M=CF_MV[id];
+  function cfBegin(F,id){ if(F.st==="atk"&&!F.air&&F.rh){ const q=F.rh; F.x+=F.dir*q/CF_U; if(F._kp) F._kp={...F._kp,hx:F._kp.hx-q,fx:F._kp.fx-q,bx:F._kp.bx-q,hnx:F._kp.hnx-q,ox:F._kp.ox-q}; } F.rh=null; F.mv=id; F.st="atk"; F.t=0; F.hits=0; F.buf=null; F.nw=0; if(F.q2){ if(CF.now-F.q2[2]<.45){ F.buf=F.q2[0]; F.bd=F.q2[1]; F.bfT=CF.now-.05; } F.q2=null; } const M=CF_MV[id];
     if(M.move) F.vx=F.dir*M.move;
     if(cfHuman(F.k)) sfx("k_jump",1,()=>beep(420,.05,"triangle",.03)); else beep(360,.04,"triangle",.02);
     cfDone(F,id); }
-  const CF_HOLD=.2, CF_AL={swoop:1,fknee:1};   // CF_AL: moves in the air that let another one follow
+  const CF_HOLD=.17, CF_AL={swoop:1,fknee:1};   // CF_AL: moves in the air that let another one follow
   function cfHeld(F){ if(!F.hu) return; const now=CF.now; if(!F.hA){ F.hu=0; return; }
     const M=F.st==="atk"&&F.lt===F.hT&&CF_MV[F.mv], fresh=M&&!F.hits&&F.t<=M.a;
-    if(Math.max(now-F.hT,(CF.rt||0)-(F.hr||0))<CF_HOLD){ if(fresh) F.t=Math.min(F.t,M.a-.015); return; }
+    if(Math.max(now-F.hT,(CF.rt||0)-(F.hr||0))<CF_HOLD){ if(fresh) F.t=Math.min(F.t,M.a*(M.a<.22?.5:.62)); return; }
     F.hu=0; const d=F.hd||cfDir(F);
     const hv=F.hb==="K"?"J":"H"; if(F.q2&&F.q2[0]===F.hb){ F.q2[0]=hv; F.q2[1]=d; return; } if(F.buf===F.hb){ F.buf=hv; F.bd=d; return; } if(F.ja){ F.ja.key=hv; F.ja.t=now+.05; return; }
     if(fresh){ F.chain=F.ch0||[]; F.chainT=now; F.st=F.air?"jump":"idle"; F.mv=null; } else if(F.st!=="idle"&&F.st!=="walk") return;
-    cfAttack(F,hv,d); if(F.st==="atk"&&F.mv!=="slam"&&CF_MV[F.mv]) F.t=Math.min(.12,CF_MV[F.mv].a*.4); }   // part of the wind-up is done already
+    cfAttack(F,hv,d); if(F.st==="atk"&&F.mv!=="slam"&&CF_MV[F.mv]) F.t=Math.min(.15,CF_MV[F.mv].a*.52); }   // part of the wind-up is done already
   // what a press does now (ตี = A, held = H)
   // d = where the stick points for this press: "D" down, "F" at the other one, "B" away, "" nowhere
   function cfMot(F){ const h=F.mh, x=(F.hold.R?1:0)-(F.hold.L?1:0), y=(F.hold.D?1:0)-(F.hold.U?1:0), l=h[h.length-1], t=CF.now, pr=h[h.length-2]; if(l&&l[0]===x&&l[1]===y) return; if(l&&(l[0]||l[1])&&!x&&!y&&t-l[2]<.03&&pr&&(pr[0]||pr[1])){ l[0]=l[1]=0; return; } if(l&&(l[0]||l[1])&&(x||y)&&t-l[2]<.06){ const p=h[h.length-2]; if(p&&p[0]===x&&p[1]===y) h.pop(); else { l[0]=x; l[1]=y; } return; } h.push([x,y,t]); if(h.length>9) h.shift(); }
   // "F" = one push, "B>F" = back and then forward
-  function cfDir(F){ const h=F.mh, now=CF.now, c=q=>(q[1]>0?"D":q[1]<0?"U":"")+(q[0]*F.dir>0?"F":q[0]?"B":""); let i=h.length-1; if(i<0) return ""; let off=false; if(!h[i][0]&&!h[i][1]){ if(now-h[i][2]>.2) return ""; off=true; i--; if(i<0) return ""; }
+  function cfDir(F){ const h=F.mh, now=CF.now, c=q=>(q[1]>0?"D":q[1]<0?"U":"")+(q[0]*F.dir>0?"F":q[0]?"B":""); let i=h.length-1; if(i<0) return ""; let off=false; if(!h[i][0]&&!h[i][1]){ if(now-h[i][2]>.14) return ""; off=true; i--; if(i<0) return ""; }
     const b=h[i], d=c(b); let j=i-1, end=b[2]; while(j>=0&&!h[j][0]&&!h[j][1]){ end=h[j][2]; j--; }
-    if(j>=0&&now-b[2]<.6&&b[2]-end<.32&&end-h[j][2]<.65) return c(h[j])+">"+d; return off?"":d; }
-  const cfOut=(F,M)=>M.lk?Math.min(M.d,M.e+.12):F.hits>0&&F.hitT>=CF.now-F.t/cfRt(F)-.01&&!(M.multi&&F.hits<M.multi)?Math.min(M.d,M.e+.22):M.d-.04;
+    if(j>=0&&h[j][2]>=(F.mhT||-9)&&now-b[2]<.32&&b[2]-end<.2&&end-h[j][2]<.2) return c(h[j])+">"+d; return off?"":d; }
+  const cfOut=(F,M)=>M.lk?Math.min(M.d,M.e+.07):F.hits>0&&F.hitT>=CF.now-F.t/cfRt(F)-.01&&!(M.multi&&F.hits<M.multi)?Math.min(M.d,M.e+.17):M.d-.04;
   function cfAttack(F,key,d){
     if(F.st==="hurt"&&cfLie(F)&&F.t>F.stun-.45&&CF.ph==="fight"){ F.buf=key; F.bd=d==null?cfDir(F):d; return; }
     if(F.st==="ko"||F.st==="hurt"||CF.ph!=="fight") return;
-    if(d==null) d=cfDir(F); const keep=()=>{ if(F.buf&&F.nw) F.q2=[key,d,CF.now]; else { F.buf=key; F.bd=d; } F.nw=0; };
+    if(d==null) d=cfDir(F); const keep=()=>{ F.bfT=CF.now; if(F.buf&&F.nw) F.q2=[key,d,CF.now]; else { F.buf=key; F.bd=d; } F.nw=0; };
     if(F.st==="atk"){ const M=CF_MV[F.mv]; if(F.t<cfOut(F,M)) return keep(); }
     const now=CF.now;
     if(F.st==="dash"){ if(F.t<CF_DA[F.mv].safe) return keep(); F.st="idle"; F.mv=null; F.buf=null; }
@@ -11665,7 +11668,7 @@ return M.index; })();
     else if(!hv) id=(kk?["kick","kick2","kick3"]:["jab","jab2","rush"])[Math.min(2,c.length)];
     else id=kk?c.length>=2?"heel":"teep":c.length>=2?"spin":"heavy";
     F.ch0=c.slice(); F.lt=!hv&&F.hu&&!F.q2?F.hT:-1; F.chain=CF_MV[id].lk?[...c,id]:[];
-    F.cr=false; cfBegin(F,id); F.gone=0; if(CF_MV[id].go>0) F.vx=F.dir*CF_MV[id].go; if(CF_MV[id].gs) F.vx=F.dir*CF_MV[id].gs; }
+    F.cr=false; cfBegin(F,id); F.gone=0; if(CF_MV[id].go>0){ const n=Math.abs(CF.f[1-F.k].x-F.x)-(CF_MV[id].r+cfWr(F)-.35); F.vx=F.dir*Math.max(CF_MV[id].go,n>0&&n<1.1?Math.min(6.4,Math.sqrt(34*n)+.6):0); } if(CF_MV[id].gs) F.vx=F.dir*CF_MV[id].gs; }
   function cfJump(F){ if(F.st==="atk"&&CF_MV[F.mv]&&CF_MV[F.mv].jc&&!F.air&&CF.ph==="fight"){ F.jb=CF.now; return; } if(F.air||CF.ph!=="fight"||F.st==="ko"||F.st==="hurt"||F.st==="atk"||F.st==="dash"||F.blk) return; F.air=true; F.cr=false; { const w=(F.hold.R?1:0)-(F.hold.L?1:0); F.vx=w?w*4.4+F.vx*.12:F.vx*.15; } F.vy=11.5; F.st="jump"; F.t=0; beep(520,.06,"sine",.03); }
   // left / right taps: two quick taps the same way = dash
   function cfTap(F,d){ const now=CF.now; if(d===F.tapD&&now-F.tapF<.34){ F.tapF=-9; if(d===F.dir) cfDash(F,d); } else { F.tapF=now; F.tapD=d; } }
@@ -11684,10 +11687,11 @@ return M.index; })();
   // which moment of the drawn move to show: K.kw = when the draw back is at its furthest
   const CF_KWC=new WeakMap(), cfTp=(K,t)=>{ const P=cfKeyAt(K,t); if(K.kk) return cfFt(K,P); const G=cfGrip(P); return [G[3],G[4]]; };
   const cfKw=(K,a)=>{ let v=CF_KWC.get(K); if(v==null){ v=a*.6; if(!K.orb){ const z=cfTp(K,a); let m=0; for(let u=.35;u<=.72;u+=.02){ const q=cfTp(K,a*u), D=Math.hypot(q[0]-z[0],q[1]-z[1]); if(D>m){ m=D; v=a*u; } } } CF_KWC.set(K,v); } return v; };
-  function cfVt(F,K){ const S=CF_SPD, t=F.t/S, M=F.st==="atk"&&F.mv!=="slam"&&CF_MV[F.mv]; if(!M||!K||M.ar) return t; const a=M.a/S, e=M.e/S, d=M.d/S;
-    if(t<a){ if(a<.03||F.wp===3&&K.orb&&CF_HVY[cfB(F.mv)]) return t; const w=cfKw(K,a), s=a*.78; return t<s?t*w/s:w+(t-s)*(a-w)/(a-s); }
-    if(t>e&&t<d){ const r=(t-e)/(d-e); return e+(d-e)*(r<.36?r*.3:.108+(r-.36)*.892/.64); } return t; }
-  const cfTipY=(A,L)=>{ const K=cfTbl(A.mv,A.wp); if(!K) return -9; const P=cfKeyAt(K,A.t/CF_SPD); const G=cfGrip(P), n=Math.hypot(G[3]-G[0],G[4]-G[1])||1; return A.y-(K.kk?cfFt(K,P)[1]:G[1]+(G[4]-G[1])*(L+(P.of||0)/n)*(P.wl==null?1:P.wl))/CF_U; };
+  function cfVt(F,K){ const t=F.t, M=F.st==="atk"&&F.mv!=="slam"&&CF_MV[F.mv]; if(!M||M.pa==null||M.pa<.02) return t/CF_SPD; const {a,e,d,pa,pe,pd}=M;
+    if(t<a){ if(M.ar||!K||F.wp===3&&K.orb&&CF_HVY[cfB(F.mv)]) return t*pa/a; const w=cfKw(K,pa), s=a*(a<.22?.5:.62); return t<s?t*w/s:w+(t-s)*(pa-w)/(a-s); }
+    if(t<=e) return pa+(t-a)*(pe-pa)/(e-a); const r=Math.min(1,(t-e)/(d-e)), h=M.lk?.18:.3; return pe+(pd-pe)*(M.ar?r:r<h?r*.35:h*.35+(r-h)*(1-h*.35)/(1-h)); }
+  const cfHx=F=>{ const K=cfTbl(F.mv,F.wp); return K?cfKeyAt(K,cfVt(F,K)).hx:0; };
+  const cfTipY=(A,L)=>{ const K=cfTbl(A.mv,A.wp); if(!K) return -9; const P=cfKeyAt(K,cfVt(A,K)); const G=cfGrip(P), n=Math.hypot(G[3]-G[0],G[4]-G[1])||1; return A.y-(K.kk?cfFt(K,P)[1]:G[1]+(G[4]-G[1])*(L+(P.of||0)/n)*(P.wl==null?1:P.wl))/CF_U; };
   const cfHeadY=D=>{ if(D.st==="atk"&&D.mv!=="slam"&&cfTbl(D.mv,D.wp)) return D.y-cfJ(cfKeyAt(cfTbl(D.mv,D.wp),cfVt(D,cfTbl(D.mv,D.wp)))).hd[1]/CF_U; return D.y+(D.cr?1.5:D.st==="dash"&&D.mv[0]==="r"?1:D.st==="hurt"?2.25:2.38); };
   // coming straight down (ทุบลงพื้น, ส้นตอก) it is the head when they are right underneath
   const cfHead=(A,D)=>cfLie(D)?false:A.mv==="slam"?/^(slam|axe)/.test(A.sv)&&Math.abs(A.x-D.x)<1.45:Math.min(Math.abs(cfTipY(A,1)-cfHeadY(D)),Math.abs(cfTipY(A,cfW(A).L)-cfHeadY(D)))<.4;
@@ -11711,7 +11715,7 @@ return M.index; })();
     const cx=(A.x+D.x)/2, cy=Math.max(A.y,D.y)+1.25;
     if(D.blk&&front&&!D.air&&D.st!=="atk"){
       D.hp-=Math.round(dmg*.15*cfW(D).g); D.vx=A.dir*kb*.35; D.blkHit=now; cfFx("block",cx,cy,A.k,M.dmg);
-      if(M.k||cfW(A).id==="hammer"){ D.gd=cfBalBack(D.gd,D.gdT)-cfBalOf(A.mv==="slam"?A.sv:A.mv,last)/CF_FIRM*.75*cfW(D).g; D.gdT=now;
+      if(M.k||cfW(A).id==="hammer"){ D.gd=cfBalBack(D.gd,D.gdT)-cfBalOf(A.mv==="slam"?A.sv:A.mv,last)/CF_FIRM*(CF_HVY[cfB(A.mv)]?.5:.75)*cfW(D).g; D.gdT=now;
         if(D.gd<=0){ D.gd=100; D.blk=false; D.hold.B=0; D.st="hurt"; D.t=0; D.hk="mid"; D.stun=.95; D.fell=false; D.dn=0; D.hn=0; D.mv=null; D.buf=null; D.q2=null; D.chain=[]; D.vx=A.dir*5; D.blkHit=-9; CF.shake=Math.max(CF.shake,.3); cfCombo(A.k,"กันแตก",0); } }
       sfx("k_thud",.9,()=>beep(180,.08,"square",.04)); return; }
     if(CF.train){ D.hp=Math.max(40,D.hp-dmg); if(D.k===0) D.hp=CF_HP; }
@@ -11721,7 +11725,7 @@ return M.index; })();
     D.hk=cfHk(A,D,last); if(!front&&"hi hi2 mid".includes(D.hk)) D.hk="bk";
     const was=D.st==="hurt"&&D.fell; if(!was) D.gb=0;
     D.bal=cfBalBack(D.bal,D.balT)-cfBalOf(A.mv==="slam"?A.sv:A.mv,last)*(M.k?1:cfW(A).b); D.balT=now;
-    D.fell=was||end||D.bal<=0||D.hp<=0; D.dn=0; D.st="hurt"; D.t=0; const rb=cfB(A.mv==="slam"?A.sv:A.mv); if(hn===1) D.rs={}; const rp=last===undefined||!M.multi||A.hits===1?(D.rs[rb]=(D.rs[rb]||0)+1):D.rs[rb]||1; D.stun=D.fell?st:Math.max(.36,Math.min(1.25,Math.max(st*1.3,.8))*Math.pow(.78,Math.max(0,rp-2))*Math.max(.7,1-.05*wk))*(CR?1.25:HD?1.1:1); D.mv=null; D.buf=null; D.q2=null; D.chain=[]; D.blk=false; D.vx=A.dir*(D.fell?was?kb:Math.max(M.vy>8?2.9:4.3,kb):Math.min(3.4,kb*.5)); A.hitT=now; if(end) D.safe=now+st+.55; if((D.fell||M.up)&&!D.air){ D.air=true; D.vy=D.fell?Math.max(5.6,M.vy||0):M.vy||4.5; } else if(D.air) D.vy=Math.max(D.vy,cfB(A.sv)&&A.mv==="slam"?-9:M.vy?M.vy*.8:4.4);
+    D.fell=was||end||D.bal<=0||D.hp<=0; D.dn=0; D.st="hurt"; D.t=0; const rb=cfB(A.mv==="slam"?A.sv:A.mv); if(hn===1) D.rs={}; const rp=last===undefined||!M.multi||A.hits===1?(D.rs[rb]=(D.rs[rb]||0)+1):D.rs[rb]||1; D.stun=D.fell?st:Math.max(.34,Math.min(1.05,Math.max(st*1.25,.56))*Math.pow(.78,Math.max(0,rp-2))*Math.max(.7,1-.05*wk))*(CR?1.25:HD?1.1:1); D.mv=null; D.buf=null; D.q2=null; D.chain=[]; D.blk=false; D.vx=A.dir*(D.fell?was?kb:Math.max(M.vy>8?2.9:4.3,kb):(M.up?kb*.7:Math.min(7.4,3+kb*.5))); A.hitT=now; if(end) D.safe=now+st+.55; if((D.fell||M.up)&&!D.air){ D.air=true; D.vy=D.fell?Math.max(5.6,M.vy||0):M.vy||4.5; } else if(D.air) D.vy=Math.max(D.vy,cfB(A.sv)&&A.mv==="slam"?-9:M.vy?M.vy*.8:4.4);
     if(D.slam){ D.slam=false; }
     A.combo=now-A.comboT<1.1?A.combo+1:1; A.comboT=now; D.combo=0;
     cfFx("hit",HD?D.x-D.dir*.15:M.k?D.x-A.dir*.32:cx,HD?cfHeadY(D):M.k&&A.mv!=="slam"?Math.max(D.y+.35,Math.min(D.y+2.2,cfTipY(A,1))):cy,A.k,dmg); CF.shake=Math.max(CF.shake,dmg>=15?.36:dmg>=10?.24:.14); if(!D.air&&dmg>=10) cfFx("dust",D.x,0,D.k);
@@ -11731,7 +11735,7 @@ return M.index; })();
     if(D.hp<=0){ D.hp=0; D.st="ko"; D.t=0; D.air=true; D.vy=lie?2.4:6; D.vx=A.dir*(lie?2:6); CF.slowT=now+.9; cfFx("ko",cx,cy,A.k); cfRoundEnd(A.k,"ko"); } }
   function cfStep(F,O,dt){
     const now=CF.now; let M=F.mv&&CF_MV[F.mv];
-    F.t+=dt*cfRt(F);
+    F.t+=dt*cfRt(F); if(F.buf&&F.st==="atk"&&!F.hA&&now-(F.bfT||now)>.45){ F.buf=null; F.q2=null; }
     if(cfHuman(F.k)){ const ok=!F.air&&(F.st==="idle"||F.st==="walk"), bk=(F.hold.R?1:0)-(F.hold.L?1:0)===-F.dir&&!F.hold.D, OM=O.st==="atk"&&CF_MV[O.mv];
       F.blk=ok&&!!(F.hold.B||bk&&(OM&&Math.abs(O.x-F.x)<OM.r+cfWr(O)+1.3&&(O.air||O.t<=OM.e+.05||O.buf)||now-F.blkHit<.3)); }
     if(F.st==="atk"&&F.air&&F.buf&&CF_AL[cfB(F.mv)]&&F.t>=CF_MV[F.mv].e+.05){ const b=F.buf; F.buf=null; cfAttack(F,b,F.bd); M=F.mv&&CF_MV[F.mv]; }
@@ -11754,13 +11758,14 @@ return M.index; })();
     if(F.st==="atk"&&M&&M.jc&&!F.air&&CF.now-F.jb<.5&&F.hitT>CF.now-.7&&F.t>=M.a+.05){ F.jb=-9; F.st="idle"; F.mv=null; F.buf=null; F.t=0; cfJump(F); F.vy=12.4; F.vx+=F.dir*1.6; }
     if(F.slam&&F.air&&!F.hits&&F.vy<0&&O.air&&O.st!=="ko"&&Math.abs(O.x-F.x)<=2.25&&F.y-O.y<1.1&&F.y-O.y>-.5){ F.hits=1; F.hitT=now; cfHit(F,O,CF_MV[F.sv]||CF_MV.slam); if(O.st==="hurt"&&O.air) O.vy=-11; }
     // in the air
-    if(F.air){ F.vy-=CF_GRAV*dt; F.y+=F.vy*dt;
+    if(F.air){ F.vy-=CF_GRAV*dt; if(F.vy>0) F.vy=Math.min(F.vy,Math.sqrt(Math.max(0,68*(2.75-F.y)))); F.y+=F.vy*dt;
       if(F.y<=0){ F.y=0; F.air=false; F.vy=0;
         if(F.slam){ F.slam=false; F.t=0; F.st="atk"; F.mv="slam"; cfFx("dust",F.x,0,F.k); CF.shake=Math.max(CF.shake,.2); sfx("smash",.9,()=>beep(90,.2,"sine",.08));
           const Q=CF_MV[F.sv]||CF_MV.slam; if(!F.hits&&Math.abs(O.x-F.x)<=Q.r+cfWr(F)&&O.y<.6&&O.st!=="ko") cfHit(F,O,Q); }
         else if(F.st==="jump"||F.st==="atk"&&M&&M.ar){ cfFx("dust",F.x,0,F.k); F.st="idle"; F.t=0; F.mv=null; }
         if(F.st==="ko") F.vx*=.4;
         if(F.st==="hurt"&&!F.fell){ F.stun=Math.max(F.t+.16,Math.min(F.stun,F.t+.3)); cfFx("dust",F.x,0,F.k); } else if(F.st==="hurt"||F.st==="ko"){ F.bal=100; if(!F.dn){ F.dn=1; cfFx("dust",F.x,0,F.k); CF.shake=Math.max(CF.shake,.1); sfx("k_thud",.8,()=>beep(95,.12,"sine",.06)); } if(F.st==="hurt") F.stun=F.t+.92; } } }
+    if(F.st==="atk"&&M&&!M.ar&&F.mv!=="slam"&&!F.air&&CF_MV[F.mv]===M){ const h=cfHx(F); if(F.t>M.e&&F.rh!=null) F.x+=F.dir*(F.rh-h)/CF_U; F.rh=h; } else F.rh=null;
     F.x+=F.vx*dt; F.x=Math.max(-CF_EDGE,Math.min(CF_EDGE,F.x));
     if(F.st==="atk"&&M&&M.ar&&F.air&&!F.gone&&F.t>=(M.bx?M.e:M.a-.012)&&!F.hu){ F.gone=1; if(M.ax!=null) F.vx=F.dir*M.ax; if(M.ay!=null) F.vy=M.ay<0&&F.y<.4?1:M.ay; }
     if(F.st==="atk"&&F.hu&&F.air&&F.vy<0) F.vy*=.9;
@@ -11779,7 +11784,7 @@ return M.index; })();
     if(F.st!=="atk"&&F.st!=="ko"&&F.st!=="hurt"&&F.st!=="dash") F.dir=O.x>=F.x?1:-1;
     F.show+=(F.hp-F.show)*Math.min(1,dt*3); }
   // keep them apart
-  function cfPush(){ const [a,b]=CF.f; const d=b.x-a.x, min=1.3; if(Math.abs(d)<min&&Math.abs(a.y-b.y)<1.4){ const p=(min-Math.abs(d))/2*(d>=0?1:-1); a.x-=p; b.x+=p; if((a.vx-b.vx)*d>0&&!a.air&&!b.air){ const v=(a.vx+b.vx)/2; a.vx=b.vx=v; } a.x=Math.max(-CF_EDGE,Math.min(CF_EDGE,a.x)); b.x=Math.max(-CF_EDGE,Math.min(CF_EDGE,b.x)); } }
+  function cfPush(){ const [a,b]=CF.f; const d=b.x-a.x, min=1.75; if(Math.abs(d)<min&&Math.abs(a.y-b.y)<1.4){ const p=(min-Math.abs(d))/2*(d>=0?1:-1); a.x-=p; b.x+=p; if((a.vx-b.vx)*d>0&&!a.air&&!b.air){ const v=(a.vx+b.vx)/2; a.vx=b.vx=v; } a.x=Math.max(-CF_EDGE,Math.min(CF_EDGE,a.x)); b.x=Math.max(-CF_EDGE,Math.min(CF_EDGE,b.x)); } }
   /* ---------- the bot ---------- */
   function cfBot(B,P,dt){
     const L=CF_LV[CF.opt.lv]||CF_LV[1], ai=B.ai, now=CF.now;
@@ -11798,12 +11803,12 @@ return M.index; })();
     // a hit blocked: strike back (สวนกลับ)
     if(B.blkHit!==ai.lastBlk&&now-B.blkHit<.1){ ai.lastBlk=B.blkHit; if(Math.random()<L.ctr){ ai.q.push({at:now+.03+L.rt*.3,k:"H"}); ai.guard=false; B.blk=false; } }
     // the player walks into reach: hit first (ยาก does this a lot)
-    if(!ai.q.length&&!ai.guard&&B.st!=="atk"&&B.st!=="hurt"&&!B.air&&(P.st==="walk"||P.st==="idle")&&d<1.95&&Math.random()<L.ant*dt*8) cfAttack(B,"A","");
+    if(!ai.q.length&&!ai.guard&&B.st!=="atk"&&B.st!=="hurt"&&!B.air&&(P.st==="walk"||P.st==="idle")&&d<2.3&&Math.random()<L.ant*dt*8) cfAttack(B,"A","");
     // the player is slow to recover from a big move, close by: hit now
-    if(!ai.q.length&&!ai.guard&&B.st!=="atk"&&B.st!=="hurt"&&!B.air&&P.st==="atk"&&P.mv&&P.t>CF_MV[P.mv].e&&CF_MV[P.mv].d-P.t>.15&&d<2.05&&Math.random()<L.agg*.5*dt*20) ai.q.push({at:now+L.rt*.5,k:"A"});
+    if(!ai.q.length&&!ai.guard&&B.st!=="atk"&&B.st!=="hurt"&&!B.air&&P.st==="atk"&&P.mv&&P.t>CF_MV[P.mv].e&&CF_MV[P.mv].d-P.t>.15&&d<2.4&&Math.random()<L.agg*.5*dt*20) ai.q.push({at:now+L.rt*.5,k:"A"});
     if(ai.guard||ai.q.length||now<ai.next||B.st==="atk"||B.st==="hurt"){ if(B.st==="hurt") B.hold.L=B.hold.R=0; return; }
     const toward=P.x>B.x?"R":"L"; B.hold.L=B.hold.R=0; B.blk=false;
-    if(d>1.8){ B.hold[toward]=1;
+    if(d>2.2){ B.hold[toward]=1;
       if(d>2.9&&d<4.9&&Math.random()<L.agg*.35*dt*10){ B.hold[toward]=0; ai.q.push({at:now+.02,k:"tap"},{at:now+.12,k:"tap"},{at:now+.2,k:"A",d:Math.random()<.5?"F":""}); }
       ai.next=now+.08; return; }
     if(Math.random()>L.agg){ B.hold[toward==="R"?"L":"R"]=1; ai.next=now+.2+Math.random()*.25; return; }   // step back a little
@@ -11849,7 +11854,8 @@ return M.index; })();
     if(name&&(k===cfMe()||cfMode()==="2p")) [660,880,1175].forEach((f,i)=>setTimeout(()=>beep(f,.07,"triangle",.045),i*55)); }
   function cfHud(){ const h=$("cfHud"); if(!h) return; const N=cfNames(), F=CF.f;
     const bar=k=>`<div class="cf-side k${k}"><b>${esc(N[k])}</b><span class="cf-bar"><i class="tr" style="width:${Math.max(0,F[k]?F[k].show:100)}%"></i><i class="hp" style="width:${Math.max(0,F[k]?F[k].hp:100)}%"></i></span><em>${[0,1].map(i=>`<u class="${i<CF.wins[k]?"on":""}"></u>`).join("")}</em></div>`;
-    h.innerHTML=`${bar(0)}<div class="cf-time">${Math.ceil(Math.max(0,CF.left))}<small>รอบ ${CF.round}</small></div>${bar(1)}`; }
+    const ky=[N[0],N[1],CF.wins.join(),CF.round].join("|"), tm=Math.ceil(Math.max(0,CF.left)); if(h._k!==ky||!h.firstChild){ h._k=ky; h.innerHTML=`${bar(0)}<div class="cf-time"><b class="cf-tn" style="font:inherit;color:inherit"></b><small>รอบ ${CF.round}</small></div>${bar(1)}`; h._n=[...h.querySelectorAll(".tr,.hp")]; h._t=h.querySelector(".cf-tn"); h._v=[]; }
+    [F[0]&&F[0].show,F[0]&&F[0].hp,F[1]&&F[1].show,F[1]&&F[1].hp].forEach((v,i)=>{ const w=Math.round(Math.max(0,v==null?100:v)*2)/2; if(h._v[i]!==w){ h._v[i]=w; h._n[i].style.width=w+"%"; } }); if(h._v[4]!==tm){ h._v[4]=tm; h._t.textContent=tm; } }
   /* ---------- เลือกอาวุธก่อนสู้: once before every match, both at the same time, 15 s. Both ready = start; time up = what is lit now ---------- */
   const CF_PKT=15; let CF_PK=null;
   const cfPkMine=()=>{ const m=cfMode(); return m==="2p"?[0,1]:[cfMe()]; }, cfPkOk=w=>Number.isInteger(w)&&w>=0&&w<CF_WP.length;
@@ -11929,13 +11935,16 @@ return M.index; })();
         :`<div class="cf-go2"><button type="button" class="go du-go" data-cf="train">ฝึกท่าก่อน</button>${sk}<button type="button" class="tool du-lb" data-cf="go">เริ่มสู้เลย</button></div>`}`; }
   /* ---------- the picture ---------- */
   function cfFit(){ const cv=CF.cv; if(!cv) return; const z=ZM(), dpr=Math.min(2,devicePixelRatio||1)*(LITE?.75:1)*z, W=innerWidth/z, H=innerHeight/z;
-    CF.W=W; CF.H=H; CF.dpr=dpr; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); cv.style.width=W+"px"; cv.style.height=H+"px";
-    const land=W>H; CF.view=land?12:8; CF.s=Math.min(W/CF.view,H/(land?7.2:9.5)); CF.gy=land?H-Math.max(80,H*.24):H*.62; if(CF.ph==="pick"){ const two=cfMode()==="2p"; CF.gy=land?H-(two?Math.min(H*.47,186):Math.min(H*.36,150)):H*.52; const e=$("cfPick"); if(e) e.style.setProperty("--wy",Math.max(56,CF.gy-CF.s*2.7)+"px"); } CF.bg=null; CF.cam=CF.cam||0; }
+    CF.W=W; CF.H=H; CF.dpr=dpr; cv.width=Math.round(W*dpr*(CF.qs||1)); cv.height=Math.round(H*dpr*(CF.qs||1)); cv.style.width=W+"px"; cv.style.height=H+"px";
+    const land=W>H; CF.view=land?12:8; CF.s=Math.min(W/CF.view,H/(land?7.2:9.5)); CF.gy=land?H-Math.max(80,H*.24):H*.62; if(CF.ph==="pick"){ const two=cfMode()==="2p"; CF.gy=land?H-(two?Math.min(H*.47,186):Math.min(H*.36,150)):H*.52; const e=$("cfPick"); if(e) e.style.setProperty("--wy",Math.max(56,CF.gy-CF.s*2.7)+"px"); } CF.bg=null; CF.cam=CF.cam||0; CF.dpr=dpr*(CF.qs||1); }
   // the camera follows the middle of the two fighters (the arena is wider than the screen)
   const cfX=ux=>CF.W/2+(ux-CF.cam)*CF.s;
   /* ---------- scenes: layers at different depths slide with the camera, the ground exactly as fast as the feet. A few things move by themselves (not on slow phones). ---------- */
   const cfRnd=s=>()=>{ s=(s*16807)%2147483647; return s/2147483647; };
-  function cfLayer(p,low,fn){ const M=(Math.max(0,CF_EDGE+.8-CF.view/2)*CF.s)*p+14, W=CF.W+2*M, H=CF.H+28, q=CF.dpr*low, c=document.createElement("canvas"); c.width=Math.ceil(W*q); c.height=Math.ceil(H*q); const x=c.getContext("2d"); x.scale(q,q); x.translate(M,14); x.lineCap="round"; x.lineJoin="round"; fn(x,-M,CF.W+M); return {c,p,M,W,H}; }
+  function cfLayer(p,low,fn){ const M=(Math.max(0,CF_EDGE+.8-CF.view/2)*CF.s)*p+14, W=CF.W+2*M, H=CF.H+28, q=CF.dpr*low, c=document.createElement("canvas"); c.width=Math.ceil(W*q); c.height=Math.ceil(H*q); const x=c.getContext("2d"); x.scale(q,q); x.translate(M,14); x.lineCap="round"; x.lineJoin="round"; fn(x,-M,CF.W+M);
+    try{ const w=24, t=document.createElement("canvas"); t.width=w; t.height=Math.ceil(H/2); const z=t.getContext("2d"); z.imageSmoothingEnabled=true; z.drawImage(c,0,0,w,t.height); const d=z.getImageData(0,0,w,t.height).data; let y0=0; o:for(;y0<t.height;y0++) for(let i=0;i<w;i++) if(d[(y0*w+i)*4+3]) break o; y0=Math.max(0,y0*2-10);
+      if(y0>H*.12){ const s=Math.floor(y0*q), k=document.createElement("canvas"); k.width=c.width; k.height=c.height-s; k.getContext("2d").drawImage(c,0,-s); c.width=c.height=1; return {c:k,p,M,W,H:H-s/q,Y:s/q}; } }catch(e){}
+    return {c,p,M,W,H,Y:0}; }
   const cfGrad=(x,y0,y1,L)=>{ const g=x.createLinearGradient(0,y0,0,y1); L.forEach(([o,c])=>g.addColorStop(o,c)); return g; };
   const cfGlow=(x,X,Y,r,c,a)=>{ const g=x.createRadialGradient(X,Y,0,X,Y,r); g.addColorStop(0,c+Math.round(a*255).toString(16).padStart(2,"0")); g.addColorStop(1,c+"00"); x.fillStyle=g; x.fillRect(X-r,Y-r,2*r,2*r); };
   const cfPuff=(x,X,Y,w,h,r)=>{ const a=w/2,b=h/2; x.beginPath(); x.moveTo(X-a,Y-b); x.quadraticCurveTo(X,Y-b+h*.1,X+a,Y-b); x.quadraticCurveTo(X+a+r,Y-b,X+a-w*.02,Y); x.quadraticCurveTo(X+a+r,Y+b,X+a,Y+b); x.quadraticCurveTo(X,Y+b-h*.1,X-a,Y+b); x.quadraticCurveTo(X-a-r,Y+b,X-a+w*.02,Y); x.quadraticCurveTo(X-a-r,Y-b,X-a,Y-b); x.closePath(); };
@@ -12006,14 +12015,14 @@ return M.index; })();
       if(kind==="pillow"){ const q=50*k,cs=["#FFB4C6","#FFCBD4","#FFA7BD","#FFD9B4"],n=Math.ceil((b-a)/q)+2,X0=cx-Math.ceil((cx-a)/q)*q; x.fillStyle="#F28CA6"; x.fillRect(a,gy,b-a,H+14-gy); for(let j=0;j<3;j++) for(let i=0;i<n;i++){ const X=X0+i*q,Y=gy+j*q*.72,c=cs[(i*3+j*2+Math.floor((X-cx)/q+400))%4]; x.fillStyle=c; pRound(x,X+1.2*k,Y+(j?1.2*k:-5*k),q-2.4*k,q*.72+(j?-2.4*k:3.8*k),10*k); x.fill(); x.fillStyle="rgba(255,255,255,.42)"; pRound(x,X+6*k,Y+(j?5*k:-2.2*k),q-12*k,5*k,2.5*k); x.fill(); x.strokeStyle="rgba(255,255,255,.62)"; x.setLineDash([3.4*k,3.4*k]); x.lineWidth=1.2*k; pRound(x,X+5*k,Y+(j?5*k:1*k),q-10*k,q*.72-(j?10:6)*k,7*k); x.stroke(); x.setLineDash([]); if((i+j)%3===0){ x.fillStyle="rgba(255,255,255,.75)"; pHeart(x,X+q/2,Y+q*.37,5.4*k); x.fill(); } } x.fillStyle=cfGrad(x,gy,H+14,[[0,"rgba(214,84,120,0)"],[1,"rgba(190,70,110,.5)"]]); x.fillRect(a,gy,b-a,H+14-gy); }
       else if(kind==="meadow"){ x.fillStyle=cfGrad(x,gy,H+14,bot); x.beginPath(); x.moveTo(a,H+14); x.lineTo(a,gy); for(let X=a;X<b;X+=9*k){ const h=(3+Math.abs(Math.sin(X*1.7))*6)*k; x.quadraticCurveTo(X+2*k,gy-h*.4,X+4.5*k,gy-h); x.quadraticCurveTo(X+6*k,gy-h*.4,X+9*k,gy); } x.lineTo(b,H+14); x.fill(); const r=cfRnd(31); for(let i=0;i<90;i++){ const X=a+r()*(b-a),v=r(),Y=gy+(6+v*v*70)*k,s=(1.6+v*2.6)*k,c=["#FFF6CC","#FFFFFF","#FFE08A","#FFD3DE"][i%4]; x.fillStyle=c; for(let q=0;q<5;q++){ x.beginPath(); x.arc(X+Math.cos(q*1.257)*s,Y+Math.sin(q*1.257)*s*.62,s*.72,0,7); x.fill(); } x.fillStyle=i%4===2?"#FF9DB4":"#FFC24A"; x.beginPath(); x.arc(X,Y,s*.6,0,7); x.fill(); } }
       else { x.fillStyle=cfGrad(x,gy,H+14,[[0,"#FFF1EC"],[.3,"#FFCFD9"],[1,"#EE8FA9"]]); x.beginPath(); x.moveTo(a,H+14); x.lineTo(a,gy+2*k); for(let X=a,i=0;X<b;i++){ const w=(30+((i*37)%22))*k; x.quadraticCurveTo(X+w/2,gy-(5+(i%3)*1.6)*k,X+w,gy+2*k); X+=w; } x.lineTo(b,H+14); x.fill(); x.strokeStyle="rgba(255,255,255,.6)"; x.lineWidth=3*k; const r=cfRnd(12); for(let i=0;i<34;i++){ const X=a+r()*(b-a),Y=gy+(16+r()*64)*k,w=(12+r()*16)*k; x.globalAlpha=.35+r()*.4; x.beginPath(); x.arc(X,Y,w,Math.PI*1.12,Math.PI*1.88); x.stroke(); } x.globalAlpha=1; } }));
-    return {L,light:true,back(x,now){ // soft rays turning slowly, clouds passing
-       x.save(); x.translate(sx,sy); const R=H*1.7, g=x.createRadialGradient(0,0,H*.1,0,0,H*1.1); g.addColorStop(0,"#FFFFFF"); g.addColorStop(1,"rgba(255,250,214,0)"); x.fillStyle=g; for(let i=0;i<9;i++){ const a=i*Math.PI*2/9+now*.018, w=.075+.03*Math.sin(now*.5+i*2); x.globalAlpha=.2+.09*Math.sin(now*.7+i*1.7); x.beginPath(); x.moveTo(0,0); x.lineTo(Math.cos(a-w)*R,Math.sin(a-w)*R); x.lineTo(Math.cos(a+w)*R,Math.sin(a+w)*R); x.closePath(); x.fill(); } x.restore(); x.globalAlpha=1;
+    let rays=null; return {L,light:true,back(x,now){ // soft rays turning slowly, clouds passing
+       if(now){ if(!rays){ const R=H*1.1; rays=[0,1].map(v=>{ const c=document.createElement("canvas"); c.width=c.height=256; const z=c.getContext("2d"), g=z.createRadialGradient(128,128,12,128,128,128); g.addColorStop(0,"#FFFFFF"); g.addColorStop(1,"rgba(255,250,214,0)"); z.fillStyle=g; for(let i=v;i<9;i+=2){ const a=i*Math.PI*2/9; z.beginPath(); z.moveTo(128,128); z.lineTo(128+Math.cos(a-.085)*190,128+Math.sin(a-.085)*190); z.lineTo(128+Math.cos(a+.085)*190,128+Math.sin(a+.085)*190); z.closePath(); z.fill(); } return c; }); rays.R=R; } x.save(); x.translate(sx,sy); x.rotate(now*.018); rays.forEach((c,v)=>{ x.globalAlpha=.22+.09*Math.sin(now*.7+v*2.4); x.drawImage(c,-rays.R,-rays.R,2*rays.R,2*rays.R); }); x.restore(); } x.globalAlpha=1;
        for(let i=0;i<4;i++){ const w=(120+(i*41)%70)*k, X=((i*290+60+now*(6+i*2))%(W+320))-160; const Y=gy*(.2+((i*.17)%.34)); x.globalAlpha=.85; x.drawImage(spr,X-CF.cam*CF.s*.06-w*.55,Y-w*.3,w*1.1,w*.55); } x.globalAlpha=1; },
      live(x,now){ const o=-CF.cam*CF.s; if(kind==="isles") [[.29,.42,"#FF9DB6","#FFF4D8",0],[.73,.33,"#FFD37E","#FFFFFF",2]].forEach(([u,v,c,d,ph])=>{ const X=W*u+o*.2+Math.sin(now*.3+ph)*8*k,Y=gy*v+Math.sin(now*.8+ph)*6*k,R=21*k; x.save(); x.translate(X,Y); x.rotate(Math.sin(now*.6+ph)*.05*(1+(CF._gust||0)*3)); x.strokeStyle="#C98B78"; x.lineWidth=1.1*k; for(const q of [-1,1]){ x.beginPath(); x.moveTo(q*R*.6,R*.7); x.lineTo(q*5*k,R*1.75); x.stroke(); } x.beginPath(); x.moveTo(0,R*1.35); x.bezierCurveTo(-R*.5,R*1.1,-R*1.02,R*.5,-R,-R*.1); x.arc(0,-R*.1,R,Math.PI,0); x.bezierCurveTo(R*1.02,R*.5,R*.5,R*1.1,0,R*1.35); x.fillStyle=c; x.fill(); x.save(); x.clip(); x.fillStyle=d; x.beginPath(); x.ellipse(0,R*.1,R*.36,R*1.3,0,0,7); x.fill(); x.fillStyle="rgba(255,255,255,.35)"; x.beginPath(); x.ellipse(-R*.55,-R*.5,R*.2,R*.36,.5,0,7); x.fill(); x.restore(); x.fillStyle="#D98F7C"; pRound(x,-6*k,R*1.7,12*k,9*k,2.4*k); x.fill(); x.restore(); });
        // floating lights and little hearts
        for(let i=0;i<20;i++){ const v=((i*53+now*(7+i%5*3))%(gy+30)), X=((i*131.7+Math.sin(now*.5+i)*22+o*.5)%(W+30)+W+30)%(W+30)-15, Y=gy-v, s=(1.6+i%4)*k, t=.45+.4*Math.sin(now*1.6+i*2.1); x.globalAlpha=Math.max(0,t)*Math.min(1,v/40); if(i%5===0){ x.fillStyle="#FF9DB6"; pHeart(x,X,Y,3.6*k); x.fill(); } else { x.fillStyle="#FFFFFF"; x.beginPath(); x.arc(X,Y,s,0,7); x.fill(); } } x.globalAlpha=1; cfFeathers(x,now,8,"#FFFFFF"); }}; }
   CF_SCN.pillow=()=>cfSoft("pillow"); CF_SCN.meadow=()=>cfSoft("meadow"); CF_SCN.isles=()=>cfSoft("isles");
-  function cfSceneDraw(x){ const id=CF_SCN[CF.sc]?CF.sc:"pillow"; if(!CF.bg||CF.bg.id!==id){ CF.bg=CF_SCN[id](); CF.bg.id=id; const e=$("cfg"); if(e) e.dataset.sky=CF.bg.light?"light":""; } const B=CF.bg, o=-CF.cam*CF.s, t=LITE||cfRM()?0:CF.now; B.L.forEach((l,i)=>{ x.drawImage(l.c,-l.M+o*l.p,-14,l.W,l.H); if(!i&&B.back) B.back(x,t); }); B.live(x,t); }
+  function cfSceneDraw(x){ const id=CF_SCN[CF.sc]?CF.sc:"pillow"; if(!CF.bg||CF.bg.id!==id){ CF.bg=CF_SCN[id](); CF.bg.id=id; const e=$("cfg"); if(e) e.dataset.sky=CF.bg.light?"light":""; } const B=CF.bg, o=-CF.cam*CF.s, t=LITE||cfRM()?0:CF.now; B.L.forEach((l,i)=>{ x.drawImage(l.c,-l.M+o*l.p,-14+(l.Y||0),l.W,l.H); if(!i&&B.back) B.back(x,t); }); B.live(x,t); }
   // a shadow stickman holding the game's own pillow: the same body, legs, swings and pillow as ปาร์ตี้หมอน, drawn black (the pillow stays white).
   // Sizes are the pillow game's (a fighter is about 62 px tall there), scaled to the arena.
   /* ---------- key-pose animation: whole body (feet planted, hips, back, both arms, pillow) ----------
@@ -12110,6 +12119,8 @@ return M.index; })();
     if(F._km!==nm){ F._kb=F._kp?{...F._kp,rl:((F._kp.rl+180)%360+360)%360-180,pa:P.pa+((F._kp.pa-P.pa+180)%360+360)%360-180}:null; F._km=nm; F._k0=CF.now; }
     const bl=Math.min(1,(CF.now-F._k0)/.06); if(bl<1&&F._kb&&!F._g){ const o={}; for(const q in KP0) o[q]=F._kb[q]+(P[q]-F._kb[q])*bl; P=o; } if(!F._g) F._kp=P;
     // too close: the kicker sits back so that the sole lands on the other one, not through
+    // a blow close up: the body stays on its own side of the other one
+    if(!K.kk&&F.st==="atk"&&!F._g&&F.mv!=="slam"){ const O=CF.f[1-F.k], D=O?(O.x-F.x)*f*CF_U:0; if(D>8&&O.st!=="ko"&&Math.abs(O.y-F.y)<1.2){ const A=P.ln*Math.PI/180, n=Math.max(P.hx+4,P.hx+Math.sin(A)*20+5+Math.sin(A*.55)*8), o=Math.min(18,Math.max(0,n+15-D)); if(o>.1) P={...P,hx:P.hx-o,fx:P.fx-o*.8,bx:P.bx-o,hnx:P.hnx-o,ox:P.ox-o}; } }
     let ks=0; if(K.kk&&F.st==="atk"&&!F._g){ const O=CF.f[1-F.k], D=O?(O.x-F.x)*f*CF_U:0; if(D>8&&O.st!=="ko"&&Math.abs(O.y-F.y)<1.6){ const e=cfFt(K,P), o=Math.min(17,Math.max(0,e[0]+3-D))*(P.hy>11?.5:1); ks=o; if(o>.1) P={...P,hx:P.hx-o,fx:P.fx-o,bx:P.bx-o,hnx:P.hnx-o,ox:P.ox-o}; } }
     let J=cfJ(P); if(F._Jb&&!F._g){ const u=(CF.now-F._Jb.t)/F._Jb.T; if(u<1&&u>=0) J=cfMix(F._Jb.J,J,u*u*(3-2*u)); else F._Jb=null; } if(!F._g) F._J=J;
     x.save(); x.translate(cfX(F.x),CF.gy-F.y*CF.s); x.scale(k*f,k);
@@ -12240,7 +12251,7 @@ return M.index; })();
   const cfPath=(R,t)=>{ if(t<=R[0][0]) return R[0][2]; for(let i=1;i<R.length;i++) if(t<=R[i][0]){ const a=R[i-1],b=R[i],u=kEase[b[1]]((t-a[0])/Math.max(1e-6,b[0]-a[0])),o={}; for(const k of CF_AK) o[k]=a[2][k]+(b[2][k]-a[2][k])*u; return o; } return R[R.length-1][2]; };
   const CF_KW={};
   function cfWKF(w,b){ const Z=CF_WS[w], q=Z&&Z.m[b]; if(!q) return null; const id=w+b; if(CF_KW[id]) return CF_KW[id];
-    const S=CF_SPD, o=CF_MV[b], a=o.a/S, e=o.e/S, d=o.d/S, S0={...CF_A0,...Z.S}, [sk,bm,k=1]=q, ob=CF_MV[bm||b], K0=CF_KF[bm||b], ab=ob.a/S, eb=ob.e/S, db=ob.d/S, L=Array.isArray(sk)?sk:[sk], wd=L.length===1&&Z.st[sk].wd||0, F=(n,p)=>({...S0,...Z.st[n][p]});
+    const o=CF_MV[b], a=o.pa, e=o.pe, d=o.pd, S0={...CF_A0,...Z.S}, [sk,bm,k=1]=q, ob=CF_MV[bm||b], K0=CF_KF[bm||b], ab=ob.pa, eb=ob.pe, db=ob.pd, L=Array.isArray(sk)?sk:[sk], wd=L.length===1&&Z.st[sk].wd||0, F=(n,p)=>({...S0,...Z.st[n][p]});
     const tb=t=>t<=a?t/a*ab:t<=e?ab+(t-a)/(e-a)*(eb-ab):eb+(t-e)/(d-e)*(db-eb), R=[[0,"l",S0]];
     const arc=Z.st[L[0]].arc;
     if(arc){ const q=[]; if(L.length===1) q.push([0,"l",arc[0]],[a*(Math.abs(arc[0]-arc[2])>400?.2:.6),"o",arc[1]],[a,"i",arc[2]],[e+(d-e)*.22,"o",arc[3]],[e+(d-e)*.4,"io",arc[3]*1.06],[d,"io",arc[3]<0?-156:204]);
@@ -12308,7 +12319,7 @@ return M.index; })();
     F._g0=null; cfKey(x,F,[[0,"l",P]],1,"st"); }
   // a two-push move is drawn as its plain move, bent by the first push: drawn back, carried on, lifted or pushed low; super = a swollen pillow
   const CF_TB={}; function cfTbl(id,w){ if(!id) return null; w=w|0; if(CF_KF[id]) return w&&cfWKF(w,id)||CF_KF[id]; if(!id.includes(":")) return null; const ck=w+id; if(CF_TB[ck]) return CF_TB[ck]; const [b,q]=id.split(":"), K=CF_KF[b]&&(w&&cfWKF(w,b)||CF_KF[b]), o=CF_MV[b], n=CF_MV[id]; if(!K||!o||!n) return null;
-    const S=CF_SPD, a0=o.a/S, e0=o.e/S, d0=o.d/S, a1=n.a/S, e1=n.e/S, d1=n.d/S, mt=t=>t<=a0?t*(a1/a0||1):t<=e0?a1+(t-a0)*(e1-a1)/(e0-a0):e1+(t-e0)*(d1-e1)/(d0-e0), has=c=>!n.sup&&q.includes(c);
+    const a0=o.pa, e0=o.pe, d0=o.pd, a1=a0, e1=e0, d1=d0, mt=t=>t<=a0?t*(a1/a0||1):t<=e0?a1+(t-a0)*(e1-a1)/(e0-a0):e1+(t-e0)*(d1-e1)/(d0-e0), has=c=>!n.sup&&q.includes(c);
     return CF_TB[ck]=Object.assign(K.map(([t,e,P],i)=>{ const u=t<=a0?t/a0:t<=e0?1:Math.max(0,1-(t-e0)/(d0-e0)), w=t<a0?Math.sin(Math.PI*Math.min(1,t/a0)):0, p={...P};
       if(has("B")&&w){ p.hx-=9*w; p.ln-=16*w; p.hnx-=9*w; p.fy-=5*w; p.tr-=.35*w; }
       if(has("F")){ p.hx+=5*u; if(K.kk) p[K.kk===2?"bx":"fx"]+=5*u; p.ln+=(K.kk?-3:8)*u; p.hnx+=6*u; p.tr+=.6*(t>=a0*.6&&t<=e0?1:0); }
@@ -12456,8 +12467,8 @@ return M.index; })();
     { const w=cfWinOf(F); if(w>=0) return cfWin(x,F,w); F._wn=null; }
     if(cfCrOn(F)) return cfCrouch(x,F); if(cfGOn(F)) return cfGuard(x,F); F._g0=null; return cfStance(x,F); }
   // [how long in seconds, how hard it shakes, zoom]
-  const CF_STP={bl:[.13,.5,0],bh:[.24,.9,.02],lt:[.1,.4,0],hv:[.22,.9,.025],head:[.34,1,.045],crit:[.52,1.5,.085],hcrit:[.62,1.8,.11],ko:[.6,1.8,.1]};
-  function cfStop(q,k,ux,uy){ const S=CF_STP[q], r=CF.rt||0; let T=S[0]; if(r-(CF.hsl||-9)<1.3&&!/crit|ko/.test(q)) T*=.72;   // in a string: shorter each time, the rhythm stays
+  const CF_STP={bl:[.13,.5,0],bh:[.24,.9,.02],lt:[.055,.45,0],hv:[.13,1,.025],head:[.2,1.1,.04],crit:[.42,1.5,.085],hcrit:[.5,1.8,.11],ko:[.6,1.8,.1]};
+  function cfStop(q,k,ux,uy){ const S=CF_STP[q], r=CF.rt||0; let T=S[0]; if(r-(CF.hsl||-9)<1.3&&!/crit|ko/.test(q)) T*=q==="head"?.5:.75;   // in a string: shorter each time, the rhythm stays
     const o=CF.hs; if(o&&r-o.t<o.T&&o.T>T) return; CF.hs={t:o&&r-o.t<.03?o.t:r,T,a:S[1],z:S[2],v:1-k,x:ux,y:uy}; CF.hsl=r;
     try{ if((1-k===cfMe()||cfMode()==="2p")&&navigator.vibrate&&VIBE) navigator.vibrate(/crit|ko/.test(q)?[40,45,110]:q==="head"?[30,35,60]:q==="bh"?45:q==="bl"?20:60); }catch(e){} }
   // 0 = running, 1 = standing still
@@ -12468,8 +12479,10 @@ return M.index; })();
     for(let i=0;i<n;i++){ const a=Math.random()*Math.PI*2, v=kind==="dust"?2+Math.random()*3:3+Math.random()*5;
       CF.fx.push({kind,x:ux,y:uy,vx:Math.cos(a)*v,vy:kind==="dust"?Math.abs(Math.sin(a))*v*.5:Math.sin(a)*v+2,r:Math.random()*6,start:now,end:now+.6+Math.random()*.6,k}); }
     if(kind!=="dust") CF.fx.push({kind:"ring",x:ux,y:uy,start:now,end:now+.28,k,big:dmg>=15}); }
+  // too slow for a while: the canvas gets coarser (nothing is built again), at most three times
+  function cfPace(r){ if(!r||r>.11) return; CF.av=(CF.av||.016)*.95+r*.05; CF.avn=(CF.avn||0)+1; if(CF.avn<50||CF.av<.024||(CF.qs||1)<=.52) return; CF.qs=Math.max(.5,(CF.qs||1)*.8); CF.avn=0; const cv=CF.cv, z=ZM(); CF.dpr=Math.min(2,devicePixelRatio||1)*(LITE?.75:1)*z*CF.qs; cv.width=Math.round(CF.W*CF.dpr); cv.height=Math.round(CF.H*CF.dpr); }
   function cfFrame(ms){ CF.raf=0; if(!CF.on) return; CF.raf=requestAnimationFrame(cfFrame);
-    const real=Math.min(.05,CF.last?(ms-CF.last)/1000:0); CF.last=ms; CF.rt=(CF.rt||0)+real; const hs=cfHs(), slow=(CF.now<CF.slowT?.35:1)*(1-.97*hs), dt=real*slow; CF.now+=dt;
+    const real=Math.min(.12,CF.last?(ms-CF.last)/1000:0); cfPace(real); CF.last=ms; CF.rt=(CF.rt||0)+real; const hs=cfHs(), slow=(CF.now<CF.slowT?.35:1)*(1-.97*hs), dt=real*slow; CF.now+=dt;
     if(CF.f.length===2&&(CF.ph==="fight"||CF.ph==="over"||CF.ph==="ready")){
       const [P,B]=CF.f;
       if(cfGuest()){ CF.f.forEach(F=>{ F.x=Math.max(-CF_EDGE,Math.min(CF_EDGE,F.x+F.vx*dt)); if(F.air) F.y=Math.max(0,F.y+F.vy*dt); F.t+=dt*cfRt(F); if(F.st==="walk") F.walk+=dt*1.2*Math.abs(F.vx)/4.3; F.show+=(F.hp-F.show)*Math.min(1,dt*3); }); }
@@ -12547,8 +12560,8 @@ return M.index; })();
   function cfStkMove(S,e){ const r=S.el.getBoundingClientRect(), R=r.width/2, x=(e.clientX-r.left-R)/R, y=(e.clientY-r.top-R)/R, l=Math.hypot(x,y), a=Math.atan2(y,x)*180/Math.PI, q=Math.min(l,.33)/(l||1)*70;
     S.kn.style.transform=`translate(${(x*q).toFixed(1)}px,${(y*q).toFixed(1)}px)`; S.el.style.setProperty("--a",a.toFixed(1)+"deg");
     if(l<(S.d<0?.22:.16)) return cfStkSet(S,-1);
-    if(S.d>=0){ let u=Math.abs(a-S.d*45)%360; if(u>180) u=360-u; if(u<=31) return; }   // a little sticky at the edges, so a thumb between two ways does not flicker
-    cfStkSet(S,(Math.round(a/45)+8)%8); }
+    if(S.d>=0){ let u=Math.abs(a-S.d*45)%360; if(u>180) u=360-u; if(u<=(S.d%2?24:35)) return; }   // a little sticky at the edges, so a thumb between two ways does not flicker
+    { const n=(Math.round(a/90)*2+8)%8; let u=Math.abs(a-n*45)%360; if(u>180) u=360-u; cfStkSet(S,u<=28?n:(Math.floor(((a+360)%360)/90)*2+1)%8); } }
   function cfStkWire(E){
     E.addEventListener("pointerdown",e=>{ const el=e.target.closest&&e.target.closest(".cf-stk"); if(!el) return; e.preventDefault(); for(const [id,o] of CF_STK) if(o.el===el) return; try{ el.setPointerCapture(e.pointerId); }catch(x){}
       const S={el,kn:el.querySelector(".kn"),p:+el.dataset.p||0,d:-1}; CF_STK.set(e.pointerId,S); el.classList.add("on"); cfStkMove(S,e); });
@@ -12566,7 +12579,7 @@ return M.index; })();
       if(P.hold.D){ if(d){ P.rp=CF.now+.06; P.rq=d; } } else cfTap(P,d); }
     else if(k==="B"){ P.blk=on&&!P.air&&P.st!=="atk"&&P.st!=="hurt"; P.hold.B=on?1:0; }
     else if(on&&k==="U") cfJump(P);
-    else if(k==="A"||k==="K"){ if(!on){ if(P.hb===k) P.hA=0; } else if(!P.hA||P.hb!==k){ P.hb=k; P.hA=1; P.hu=1; P.hT=CF.now; P.hr=CF.rt||0; P.hd=cfDir(P); P.nw=1; cfAttack(P,k,P.hd); P.nw=0; } }
+    else if(k==="A"||k==="K"){ if(!on){ if(P.hb===k) P.hA=0; } else if(!P.hA||P.hb!==k){ P.hb=k; P.hA=1; P.hu=1; P.hT=CF.now; P.hr=CF.rt||0; P.hd=cfDir(P); P.nw=1; cfAttack(P,k,P.hd); P.nw=0; P.mhT=CF.now; } }
     else if(on&&k==="H") cfAttack(P,"H"); }
   // one set of pads for us, or two sets (red on the left, blue on the right) for two people on one phone
   function cfPadsBuild(){ const E=$("cfPads"); if(!E) return; const pb=(p,k,t,cls)=>`<button type="button" class="cf-b ${cls||""}" data-p="${p}" data-k="${k}" aria-label="${t}">${t}</button>`;
